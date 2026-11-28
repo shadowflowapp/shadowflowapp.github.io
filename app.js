@@ -9,7 +9,7 @@
 
   const STORAGE_KEY = 'swipelago_listen_v4';
   const SWIPE_THRESHOLD = 85;
-  const CORRECT_REVEAL_MS = 1150; // Gives user time to see the English phrase on correct swipe
+  const CORRECT_REVEAL_MS = 1150;
 
   // =========================================================================
   // 1. DATA SERVICE (Multi-file db/*.jsonl via manifest.json + Supabase RPC)
@@ -33,7 +33,6 @@
     },
 
     async loadDatabase() {
-      // Production Supabase mode: secure RPC returns only small unmastered batches
       if (this.supabase) {
         const { data, error } = await this.supabase.rpc('get_next_cards', { batch_size: 20 });
         if (!error && data?.length) {
@@ -42,7 +41,6 @@
         }
       }
 
-      // Static mode: reads db/manifest.json and loads all listed .jsonl files
       try {
         const manifestRes = await fetch('./db/manifest.json');
         if (!manifestRes.ok) throw new Error('Missing db/manifest.json');
@@ -65,7 +63,6 @@
           })
         );
 
-        // Deduplicate by exact English text so daily additions never duplicate
         const map = new Map();
         loadedArrays.flat().forEach(item => {
           if (item?.en && !map.has(item.en)) map.set(item.en, item);
@@ -83,7 +80,7 @@
     loadProfile() {
       const defaults = {
         userId: null,
-        mastered: [], // Array of mastered `en` keys
+        mastered: [],
         streak: 0,
         bestStreak: 0,
         totalAnswered: 0,
@@ -345,7 +342,6 @@
       return;
     }
 
-    // Avoid repeating the exact same card back-to-back if pool > 1
     if (pool.length > 1 && lastServedEn) {
       pool = pool.filter(item => item.en !== lastServedEn);
     }
@@ -455,26 +451,38 @@
       playSfx('correct');
       DataService.markMastered(player, currentCard);
 
-      // Glow card, reveal English phrase visually, and launch particles to HUD bar
+      const revealDuration = !currentCard.isMatch ? 1750 : CORRECT_REVEAL_MS;
+
       if (el) {
         const audioZone = el.querySelector('#cardAudioZone');
         const fontSize = getAdaptiveFontSize(currentCard.en);
         if (audioZone) {
           audioZone.innerHTML = `<div class="en-reveal" style="font-size:${fontSize};">${escapeHtml(currentCard.en)}</div>`;
         }
+
+        if (!currentCard.isMatch) {
+          const thZone = el.querySelector('.th-zone');
+          if (thZone) {
+            thZone.innerHTML = `
+              <div class="th-wrong-strike">${escapeHtml(currentCard.th_wrong)}</div>
+              <div class="th-correct-reveal">${escapeHtml(currentCard.th_correct)}</div>
+            `;
+          }
+        }
+
         el.style.transition = 'transform 0.22s ease, opacity 0.28s ease, box-shadow 0.2s';
         el.classList.add('glow-correct');
         el.style.transform = 'translate3d(0, -8px, 0) scale(1.02)';
         launchMasteryParticles(el);
 
-        setTimeout(() => { el.style.opacity = '0'; }, CORRECT_REVEAL_MS - 260);
+        setTimeout(() => { el.style.opacity = '0'; }, revealDuration - 260);
       }
 
       setTimeout(updateHud, 250);
       setTimeout(() => {
         isLocked = false;
         renderNextCard();
-      }, CORRECT_REVEAL_MS);
+      }, revealDuration);
     } else {
       player.streak = 0;
       playSfx('wrong');
