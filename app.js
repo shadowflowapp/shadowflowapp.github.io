@@ -7,16 +7,16 @@
     anonKey: ''
   };
 
-  const STORAGE_KEY = 'swipelago_listen_v4';
-  const SWIPE_THRESHOLD = 85;
-  const CORRECT_REVEAL_MS = 1150;
+  const STORAGE_KEY = 'swipelago_az_v1';
+  const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
 
   // =========================================================================
-  // 1. DATA SERVICE (Multi-file db/*.jsonl via manifest.json + Supabase RPC)
+  // 1. DATA SERVICE (db/{letter}/{letter}_001.jsonl via db/manifest.json)
   // =========================================================================
   const DataService = {
     supabase: null,
-    allItems: [],
+    manifest: {},
+    letterCache: new Map(),
 
     init() {
       if (SUPABASE_CONFIG.enabled && window.supabase) {
@@ -32,61 +32,76 @@
       await this.supabase.auth.signInWithOAuth({ provider: 'google' });
     },
 
-    async loadDatabase() {
+    async loadManifest() {
+      if (this.supabase) return;
+      try {
+        const res = await fetch('./db/manifest.json');
+        if (!res.ok) throw new Error('Missing db/manifest.json');
+        this.manifest = await res.json();
+      } catch (err) {
+        console.error('Manifest load error:', err);
+        this.manifest = {};
+      }
+    },
+
+    async loadLetter(letter) {
+      if (this.letterCache.has(letter)) return this.letterCache.get(letter);
+
+      // Production Supabase mode
       if (this.supabase) {
-        const { data, error } = await this.supabase.rpc('get_next_cards', { batch_size: 20 });
-        if (!error && data?.length) {
-          this.allItems = data;
-          return this.allItems;
+        const { data, error } = await this.supabase.rpc('get_letter_vocab', { target_letter: letter });
+        if (!error && data) {
+          this.letterCache.set(letter, data);
+          return data;
         }
       }
 
-      try {
-        const manifestRes = await fetch('./db/manifest.json');
-        if (!manifestRes.ok) throw new Error('Missing db/manifest.json');
-        const files = await manifestRes.json();
-
-        const loadedArrays = await Promise.all(
-          files.map(async file => {
-            try {
-              const res = await fetch(`./db/${file}`);
-              if (!res.ok) return [];
-              const text = await res.text();
-              return text
-                .split('\n')
-                .map(l => l.trim())
-                .filter(Boolean)
-                .map(line => JSON.parse(line));
-            } catch {
-              return [];
-            }
-          })
-        );
-
-        const map = new Map();
-        loadedArrays.flat().forEach(item => {
-          if (item?.en && !map.has(item.en)) map.set(item.en, item);
-        });
-
-        this.allItems = Array.from(map.values());
-        return this.allItems;
-      } catch (err) {
-        console.error('Database load error:', err);
-        this.allItems = [];
+      // Static mode: fetch all batch files under db/{letter}/
+      const files = this.manifest[letter] || [];
+      if (files.length === 0) {
+        this.letterCache.set(letter, []);
         return [];
       }
+
+      const arrays = await Promise.all(
+        files.map(async file => {
+          try {
+            const res = await fetch(`./db/${letter}/${file}`);
+            if (!res.ok) return [];
+            const text = await res.text();
+            return text
+              .split('\n')
+              .map(l => l.trim())
+              .filter(Boolean)
+              .map(line => JSON.parse(line));
+          } catch {
+            return [];
+          }
+        })
+      );
+
+      // Deduplicate by exact English word
+      const map = new Map();
+      arrays.flat().forEach(item => {
+        if (item?.en && !map.has(item.en)) map.set(item.en, item);
+      });
+
+      const items = Array.from(map.values());
+      this.letterCache.set(letter, items);
+      return items;
     },
 
     loadProfile() {
       const defaults = {
         userId: null,
-        mastered: [],
+        currentLetterIndex: 0, // 0 = 'a' ... 25 = 'z'
+        masteredByLetter: {},  // { a: ['abandon', ...], b: [...] }
+        retryByLetter: {},     // { a: ['absorb', ...] }
         streak: 0,
         bestStreak: 0,
         totalAnswered: 0,
         totalCorrect: 0,
-        soundEnabled: true,
-        mistakes: []
+        soundEnabled: true
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -96,27 +111,13 @@
       }
     },
 
-    async saveProfile(profile) {
+    saveProfile(profile) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    },
-
-    async markMastered(profile, item) {
-      if (!profile.mastered.includes(item.en)) {
-        profile.mastered.push(item.en);
-      }
-      await this.saveProfile(profile);
-
-      if (this.supabase && profile.userId && item.id) {
-        await this.supabase.from('user_mastery').upsert({
-          user_id: profile.userId,
-          item_id: item.id
-        });
-      }
     }
   };
 
   // =========================================================================
-  // 2. HOMING PARTICLES (Glowing Card -> Mastery Bar)
+  // 2. HOMING PARTICLES (Card -> Mastery Bar)
   // =========================================================================
   const phoneShell = document.getElementById('phoneShell');
   const fxCanvas = document.getElementById('fxCanvas');
@@ -131,7 +132,7 @@
     fxCanvas.height = r.height;
   }
 
-  function launchMasteryParticles(fromEl) {
+  function launchParticles(fromEl) {
     resizeFx();
     const shellRect = phoneShell.getBoundingClientRect();
     const cardRect = fromEl.getBoundingClientRect();
@@ -139,23 +140,23 @@
 
     const startX = cardRect.left - shellRect.left + cardRect.width / 2;
     const startY = cardRect.top - shellRect.top + cardRect.height / 2;
-    const targetX = barRect.left - shellRect.left + barRect.width * 0.35;
+    const targetX = barRect.left - shellRect.left + barRect.width * 0.4;
     const targetY = barRect.top - shellRect.top + barRect.height / 2;
     const colors = ['#00e676', '#00e5ff', '#f5b700', '#ffffff'];
 
-    for (let i = 0; i < 24; i++) {
-      const sx = startX + (Math.random() - 0.5) * cardRect.width * 0.7;
-      const sy = startY + (Math.random() - 0.5) * cardRect.height * 0.5;
+    for (let i = 0; i < 20; i++) {
+      const sx = startX + (Math.random() - 0.5) * cardRect.width * 0.65;
+      const sy = startY + (Math.random() - 0.5) * cardRect.height * 0.4;
       particles.push({
         sx,
         sy,
-        cx: sx + (Math.random() - 0.5) * 140,
-        cy: sy - 70 - Math.random() * 100,
+        cx: sx + (Math.random() - 0.5) * 130,
+        cy: sy - 70 - Math.random() * 80,
         tx: targetX + (Math.random() - 0.5) * 80,
         ty: targetY,
         t: 0,
-        speed: 0.026 + Math.random() * 0.016,
-        size: 3 + Math.random() * 3.5,
+        speed: 0.03 + Math.random() * 0.018,
+        size: 3 + Math.random() * 3,
         color: colors[i % colors.length]
       });
     }
@@ -195,11 +196,8 @@
       setTimeout(() => progressTrack.classList.remove('pulse'), 180);
     }
 
-    if (particles.length > 0) {
-      fxRaf = requestAnimationFrame(animateParticles);
-    } else {
-      fxRaf = null;
-    }
+    if (particles.length > 0) fxRaf = requestAnimationFrame(animateParticles);
+    else fxRaf = null;
   }
 
   // =========================================================================
@@ -234,7 +232,6 @@
       utter.onend = () => btnEl.classList.remove('playing');
       utter.onerror = () => btnEl.classList.remove('playing');
     }
-
     window.speechSynthesis.speak(utter);
   }
 
@@ -270,15 +267,22 @@
   }
 
   // =========================================================================
-  // 4. ADAPTIVE TYPOGRAPHY & HELPERS
+  // 4. ADAPTIVE TYPOGRAPHY (English Card + Thai Choice Buttons)
   // =========================================================================
-  function getAdaptiveFontSize(text) {
+  function getEnFontSize(text) {
     const len = text.length;
-    if (len <= 12) return '2.2rem';
-    if (len <= 24) return '1.75rem';
-    if (len <= 42) return '1.4rem';
-    if (len <= 60) return '1.2rem';
-    return '1.05rem';
+    if (len <= 10) return '2.35rem';
+    if (len <= 18) return '1.95rem';
+    if (len <= 30) return '1.55rem';
+    return '1.3rem';
+  }
+
+  function getThOptionFontSize(text) {
+    const len = text.length;
+    if (len <= 14) return '1.28rem';
+    if (len <= 26) return '1.12rem';
+    if (len <= 40) return '0.98rem';
+    return '0.88rem';
   }
 
   function escapeHtml(str) {
@@ -288,284 +292,244 @@
   }
 
   // =========================================================================
-  // 5. PURE RANDOM UNMASTERED FEED & GAME LOOP
+  // 5. A-Z PROGRESSION & RETRY QUEUE ENGINE
   // =========================================================================
   let player = DataService.loadProfile();
+  let currentItems = [];
+  let queue = [];
   let currentCard = null;
-  let lastServedEn = null;
   let isLocked = false;
+  let awaitingContinue = false;
 
-  const cardMount = document.getElementById('cardMount');
-  const reviewOverlay = document.getElementById('reviewOverlay');
+  const arena = document.getElementById('arena');
+  const azJourney = document.getElementById('azJourney');
   const dashboardModal = document.getElementById('dashboardModal');
 
-  function getUnmasteredPool() {
-    const masteredSet = new Set(player.mastered);
-    return DataService.allItems.filter(item => !masteredSet.has(item.en));
+  function currentLetter() {
+    return ALPHABET[Math.min(25, Math.max(0, player.currentLetterIndex))];
   }
 
-  function updateHud() {
-    const total = DataService.allItems.length;
-    const masteredCount = player.mastered.length;
+  function getMasteredSet(letter) {
+    return new Set(player.masteredByLetter[letter] || []);
+  }
+
+  function getRetrySet(letter) {
+    return new Set(player.retryByLetter[letter] || []);
+  }
+
+  function renderHud() {
+    const letter = currentLetter();
+    const masteredCount = (player.masteredByLetter[letter] || []).length;
+    const total = currentItems.length;
     const pct = total > 0 ? Math.min(100, (masteredCount / total) * 100) : 0;
 
-    document.getElementById('hudMastered').textContent = `${masteredCount} MASTERED`;
+    document.getElementById('hudLetter').textContent = `LETTER ${letter.toUpperCase()}`;
+    document.getElementById('hudCount').textContent = `${masteredCount} / ${total}`;
     document.getElementById('hudStreak').textContent = `🔥 ${player.streak}`;
     document.getElementById('progressFill').style.width = `${pct}%`;
     document.getElementById('soundToggleBtn').textContent = player.soundEnabled ? '🔊' : '🔇';
+
+    // Render 26-segment A-Z bar
+    azJourney.innerHTML = ALPHABET.map((ch, idx) => {
+      const cls = idx < player.currentLetterIndex ? 'done' : idx === player.currentLetterIndex ? 'active' : '';
+      return `<div class="az-seg ${cls}" title="${ch.toUpperCase()}"></div>`;
+    }).join('');
   }
 
-  function renderNextCard() {
-    if (DataService.allItems.length === 0) {
-      cardMount.innerHTML = `
-        <div class="empty-state">
-          Add <code>db/manifest.json</code> and <code>db/batch_001.jsonl</code>,<br/>
-          then run via a local HTTP server.
+  async function loadCurrentLetterStage() {
+    const letter = currentLetter();
+    currentItems = await DataService.loadLetter(letter);
+    const mastered = getMasteredSet(letter);
+
+    // Remaining unmastered words in alphabetical order
+    queue = currentItems.filter(item => !mastered.has(item.en));
+    renderHud();
+
+    if (currentItems.length === 0) {
+      arena.innerHTML = `
+        <div class="state-box">
+          <h2>LETTER ${letter.toUpperCase()}</h2>
+          <p>No entries found yet.<br/>Add <code>db/${letter}/${letter}_001.jsonl</code> and register it in <code>db/manifest.json</code>.</p>
         </div>`;
       return;
     }
 
-    let pool = getUnmasteredPool();
-    if (pool.length === 0) {
-      cardMount.innerHTML = `
-        <div class="empty-state">
-          <h3>VAULT CLEARED</h3>
-          <div>All ${DataService.allItems.length} entries mastered.</div>
-          <button class="next-btn" id="replayAllBtn" style="margin-top:8px;">Reset & Practice Again</button>
-        </div>`;
-      document.getElementById('replayAllBtn').addEventListener('click', () => {
-        player.mastered = [];
+    if (queue.length === 0) {
+      renderLetterCleared();
+      return;
+    }
+
+    renderQuestion();
+  }
+
+  function renderLetterCleared() {
+    const letter = currentLetter().toUpperCase();
+    const isLast = player.currentLetterIndex >= 25;
+
+    arena.innerHTML = `
+      <div class="state-box">
+        <h2>LETTER ${letter} CLEARED</h2>
+        <p>${isLast ? 'You mastered the entire A–Z vault!' : `All ${currentItems.length} words mastered. Ready for ${ALPHABET[player.currentLetterIndex + 1].toUpperCase()}?`}</p>
+        ${
+          isLast
+            ? ''
+            : `<button class="primary-btn" id="nextLetterBtn">Unlock Letter ${ALPHABET[player.currentLetterIndex + 1].toUpperCase()}</button>`
+        }
+      </div>`;
+
+    const nextBtn = document.getElementById('nextLetterBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        player.currentLetterIndex++;
         DataService.saveProfile(player);
-        updateHud();
-        renderNextCard();
+        loadCurrentLetterStage();
       });
+    }
+  }
+
+  function renderQuestion() {
+    if (queue.length === 0) {
+      renderLetterCleared();
       return;
     }
 
-    if (pool.length > 1 && lastServedEn) {
-      pool = pool.filter(item => item.en !== lastServedEn);
-    }
+    isLocked = false;
+    awaitingContinue = false;
+    currentCard = queue[0];
 
-    const entry = pool[Math.floor(Math.random() * pool.length)];
-    lastServedEn = entry.en;
-    const isMatch = Math.random() < 0.5;
+    const letter = currentLetter();
+    const isRetry = getRetrySet(letter).has(currentCard.en);
+    const enSize = getEnFontSize(currentCard.en);
 
-    currentCard = {
-      ...entry,
-      isMatch,
-      shownThai: isMatch ? entry.th_correct : entry.th_wrong
-    };
+    // Randomize top/bottom option placement
+    const options = Math.random() < 0.5
+      ? [
+          { text: currentCard.th_correct, isCorrect: true },
+          { text: currentCard.th_wrong, isCorrect: false }
+        ]
+      : [
+          { text: currentCard.th_wrong, isCorrect: false },
+          { text: currentCard.th_correct, isCorrect: true }
+        ];
 
-    const cardEl = document.createElement('div');
-    cardEl.className = 'card';
-
-    cardEl.innerHTML = `
-      <div class="swipe-indicator match">✓</div>
-      <div class="swipe-indicator nope">✕</div>
-
-      <div class="audio-zone" id="cardAudioZone">
-        <button class="audio-btn hero" data-audio="normal" aria-label="Listen">🔊</button>
-        <button class="audio-btn slow" data-audio="slow" aria-label="Slow">0.7x</button>
+    arena.innerHTML = `
+      <div class="vocab-card" id="vocabCard">
+        ${isRetry ? '<span class="retry-tag">RETRY</span>' : ''}
+        <div class="en-word" style="font-size:${enSize};">${escapeHtml(currentCard.en)}</div>
+        <div class="audio-row">
+          <button class="audio-btn" id="btnAudioNormal" aria-label="Play audio">🔊</button>
+          <button class="audio-btn slow" id="btnAudioSlow" aria-label="Slow audio">0.7x</button>
+        </div>
       </div>
 
-      <div class="divider"></div>
-
-      <div class="th-zone">
-        <div class="th-text">${escapeHtml(currentCard.shownThai)}</div>
+      <div class="choices" id="choicesBox">
+        ${options
+          .map(
+            (opt, i) => `
+          <button class="choice-btn" data-index="${i}" data-correct="${opt.isCorrect}" style="font-size:${getThOptionFontSize(opt.text)};">
+            ${escapeHtml(opt.text)}
+          </button>`
+          )
+          .join('')}
+        <button class="continue-btn" id="continueBtn">Continue</button>
       </div>
     `;
 
-    cardEl.querySelectorAll('[data-audio]').forEach(btn => {
-      btn.addEventListener('pointerdown', e => e.stopPropagation());
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const heroBtn = cardEl.querySelector('.audio-btn.hero');
-        speakEnglish(currentCard.en, btn.dataset.audio === 'slow' ? 0.7 : 0.95, heroBtn);
-      });
+    const btnNormal = document.getElementById('btnAudioNormal');
+    const btnSlow = document.getElementById('btnAudioSlow');
+
+    btnNormal.addEventListener('click', () => speakEnglish(currentCard.en, 0.95, btnNormal));
+    btnSlow.addEventListener('click', () => speakEnglish(currentCard.en, 0.7, btnNormal));
+
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleChoice(btn));
     });
 
-    attachSwipe(cardEl);
-    cardMount.innerHTML = '';
-    cardMount.appendChild(cardEl);
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      if (awaitingContinue) renderQuestion();
+    });
   }
 
-  function attachSwipe(cardEl) {
-    const indMatch = cardEl.querySelector('.swipe-indicator.match');
-    const indNope = cardEl.querySelector('.swipe-indicator.nope');
-    let dragging = false;
-    let startX = 0;
-    let startY = 0;
-    let dx = 0;
-
-    cardEl.addEventListener('pointerdown', e => {
-      if (isLocked) return;
-      dragging = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      dx = 0;
-      cardEl.setPointerCapture(e.pointerId);
-      cardEl.style.transition = '';
-    });
-
-    cardEl.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      dx = e.clientX - startX;
-      const dy = (e.clientY - startY) * 0.2;
-      cardEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${dx * 0.05}deg)`;
-
-      const ratio = Math.min(1, Math.abs(dx) / SWIPE_THRESHOLD);
-      indMatch.style.opacity = dx > 0 ? ratio : 0;
-      indNope.style.opacity = dx < 0 ? ratio : 0;
-    });
-
-    const release = () => {
-      if (!dragging) return;
-      dragging = false;
-      if (dx >= SWIPE_THRESHOLD) handleAnswer(true, cardEl);
-      else if (dx <= -SWIPE_THRESHOLD) handleAnswer(false, cardEl);
-      else {
-        cardEl.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1)';
-        cardEl.style.transform = 'translate3d(0,0,0) rotate(0deg)';
-        indMatch.style.opacity = 0;
-        indNope.style.opacity = 0;
-      }
-    };
-
-    cardEl.addEventListener('pointerup', release);
-    cardEl.addEventListener('pointercancel', release);
-  }
-
-  function handleAnswer(swipedRight, cardEl) {
+  function handleChoice(selectedBtn) {
     if (isLocked || !currentCard) return;
     isLocked = true;
 
-    const el = cardEl || cardMount.querySelector('.card');
-    const isCorrect = swipedRight === currentCard.isMatch;
+    const isCorrect = selectedBtn.dataset.correct === 'true';
+    const cardEl = document.getElementById('vocabCard');
+    const allBtns = Array.from(document.querySelectorAll('.choice-btn'));
+    const letter = currentLetter();
+
+    allBtns.forEach(b => (b.disabled = true));
     player.totalAnswered++;
+
+    // Remove current item from front of queue
+    queue.shift();
 
     if (isCorrect) {
       player.totalCorrect++;
       player.streak++;
       if (player.streak > player.bestStreak) player.bestStreak = player.streak;
 
-      playSfx('correct');
-      DataService.markMastered(player, currentCard);
+      // Mark mastered & clear from retry list
+      const mastered = getMasteredSet(letter);
+      mastered.add(currentCard.en);
+      player.masteredByLetter[letter] = Array.from(mastered);
 
-      const revealDuration = !currentCard.isMatch ? 1750 : CORRECT_REVEAL_MS;
-
-      if (el) {
-        const audioZone = el.querySelector('#cardAudioZone');
-        const fontSize = getAdaptiveFontSize(currentCard.en);
-        if (audioZone) {
-          audioZone.innerHTML = `<div class="en-reveal" style="font-size:${fontSize};">${escapeHtml(currentCard.en)}</div>`;
-        }
-
-        if (!currentCard.isMatch) {
-          const thZone = el.querySelector('.th-zone');
-          if (thZone) {
-            thZone.innerHTML = `
-              <div class="th-wrong-strike">${escapeHtml(currentCard.th_wrong)}</div>
-              <div class="th-correct-reveal">${escapeHtml(currentCard.th_correct)}</div>
-            `;
-          }
-        }
-
-        el.style.transition = 'transform 0.22s ease, opacity 0.28s ease, box-shadow 0.2s';
-        el.classList.add('glow-correct');
-        el.style.transform = 'translate3d(0, -8px, 0) scale(1.02)';
-        launchMasteryParticles(el);
-
-        setTimeout(() => { el.style.opacity = '0'; }, revealDuration - 260);
-      }
-
-      setTimeout(updateHud, 250);
-      setTimeout(() => {
-        isLocked = false;
-        renderNextCard();
-      }, revealDuration);
-    } else {
-      player.streak = 0;
-      playSfx('wrong');
-      player.mistakes = [
-        { en: currentCard.en, th: currentCard.th_correct },
-        ...player.mistakes.filter(m => m.en !== currentCard.en)
-      ].slice(0, 10);
+      const retries = getRetrySet(letter);
+      retries.delete(currentCard.en);
+      player.retryByLetter[letter] = Array.from(retries);
 
       DataService.saveProfile(player);
-      updateHud();
+      playSfx('correct');
 
-      if (el) {
-        const dir = swipedRight ? 1 : -1;
-        el.style.transition = 'transform 0.24s ease-in, opacity 0.24s ease-in';
-        el.style.transform = `translate3d(${dir * 420}px, 24px, 0) rotate(${dir * 20}deg)`;
-        el.style.opacity = '0';
-      }
+      selectedBtn.classList.add('correct');
+      allBtns.filter(b => b !== selectedBtn).forEach(b => b.classList.add('dim'));
+      cardEl.classList.add('glow-correct');
+      launchParticles(cardEl);
 
-      showWrongReview();
-    }
-  }
-
-  function showWrongReview() {
-    const enEl = document.getElementById('reviewEn');
-    enEl.textContent = currentCard.en;
-    enEl.style.fontSize = getAdaptiveFontSize(currentCard.en);
-
-    document.getElementById('reviewThCorrect').textContent = currentCard.th_correct;
-
-    const wrongEl = document.getElementById('reviewThWrong');
-    if (!currentCard.isMatch) {
-      wrongEl.textContent = currentCard.th_wrong;
-      wrongEl.style.display = 'block';
+      setTimeout(renderHud, 200);
+      setTimeout(() => renderQuestion(), 680);
     } else {
-      wrongEl.style.display = 'none';
+      player.streak = 0;
+
+      // Track incorrect word and re-insert into queue (3 spots later or at end)
+      const retries = getRetrySet(letter);
+      retries.add(currentCard.en);
+      player.retryByLetter[letter] = Array.from(retries);
+
+      const insertAt = Math.min(queue.length, 3);
+      queue.splice(insertAt, 0, currentCard);
+
+      DataService.saveProfile(player);
+      playSfx('wrong');
+      renderHud();
+
+      selectedBtn.classList.add('wrong');
+      const correctBtn = allBtns.find(b => b.dataset.correct === 'true');
+      if (correctBtn) correctBtn.classList.add('correct');
+      cardEl.classList.add('glow-wrong');
+
+      awaitingContinue = true;
+      document.getElementById('continueBtn').classList.add('show');
     }
-    reviewOverlay.classList.add('show');
-  }
-
-  function closeReview() {
-    if (!reviewOverlay.classList.contains('show')) return;
-    reviewOverlay.classList.remove('show');
-    isLocked = false;
-    renderNextCard();
   }
 
   // =========================================================================
-  // 6. CONTROLS & DASHBOARD
+  // 6. DASHBOARD & KEYBOARD SHORTCUTS
   // =========================================================================
-  document.getElementById('reviewNextBtn').addEventListener('click', closeReview);
-  document.getElementById('reviewAudioBtn').addEventListener('click', () => {
-    if (currentCard) speakEnglish(currentCard.en, 0.95);
-  });
-
-  document.getElementById('btnNope').addEventListener('click', () => handleAnswer(false));
-  document.getElementById('btnMatch').addEventListener('click', () => handleAnswer(true));
-  document.getElementById('btnReplay').addEventListener('click', () => {
-    if (!currentCard) return;
-    const heroBtn = cardMount.querySelector('.audio-btn.hero');
-    speakEnglish(currentCard.en, 0.95, heroBtn);
-  });
-
-  document.getElementById('soundToggleBtn').addEventListener('click', () => {
-    player.soundEnabled = !player.soundEnabled;
-    DataService.saveProfile(player);
-    updateHud();
-  });
-
   function openDashboard() {
-    const total = DataService.allItems.length;
-    const mastered = player.mastered.length;
-    const remaining = Math.max(0, total - mastered);
+    const totalMastered = Object.values(player.masteredByLetter).reduce((sum, arr) => sum + arr.length, 0);
     const acc = player.totalAnswered ? Math.round((player.totalCorrect / player.totalAnswered) * 100) : 0;
 
-    document.getElementById('statMastered').textContent = mastered;
-    document.getElementById('statRemaining').textContent = remaining;
+    document.getElementById('statMastered').textContent = totalMastered;
     document.getElementById('statAcc').textContent = `${acc}%`;
     document.getElementById('statBestStreak').textContent = `🔥 ${player.bestStreak}`;
+    document.getElementById('statLetter').textContent = currentLetter().toUpperCase();
 
-    const listEl = document.getElementById('mistakesList');
-    listEl.innerHTML = player.mistakes.length
-      ? player.mistakes.map(m => `<div class="mistake-item"><div class="en">${escapeHtml(m.en)}</div><div class="th">${escapeHtml(m.th)}</div></div>`).join('')
-      : `<div style="color:var(--muted); font-size:0.84rem; text-align:center; padding:8px;">Clean record</div>`;
+    document.getElementById('azGrid').innerHTML = ALPHABET.map((ch, idx) => {
+      const cls = idx < player.currentLetterIndex ? 'done' : idx === player.currentLetterIndex ? 'active' : '';
+      return `<div class="az-chip ${cls}">${ch.toUpperCase()}</div>`;
+    }).join('');
 
     dashboardModal.classList.add('open');
   }
@@ -577,35 +541,38 @@
     if (e.target === dashboardModal) dashboardModal.classList.remove('open');
   });
 
+  document.getElementById('soundToggleBtn').addEventListener('click', () => {
+    player.soundEnabled = !player.soundEnabled;
+    DataService.saveProfile(player);
+    renderHud();
+  });
+
   document.getElementById('googleAuthBtn').addEventListener('click', () => DataService.signInWithGoogle());
 
   document.getElementById('resetBtn').addEventListener('click', () => {
-    if (confirm('Reset all mastered progress?')) {
+    if (confirm('Reset all A–Z progress?')) {
       localStorage.removeItem(STORAGE_KEY);
       player = DataService.loadProfile();
-      updateHud();
       dashboardModal.classList.remove('open');
-      renderNextCard();
+      loadCurrentLetterStage();
     }
   });
 
   window.addEventListener('keydown', e => {
     if (dashboardModal.classList.contains('open')) return;
-    if (reviewOverlay.classList.contains('show')) {
+    if (awaitingContinue) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        closeReview();
+        renderQuestion();
       }
       return;
     }
-    if (e.key === 'ArrowLeft') handleAnswer(false);
-    else if (e.key === 'ArrowRight') handleAnswer(true);
+    const btns = document.querySelectorAll('.choice-btn');
+    if ((e.key === '1' || e.key === 'ArrowUp') && btns[0]) handleChoice(btns[0]);
+    else if ((e.key === '2' || e.key === 'ArrowDown') && btns[1]) handleChoice(btns[1]);
     else if (e.key === ' ') {
       e.preventDefault();
-      if (currentCard) {
-        const heroBtn = cardMount.querySelector('.audio-btn.hero');
-        speakEnglish(currentCard.en, 0.95, heroBtn);
-      }
+      if (currentCard) speakEnglish(currentCard.en, 0.95, document.getElementById('btnAudioNormal'));
     }
   });
 
@@ -615,9 +582,8 @@
     initVoices();
     resizeFx();
     window.addEventListener('resize', resizeFx);
-    await DataService.loadDatabase();
-    updateHud();
-    renderNextCard();
+    await DataService.loadManifest();
+    await loadCurrentLetterStage();
   }
 
   init();
