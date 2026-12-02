@@ -7,11 +7,16 @@
     anonKey: ''
   };
 
-  const STORAGE_KEY = 'swipelago_az_v1';
+  const STORAGE_KEY = 'swipelago_az_v2';
   const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
 
+  // Composite key: allows same word with different POS (e.g. "address|n." vs "address|v.")
+  function makeItemKey(en, pos) {
+    return `${String(en || '').trim().toLowerCase()}|${String(pos || '').trim().toLowerCase()}`;
+  }
+
   // =========================================================================
-  // 1. DATA SERVICE (db/{letter}/{letter}_001.jsonl via db/manifest.json)
+  // 1. DATA SERVICE (Auto-Deduplicate + Auto-Sort A-Z + Supabase Ready)
   // =========================================================================
   const DataService = {
     supabase: null,
@@ -47,56 +52,69 @@
     async loadLetter(letter) {
       if (this.letterCache.has(letter)) return this.letterCache.get(letter);
 
-      // Production Supabase mode
+      let rawItems = [];
+
       if (this.supabase) {
         const { data, error } = await this.supabase.rpc('get_letter_vocab', { target_letter: letter });
-        if (!error && data) {
-          this.letterCache.set(letter, data);
-          return data;
+        if (!error && data) rawItems = data;
+      } else {
+        const files = this.manifest[letter] || [];
+        if (files.length > 0) {
+          const arrays = await Promise.all(
+            files.map(async file => {
+              try {
+                const res = await fetch(`./db/${letter}/${file}`);
+                if (!res.ok) return [];
+                const text = await res.text();
+                return text
+                  .split('\n')
+                  .map(l => l.trim())
+                  .filter(Boolean)
+                  .map(line => JSON.parse(line));
+              } catch {
+                return [];
+              }
+            })
+          );
+          rawItems = arrays.flat();
         }
       }
 
-      // Static mode: fetch all batch files under db/{letter}/
-      const files = this.manifest[letter] || [];
-      if (files.length === 0) {
-        this.letterCache.set(letter, []);
-        return [];
-      }
+      // 1) Deduplicate by (en + pos) so daily additions never create duplicates
+      const uniqueMap = new Map();
+      rawItems.forEach(item => {
+        if (!item?.en || !item?.th_correct || !item?.th_wrong) return;
+        const cleanEn = item.en.trim();
+        const cleanPos = (item.pos || '').trim();
+        const key = makeItemKey(cleanEn, cleanPos);
 
-      const arrays = await Promise.all(
-        files.map(async file => {
-          try {
-            const res = await fetch(`./db/${letter}/${file}`);
-            if (!res.ok) return [];
-            const text = await res.text();
-            return text
-              .split('\n')
-              .map(l => l.trim())
-              .filter(Boolean)
-              .map(line => JSON.parse(line));
-          } catch {
-            return [];
-          }
-        })
-      );
-
-      // Deduplicate by exact English word
-      const map = new Map();
-      arrays.flat().forEach(item => {
-        if (item?.en && !map.has(item.en)) map.set(item.en, item);
+        if (!uniqueMap.has(key)) {
+          uniqueMap.set(key, {
+            key,
+            en: cleanEn,
+            pos: cleanPos,
+            th_correct: item.th_correct.trim(),
+            th_wrong: item.th_wrong.trim()
+          });
+        }
       });
 
-      const items = Array.from(map.values());
-      this.letterCache.set(letter, items);
-      return items;
+      // 2) Sort strictly in alphabetical order (A -> Z), then by part of speech
+      const sorted = Array.from(uniqueMap.values()).sort((a, b) => {
+        const cmp = a.en.localeCompare(b.en, 'en', { sensitivity: 'base' });
+        return cmp !== 0 ? cmp : a.pos.localeCompare(b.pos, 'en', { sensitivity: 'base' });
+      });
+
+      this.letterCache.set(letter, sorted);
+      return sorted;
     },
 
     loadProfile() {
       const defaults = {
         userId: null,
-        currentLetterIndex: 0, // 0 = 'a' ... 25 = 'z'
-        masteredByLetter: {},  // { a: ['abandon', ...], b: [...] }
-        retryByLetter: {},     // { a: ['absorb', ...] }
+        currentLetterIndex: 0,
+        masteredByLetter: {}, // { a: ['abandon|v.', 'address|n.', ...] }
+        retryByLetter: {},    // { a: ['account for|phr. v.'] }
         streak: 0,
         bestStreak: 0,
         totalAnswered: 0,
@@ -267,13 +285,13 @@
   }
 
   // =========================================================================
-  // 4. ADAPTIVE TYPOGRAPHY (English Card + Thai Choice Buttons)
+  // 4. ADAPTIVE TYPOGRAPHY
   // =========================================================================
   function getEnFontSize(text) {
     const len = text.length;
     if (len <= 10) return '2.35rem';
-    if (len <= 18) return '1.95rem';
-    if (len <= 30) return '1.55rem';
+    if (len <= 18) return '1.9rem';
+    if (len <= 28) return '1.55rem';
     return '1.3rem';
   }
 
@@ -319,17 +337,18 @@
 
   function renderHud() {
     const letter = currentLetter();
-    const masteredCount = (player.masteredByLetter[letter] || []).length;
+    const masteredSet = getMasteredSet(letter);
+    // Count only mastered items that exist in the current loaded database
+    const validMasteredCount = currentItems.filter(i => masteredSet.has(i.key)).length;
     const total = currentItems.length;
-    const pct = total > 0 ? Math.min(100, (masteredCount / total) * 100) : 0;
+    const pct = total > 0 ? Math.min(100, (validMasteredCount / total) * 100) : 0;
 
     document.getElementById('hudLetter').textContent = `LETTER ${letter.toUpperCase()}`;
-    document.getElementById('hudCount').textContent = `${masteredCount} / ${total}`;
+    document.getElementById('hudCount').textContent = `${validMasteredCount} / ${total}`;
     document.getElementById('hudStreak').textContent = `🔥 ${player.streak}`;
     document.getElementById('progressFill').style.width = `${pct}%`;
     document.getElementById('soundToggleBtn').textContent = player.soundEnabled ? '🔊' : '🔇';
 
-    // Render 26-segment A-Z bar
     azJourney.innerHTML = ALPHABET.map((ch, idx) => {
       const cls = idx < player.currentLetterIndex ? 'done' : idx === player.currentLetterIndex ? 'active' : '';
       return `<div class="az-seg ${cls}" title="${ch.toUpperCase()}"></div>`;
@@ -341,8 +360,8 @@
     currentItems = await DataService.loadLetter(letter);
     const mastered = getMasteredSet(letter);
 
-    // Remaining unmastered words in alphabetical order
-    queue = currentItems.filter(item => !mastered.has(item.en));
+    // Only unmastered words, strictly in sorted alphabetical order
+    queue = currentItems.filter(item => !mastered.has(item.key));
     renderHud();
 
     if (currentItems.length === 0) {
@@ -369,7 +388,7 @@
     arena.innerHTML = `
       <div class="state-box">
         <h2>LETTER ${letter} CLEARED</h2>
-        <p>${isLast ? 'You mastered the entire A–Z vault!' : `All ${currentItems.length} words mastered. Ready for ${ALPHABET[player.currentLetterIndex + 1].toUpperCase()}?`}</p>
+        <p>${isLast ? 'You mastered the entire A–Z vault!' : `All ${currentItems.length} entries mastered. Ready for ${ALPHABET[player.currentLetterIndex + 1].toUpperCase()}?`}</p>
         ${
           isLast
             ? ''
@@ -398,10 +417,9 @@
     currentCard = queue[0];
 
     const letter = currentLetter();
-    const isRetry = getRetrySet(letter).has(currentCard.en);
+    const isRetry = getRetrySet(letter).has(currentCard.key);
     const enSize = getEnFontSize(currentCard.en);
 
-    // Randomize top/bottom option placement
     const options = Math.random() < 0.5
       ? [
           { text: currentCard.th_correct, isCorrect: true },
@@ -415,6 +433,7 @@
     arena.innerHTML = `
       <div class="vocab-card" id="vocabCard">
         ${isRetry ? '<span class="retry-tag">RETRY</span>' : ''}
+        ${currentCard.pos ? `<span class="pos-badge">${escapeHtml(currentCard.pos)}</span>` : ''}
         <div class="en-word" style="font-size:${enSize};">${escapeHtml(currentCard.en)}</div>
         <div class="audio-row">
           <button class="audio-btn" id="btnAudioNormal" aria-label="Play audio">🔊</button>
@@ -462,7 +481,6 @@
     allBtns.forEach(b => (b.disabled = true));
     player.totalAnswered++;
 
-    // Remove current item from front of queue
     queue.shift();
 
     if (isCorrect) {
@@ -470,13 +488,12 @@
       player.streak++;
       if (player.streak > player.bestStreak) player.bestStreak = player.streak;
 
-      // Mark mastered & clear from retry list
       const mastered = getMasteredSet(letter);
-      mastered.add(currentCard.en);
+      mastered.add(currentCard.key);
       player.masteredByLetter[letter] = Array.from(mastered);
 
       const retries = getRetrySet(letter);
-      retries.delete(currentCard.en);
+      retries.delete(currentCard.key);
       player.retryByLetter[letter] = Array.from(retries);
 
       DataService.saveProfile(player);
@@ -492,11 +509,11 @@
     } else {
       player.streak = 0;
 
-      // Track incorrect word and re-insert into queue (3 spots later or at end)
       const retries = getRetrySet(letter);
-      retries.add(currentCard.en);
+      retries.add(currentCard.key);
       player.retryByLetter[letter] = Array.from(retries);
 
+      // Re-insert into queue 3 spots later so user practices it again
       const insertAt = Math.min(queue.length, 3);
       queue.splice(insertAt, 0, currentCard);
 
