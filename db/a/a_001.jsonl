@@ -1,500 +1,100 @@
-{"en":"aback","pos":"adv.","th_correct":"ตกตะลึง / ตั้งตัวไม่ทัน","th_wrong":"ถอยหลังกลับอย่างช้าๆ"}
-{"en":"abandon","pos":"v.","th_correct":"ละทิ้ง / ปล่อยทิ้งไว้","th_wrong":"เก็บรักษาไว้อย่างดี"}
-{"en":"abandoned","pos":"adj.","th_correct":"ถูกทิ้งร้าง","th_wrong":"ได้รับการบูรณะใหม่"}
-{"en":"abandonment","pos":"n.","th_correct":"การทอดทิ้ง / การล้มเลิก","th_wrong":"การรับอุปการะ"}
-{"en":"abashed","pos":"adj.","th_correct":"เขินอาย / กระอักกระอ่วน","th_wrong":"ภูมิใจในตัวเอง"}
-{"en":"abate","pos":"v.","th_correct":"ทุเลาลง / บรรเทาลง","th_wrong":"ทวีความรุนแรงขึ้น"}
-{"en":"abbey","pos":"n.","th_correct":"สำนักสงฆ์ / โบสถ์ใหญ่","th_wrong":"ป้อมปราการโบราณ"}
-{"en":"abbreviate","pos":"v.","th_correct":"ย่อคำให้สั้นลง","th_wrong":"ขยายความให้ยาวขึ้น"}
-{"en":"abbreviation","pos":"n.","th_correct":"คำย่อ / อักษรย่อ","th_wrong":"คำอธิบายเพิ่มเติม"}
-{"en":"abdicate","pos":"v.","th_correct":"สละราชสมบัติ / สละอำนาจ","th_wrong":"ขึ้นครองราชย์"}
-{"en":"abdomen","pos":"n.","th_correct":"ช่องท้อง / หน้าท้อง","th_wrong":"แผ่นหลังส่วนบน"}
-{"en":"abdominal","pos":"adj.","th_correct":"เกี่ยวกับช่องท้อง","th_wrong":"เกี่ยวกับทรวงอก"}
-{"en":"abduct","pos":"v.","th_correct":"ลักพาตัว","th_wrong":"ช่วยเหลือให้ปลอดภัย"}
-{"en":"abduction","pos":"n.","th_correct":"การลักพาตัว","th_wrong":"การส่งตัวผู้ร้ายข้ามแดน"}
-{"en":"aberration","pos":"n.","th_correct":"ความผิดปกติ / ความคลาดเคลื่อน","th_wrong":"มาตรฐานทั่วไป"}
-{"en":"abet","pos":"v.","th_correct":"สนับสนุนให้ทำผิด","th_wrong":"ขัดขวางการกระทำผิด"}
-{"en":"abhor","pos":"v.","th_correct":"เกลียดชังอย่างรุนแรง","th_wrong":"ชื่นชมอย่างสุดซึ้ง"}
-{"en":"abhorrent","pos":"adj.","th_correct":"น่ารังเกียจอย่างยิ่ง","th_wrong":"น่าประทับใจมาก"}
-{"en":"abide","pos":"v.","th_correct":"อดทน / ยอมรับได้","th_wrong":"ต่อต้านอย่างหนัก"}
-{"en":"abide by","pos":"phr. v.","th_correct":"ปฏิบัติตามกฎหรือข้อตกลง","th_wrong":"ฝ่าฝืนข้อตกลง"}
-{"en":"abiding","pos":"adj.","th_correct":"ยั่งยืน / คงอยู่นาน","th_wrong":"ชั่วคราวไม่จีรัง"}
-{"en":"ability","pos":"n.","th_correct":"ความสามารถ","th_wrong":"ความรับผิดชอบ"}
-{"en":"abject","pos":"adj.","th_correct":"แร้นแค้น / น่าสมเพช","th_wrong":"ร่ำรวยและสง่างาม"}
-{"en":"ablaze","pos":"adj.","th_correct":"ลุกไหม้เป็นเปลวไฟ","th_wrong":"เปียกชุ่มไปด้วยน้ำ"}
-{"en":"able","pos":"adj.","th_correct":"สามารถทำได้","th_wrong":"ไร้ความสามารถ"}
-{"en":"able-bodied","pos":"adj.","th_correct":"ร่างกายแข็งแรงสมบูรณ์","th_wrong":"อ่อนแอและเจ็บป่วย"}
-{"en":"abnormal","pos":"adj.","th_correct":"ผิดปกติ","th_wrong":"เป็นไปตามปกติ"}
-{"en":"abnormality","pos":"n.","th_correct":"ความผิดปกติ","th_wrong":"ความสม่ำเสมอ"}
-{"en":"abnormally","pos":"adv.","th_correct":"อย่างผิดปกติ","th_wrong":"อย่างธรรมดาสามัญ"}
-{"en":"aboard","pos":"adv.","th_correct":"บนเรือ / บนเครื่องบิน / บนรถไฟ","th_wrong":"นอกชายฝั่งทะเล"}
-{"en":"abode","pos":"n.","th_correct":"ที่อยู่อาศัย / บ้านพัก","th_wrong":"สถานที่ทำงาน"}
-{"en":"abolish","pos":"v.","th_correct":"ยกเลิก (กฎหมาย/ระบบ)","th_wrong":"บังคับใช้กฎหมายใหม่"}
-{"en":"abolition","pos":"n.","th_correct":"การยกเลิก / การล้มล้าง","th_wrong":"การก่อตั้งขึ้นใหม่"}
-{"en":"abominable","pos":"adj.","th_correct":"น่ารังเกียจ / แย่มาก","th_wrong":"ยอดเยี่ยมไร้ที่ติ"}
-{"en":"abomination","pos":"n.","th_correct":"สิ่งที่น่ารังเกียจอย่างยิ่ง","th_wrong":"สิ่งที่น่าภาคภูมิใจ"}
-{"en":"aboriginal","pos":"adj.","th_correct":"ชนพื้นเมืองดั้งเดิม","th_wrong":"ผู้อพยพจากต่างถิ่น"}
-{"en":"abort","pos":"v.","th_correct":"ยกเลิกกลางคัน / ทำแท้ง","th_wrong":"ดำเนินการต่อจนจบ"}
-{"en":"abortion","pos":"n.","th_correct":"การทำแท้ง","th_wrong":"การคลอดบุตร"}
-{"en":"abortive","pos":"adj.","th_correct":"ล้มเหลวไม่เป็นผล","th_wrong":"ประสบความสำเร็จงดงาม"}
-{"en":"abound","pos":"v.","th_correct":"มีอยู่มากมายอุดมสมบูรณ์","th_wrong":"ขาดแคลนอย่างหนัก"}
-{"en":"about","pos":"prep.","th_correct":"เกี่ยวกับ / ประมาณ","th_wrong":"ปราศจาก"}
-{"en":"about-face","pos":"n.","th_correct":"การเปลี่ยนจุดยืนกะทันหัน","th_wrong":"การยืนกรานคำเดิม"}
-{"en":"above","pos":"prep.","th_correct":"เหนือกว่า / ข้างบน","th_wrong":"ข้างใต้"}
-{"en":"aboveboard","pos":"adj.","th_correct":"โปร่งใส / ซื่อสัตย์เปิดเผย","th_wrong":"ลับลมคมในไม่โปร่งใส"}
-{"en":"abrasion","pos":"n.","th_correct":"รอยถลอก / การเสียดสี","th_wrong":"รอยฟกช้ำภายใน"}
-{"en":"abrasive","pos":"adj.","th_correct":"หยาบกระด้าง / พูดจาบาดหู","th_wrong":"อ่อนโยนและนุ่มนวล"}
-{"en":"abreast","pos":"adv.","th_correct":"เคียงข้างกัน / ทันเหตุการณ์","th_wrong":"ล้าหลังและตามไม่ทัน"}
-{"en":"abridge","pos":"v.","th_correct":"ย่อเรื่องให้สั้นลง","th_wrong":"แต่งเรื่องเพิ่มเติม"}
-{"en":"abridged","pos":"adj.","th_correct":"ฉบับย่อ / ถูกตัดทอน","th_wrong":"ฉบับสมบูรณ์ครบถ้วน"}
-{"en":"abroad","pos":"adv.","th_correct":"ในต่างประเทศ","th_wrong":"ในเขตชนบท"}
-{"en":"abrupt","pos":"adj.","th_correct":"กะทันหัน / ห้วน","th_wrong":"ค่อยเป็นค่อยไป"}
-{"en":"abruptly","pos":"adv.","th_correct":"อย่างกะทันหัน / อย่างห้วนๆ","th_wrong":"อย่างนุ่มนวลและช้าๆ"}
-{"en":"abscess","pos":"n.","th_correct":"ฝีหนอง","th_wrong":"แผลเป็นจางๆ"}
-{"en":"abscond","pos":"v.","th_correct":"หลบหนีไปอย่างลับๆ","th_wrong":"เข้ามอบตัวกับตำรวจ"}
-{"en":"absence","pos":"n.","th_correct":"การขาดหายไป / การไม่อยู่","th_wrong":"การเข้าร่วมประชุม"}
-{"en":"absent","pos":"adj.","th_correct":"ขาดเรียน / ไม่อยู่","th_wrong":"มาตรงเวลาเสมอ"}
-{"en":"absentee","pos":"n.","th_correct":"ผู้ที่ขาดงานหรือไม่อยู่","th_wrong":"ผู้เข้าร่วมกิจกรรม"}
-{"en":"absent-minded","pos":"adj.","th_correct":"ใจลอย / ขี้ลืม","th_wrong":"มีสมาธิและรอบคอบ"}
-{"en":"absolute","pos":"adj.","th_correct":"อย่างสมบูรณ์ / เด็ดขาด","th_wrong":"ไม่แน่นอน / ชั่วคราว"}
-{"en":"absolutely","pos":"adv.","th_correct":"อย่างแน่นอนที่สุด","th_wrong":"แทบจะไม่เลย"}
-{"en":"absolution","pos":"n.","th_correct":"การยกโทษบาป / การพ้นผิด","th_wrong":"การตัดสินลงโทษ"}
-{"en":"absolve","pos":"v.","th_correct":"ยกโทษให้ / ทำให้พ้นผิด","th_wrong":"กล่าวหาว่ามีความผิด"}
-{"en":"absorb","pos":"v.","th_correct":"ดูดซับ / ซึมซับ","th_wrong":"ปล่อยออกมา"}
-{"en":"absorbed","pos":"adj.","th_correct":"หมกมุ่น / ตั้งใจจดจ่อ","th_wrong":"เบื่อหน่ายและเหม่อลอย"}
-{"en":"absorbent","pos":"adj.","th_correct":"ซึ่งดูดซับน้ำได้ดี","th_wrong":"ซึ่งกันน้ำได้สนิท"}
-{"en":"absorbing","pos":"adj.","th_correct":"น่าติดตาม / ชวนหลงใหล","th_wrong":"น่าเบื่อและจำเจ"}
-{"en":"absorption","pos":"n.","th_correct":"การดูดซึม / การซึมซับ","th_wrong":"การระเหยกลายเป็นไอ"}
-{"en":"abstain","pos":"v.","th_correct":"งดเว้น / งดออกเสียง","th_wrong":"เข้าร่วมอย่างเต็มที่"}
-{"en":"abstinence","pos":"n.","th_correct":"การงดเว้น (เหล้า/อาหาร/กาม)","th_wrong":"การเสพติดอย่างหนัก"}
-{"en":"abstract","pos":"adj.","th_correct":"เป็นนามธรรม","th_wrong":"จับต้องได้จริง"}
-{"en":"abstract","pos":"n.","th_correct":"บทคัดย่อ","th_wrong":"ภาคผนวกท้ายเล่ม"}
-{"en":"abstraction","pos":"n.","th_correct":"แนวคิดที่เป็นนามธรรม","th_wrong":"วัตถุที่มองเห็นได้"}
-{"en":"absurd","pos":"adj.","th_correct":"ไร้สาระ / เหลวไหล","th_wrong":"มีเหตุผลน่าเชื่อถือ"}
-{"en":"absurdity","pos":"n.","th_correct":"ความเหลวไหลไร้เหตุผล","th_wrong":"ความจริงอันน่าทึ่ง"}
-{"en":"abundance","pos":"n.","th_correct":"ความอุดมสมบูรณ์ / ความมีมากมาย","th_wrong":"ภาวะขาดแคลน"}
-{"en":"abundant","pos":"adj.","th_correct":"อุดมสมบูรณ์ / มีมากมาย","th_wrong":"หายากและมีจำกัด"}
-{"en":"abundantly","pos":"adv.","th_correct":"อย่างมากมาย / อย่างชัดเจน","th_wrong":"อย่างกระจัดกระจาย"}
-{"en":"abuse","pos":"n.","th_correct":"การทารุณกรรม / การใช้ในทางผิด","th_wrong":"การดูแลเอาใจใส่"}
-{"en":"abuse","pos":"v.","th_correct":"ทำร้าย / ใช้ในทางที่ผิด","th_wrong":"ปกป้องคุ้มครอง"}
-{"en":"abusive","pos":"adj.","th_correct":"หยาบคาย / ใช้ความรุนแรง","th_wrong":"สุภาพและอ่อนโยน"}
-{"en":"abysmal","pos":"adj.","th_correct":"แย่มาก / เลวร้ายสุดๆ","th_wrong":"ยอดเยี่ยมเกินคาด"}
-{"en":"abyss","pos":"n.","th_correct":"หุบเหวลึกไร้ก้นบึ้ง","th_wrong":"ยอดเขาสูงเสียดฟ้า"}
-{"en":"academia","pos":"n.","th_correct":"แวดวงวิชาการ / โลกมหาวิทยาลัย","th_wrong":"แวดวงธุรกิจการค้า"}
-{"en":"academic","pos":"adj.","th_correct":"ทางวิชาการ","th_wrong":"ทางด้านกีฬา"}
-{"en":"academic","pos":"n.","th_correct":"นักวิชาการ / อาจารย์มหาวิทยาลัย","th_wrong":"นักลงทุนในตลาดหุ้น"}
-{"en":"academy","pos":"n.","th_correct":"สถาบันการศึกษา / โรงเรียนเฉพาะทาง","th_wrong":"โรงงานอุตสาหกรรม"}
-{"en":"accede","pos":"v.","th_correct":"ยินยอมตามคำขอ / ขึ้นรับตำแหน่ง","th_wrong":"ปฏิเสธเสียงแข็ง"}
-{"en":"accelerate","pos":"v.","th_correct":"เร่งความเร็ว","th_wrong":"ชะลอตัวลง"}
-{"en":"acceleration","pos":"n.","th_correct":"อัตราเร่ง / การเร่งความเร็ว","th_wrong":"การหยุดชะงัก"}
-{"en":"accelerator","pos":"n.","th_correct":"คันเร่ง / ตัวเร่งปฏิกิริยา","th_wrong":"แป้นเบรกรถยนต์"}
-{"en":"accent","pos":"n.","th_correct":"สำเนียง / การเน้นเสียง","th_wrong":"ความเงียบสงัด"}
-{"en":"accent","pos":"v.","th_correct":"เน้นย้ำให้โดดเด่น","th_wrong":"ลดทอนความสำคัญ"}
-{"en":"accentuate","pos":"v.","th_correct":"เน้นให้เห็นชัดเจนยิ่งขึ้น","th_wrong":"ปิดบังซ่อนเร้นไว้"}
-{"en":"accept","pos":"v.","th_correct":"ยอมรับ","th_wrong":"ปฏิเสธ"}
-{"en":"acceptable","pos":"adj.","th_correct":"เป็นที่ยอมรับได้","th_wrong":"ไม่เหมาะสมอย่างยิ่ง"}
-{"en":"acceptance","pos":"n.","th_correct":"การยอมรับ","th_wrong":"การคัดค้าน"}
-{"en":"access","pos":"n.","th_correct":"การเข้าถึง / ทางเข้า","th_wrong":"การปิดกั้น"}
-{"en":"access","pos":"v.","th_correct":"เข้าถึงข้อมูล / เข้าไปใช้","th_wrong":"ลบข้อมูลทิ้ง"}
-{"en":"accessible","pos":"adj.","th_correct":"เข้าถึงได้ง่าย / เข้าใจง่าย","th_wrong":"ลึกลับและเข้าถึงยาก"}
-{"en":"accessory","pos":"n.","th_correct":"เครื่องประดับ / อุปกรณ์เสริม / ผู้สมรู้ร่วมคิด","th_wrong":"ชิ้นส่วนหลักของเครื่อง"}
-{"en":"accident","pos":"n.","th_correct":"อุบัติเหตุ / ความบังเอิญ","th_wrong":"ความตั้งใจล่วงหน้า"}
-{"en":"accidental","pos":"adj.","th_correct":"โดยบังเอิญ / ไม่ได้ตั้งใจ","th_wrong":"วางแผนไว้อย่างดี"}
-{"en":"accidentally","pos":"adv.","th_correct":"อย่างไม่ตั้งใจ / โดยบังเอิญ","th_wrong":"อย่างจงใจ"}
-{"en":"acclaim","pos":"n.","th_correct":"เสียงชื่นชม / การยกย่อง","th_wrong":"เสียงวิพากษ์วิจารณ์"}
-{"en":"acclaim","pos":"v.","th_correct":"ยกย่องชมเชยอย่างกว้างขวาง","th_wrong":"ตำหนิอย่างรุนแรง"}
-{"en":"acclaimed","pos":"adj.","th_correct":"ได้รับการยกย่องชื่นชม","th_wrong":"ถูกปฏิเสธจากสังคม"}
-{"en":"acclimate","pos":"v.","th_correct":"ปรับตัวให้ชินกับสภาพแวดล้อม","th_wrong":"หลบหนีจากสภาพอากาศ"}
-{"en":"accolade","pos":"n.","th_correct":"รางวัลเกียรติยศ / คำชมเชย","th_wrong":"บทลงโทษทางวินัย"}
-{"en":"accommodate","pos":"v.","th_correct":"จัดหาที่พัก / รองรับได้","th_wrong":"ขับไล่ออกไป"}
-{"en":"accommodating","pos":"adj.","th_correct":"เอื้อเฟื้อ / พร้อมช่วยเหลือ","th_wrong":"เห็นแก่ตัวและดื้อรั้น"}
-{"en":"accommodation","pos":"n.","th_correct":"ที่พักอาศัย / การประนีประนอม","th_wrong":"การเดินทางระยะไกล"}
-{"en":"accompaniment","pos":"n.","th_correct":"เครื่องเคียง / ดนตรีประกอบ","th_wrong":"อาหารจานหลัก"}
-{"en":"accompany","pos":"v.","th_correct":"ไปเป็นเพื่อน / มาพร้อมกับ","th_wrong":"ปล่อยให้อยู่ลำพัง"}
-{"en":"accomplice","pos":"n.","th_correct":"ผู้สมรู้ร่วมคิดในการทำผิด","th_wrong":"พยานปากเอกในศาล"}
-{"en":"accomplish","pos":"v.","th_correct":"ทำให้สำเร็จลุล่วง","th_wrong":"ล้มเลิกกลางคัน"}
-{"en":"accomplished","pos":"adj.","th_correct":"เชี่ยวชาญ / ประสบความสำเร็จ","th_wrong":"มือใหม่ไร้ประสบการณ์"}
-{"en":"accomplishment","pos":"n.","th_correct":"ความสำเร็จ / ผลงาน","th_wrong":"ความล้มเหลว"}
-{"en":"accord","pos":"n.","th_correct":"ข้อตกลง / ความสอดคล้อง","th_wrong":"ความขัดแย้ง"}
-{"en":"accord","pos":"v.","th_correct":"มอบให้ / สอดคล้องกัน","th_wrong":"ยึดคืนกลับไป"}
-{"en":"accordance","pos":"n.","th_correct":"การปฏิบัติตาม / ความสอดคล้อง","th_wrong":"การฝ่าฝืนกฎ"}
-{"en":"according to","pos":"prep.","th_correct":"ตามที่ระบุไว้ / ตามคำกล่าวของ","th_wrong":"ตรงกันข้ามกับ"}
-{"en":"accordingly","pos":"adv.","th_correct":"ดังนั้น / ตามความเหมาะสม","th_wrong":"อย่างไร้เหตุผล"}
-{"en":"accordion","pos":"n.","th_correct":"หีบเพลงชัก","th_wrong":"กลองชุด"}
-{"en":"accost","pos":"v.","th_correct":"เข้าประชิดตัวเพื่อพูดด้วยอย่างก้าวร้าว","th_wrong":"เดินหลบเลี่ยงไปอีกทาง"}
-{"en":"account","pos":"n.","th_correct":"บัญชี / คำบอกเล่า","th_wrong":"ใบเสร็จรับเงิน"}
-{"en":"account","pos":"v.","th_correct":"ถือว่าเป็น / คิดว่าเป็น","th_wrong":"มองข้ามไป"}
-{"en":"account for","pos":"phr. v.","th_correct":"อธิบายเหตุผล / คิดเป็นสัดส่วน","th_wrong":"ปิดบัญชีธนาคาร"}
-{"en":"accountability","pos":"n.","th_correct":"ความรับผิดชอบที่ตรวจสอบได้","th_wrong":"การปัดความรับผิดชอบ"}
-{"en":"accountable","pos":"adj.","th_correct":"ต้องรับผิดชอบและชี้แจงได้","th_wrong":"ไม่มีส่วนเกี่ยวข้อง"}
-{"en":"accountancy","pos":"n.","th_correct":"วิชาชีพบัญชี","th_wrong":"วิชาชีพกฎหมาย"}
-{"en":"accountant","pos":"n.","th_correct":"นักบัญชี","th_wrong":"สถาปนิก"}
-{"en":"accounting","pos":"n.","th_correct":"การทำบัญชี","th_wrong":"การตลาดออนไลน์"}
-{"en":"accredit","pos":"v.","th_correct":"รับรองมาตรฐาน / มอบอำนาจ","th_wrong":"เพิกถอนใบอนุญาต"}
-{"en":"accredited","pos":"adj.","th_correct":"ได้รับการรับรองมาตรฐาน","th_wrong":"ไม่ได้รับอนุญาต"}
-{"en":"accrue","pos":"v.","th_correct":"พอกพูนขึ้น / สะสมเพิ่มขึ้น","th_wrong":"ลดน้อยลงเรื่อยๆ"}
-{"en":"accumulate","pos":"v.","th_correct":"สะสม / รวบรวมเพิ่มขึ้น","th_wrong":"แจกจ่ายจนหมด"}
-{"en":"accumulation","pos":"n.","th_correct":"การสะสม / กองที่รวมกัน","th_wrong":"การกระจายตัว"}
-{"en":"accuracy","pos":"n.","th_correct":"ความแม่นยำ / ความถูกต้อง","th_wrong":"ความคลาดเคลื่อน"}
-{"en":"accurate","pos":"adj.","th_correct":"แม่นยำ / ถูกต้อง","th_wrong":"ผิดพลาดอย่างหนัก"}
-{"en":"accurately","pos":"adv.","th_correct":"อย่างแม่นยำ","th_wrong":"อย่างคร่าวๆ"}
-{"en":"accusation","pos":"n.","th_correct":"ข้อกล่าวหา","th_wrong":"คำชื่นชม"}
-{"en":"accuse","pos":"v.","th_correct":"กล่าวหา","th_wrong":"ปกป้องแก้ต่าง"}
-{"en":"accused","pos":"n.","th_correct":"ผู้ถูกกล่าวหา / จำเลย","th_wrong":"ผู้พิพากษา"}
-{"en":"accuser","pos":"n.","th_correct":"ผู้กล่าวหา / โจทก์","th_wrong":"ทนายฝ่ายจำเลย"}
-{"en":"accustom","pos":"v.","th_correct":"ทำให้คุ้นเคย / ทำให้ชิน","th_wrong":"ทำให้แปลกใจ"}
-{"en":"accustomed","pos":"adj.","th_correct":"คุ้นเคย / เคยชิน","th_wrong":"ไม่คุ้นชินเลย"}
-{"en":"ace","pos":"n.","th_correct":"ไพ่เอซ / ยอดฝีมือ","th_wrong":"มือสมัครเล่น"}
-{"en":"ace","pos":"v.","th_correct":"ทำข้อสอบหรือภารกิจได้ยอดเยี่ยม","th_wrong":"สอบตกอย่างยับเยิน"}
-{"en":"ache","pos":"n.","th_correct":"อาการปวดเมื่อย","th_wrong":"ความสดชื่น"}
-{"en":"ache","pos":"v.","th_correct":"รู้สึกปวด / โหยหา","th_wrong":"รู้สึกชา"}
-{"en":"achieve","pos":"v.","th_correct":"บรรลุเป้าหมาย / ทำสำเร็จ","th_wrong":"ยอมแพ้"}
-{"en":"achievement","pos":"n.","th_correct":"ความสำเร็จ / ผลสัมฤทธิ์","th_wrong":"อุปสรรค"}
-{"en":"achiever","pos":"n.","th_correct":"ผู้ที่ประสบความสำเร็จ","th_wrong":"ผู้ที่ยอมจำนน"}
-{"en":"acid","pos":"n.","th_correct":"กรด","th_wrong":"ด่าง / เบส"}
-{"en":"acid","pos":"adj.","th_correct":"มีฤทธิ์เป็นกรด / เปรี้ยว / เสียดสี","th_wrong":"หวานละมุน"}
-{"en":"acidic","pos":"adj.","th_correct":"มีความเป็นกรด","th_wrong":"เป็นกลาง"}
-{"en":"acidity","pos":"n.","th_correct":"ความเป็นกรด","th_wrong":"ความเค็ม"}
-{"en":"acid rain","pos":"n.","th_correct":"ฝนกรด","th_wrong":"น้ำค้างแข็ง"}
-{"en":"acknowledge","pos":"v.","th_correct":"ยอมรับรู้ / ตอบรับ","th_wrong":"เมินเฉย"}
-{"en":"acknowledgment","pos":"n.","th_correct":"การยอมรับ / คำขอบคุณ","th_wrong":"การปฏิเสธ"}
-{"en":"acne","pos":"n.","th_correct":"สิว","th_wrong":"ไฝ"}
-{"en":"acorn","pos":"n.","th_correct":"ลูกโอ๊ก","th_wrong":"เมล็ดทานตะวัน"}
-{"en":"acoustic","pos":"adj.","th_correct":"เกี่ยวกับเสียง / ไม่ใช้ไฟฟ้าขยายเสียง","th_wrong":"เกี่ยวกับแสงสี"}
-{"en":"acoustics","pos":"n.","th_correct":"ระบบเสียงในห้อง / สวนศาสตร์","th_wrong":"ระบบไฟฟ้าในอาคาร"}
-{"en":"acquaint","pos":"v.","th_correct":"ทำให้รู้จัก / แนะนำให้คุ้นเคย","th_wrong":"ตัดขาดความสัมพันธ์"}
-{"en":"acquaintance","pos":"n.","th_correct":"คนรู้จัก (ไม่สนิท)","th_wrong":"ญาติสนิท"}
-{"en":"acquainted","pos":"adj.","th_correct":"รู้จักกัน / คุ้นเคยกับ","th_wrong":"แปลกหน้าต่อกัน"}
-{"en":"acquiesce","pos":"v.","th_correct":"ยอมจำนน / ยอมตามอย่างเงียบๆ","th_wrong":"ประท้วงอย่างรุนแรง"}
-{"en":"acquire","pos":"v.","th_correct":"ได้รับมา / ซื้อกิจการ","th_wrong":"สูญเสียไป"}
-{"en":"acquisition","pos":"n.","th_correct":"การได้มา / การเข้าซื้อกิจการ","th_wrong":"การขายทอดตลาด"}
-{"en":"acquit","pos":"v.","th_correct":"ตัดสินให้พ้นผิด","th_wrong":"ตัดสินจำคุก"}
-{"en":"acquittal","pos":"n.","th_correct":"คำพิพากษายกฟ้อง","th_wrong":"คำสั่งลงโทษ"}
-{"en":"acre","pos":"n.","th_correct":"เอเคอร์ (หน่วยวัดพื้นที่)","th_wrong":"ไมล์ (หน่วยวัดระยะทาง)"}
-{"en":"acreage","pos":"n.","th_correct":"ขนาดพื้นที่เป็นเอเคอร์","th_wrong":"ความสูงของภูเขา"}
-{"en":"acrid","pos":"adj.","th_correct":"ฉุนแสบจมูก / เผ็ดร้อน","th_wrong":"หอมหวานสดชื่น"}
-{"en":"acrimonious","pos":"adj.","th_correct":"ขมขื่นและดุเดือด (การโต้เถียง)","th_wrong":"เป็นมิตรและอบอุ่น"}
-{"en":"acrimony","pos":"n.","th_correct":"ความขมขื่น / ความบาดหมาง","th_wrong":"ความปรองดอง"}
-{"en":"acrobat","pos":"n.","th_correct":"นักกายกรรม","th_wrong":"นักมายากล"}
-{"en":"acrobatic","pos":"adj.","th_correct":"เกี่ยวกับกายกรรม / คล่องแคล่วผาดโผน","th_wrong":"เชื่องช้าและงุ่มง่าม"}
-{"en":"acrobatics","pos":"n.","th_correct":"การแสดงกายกรรม","th_wrong":"การแสดงละครใบ้"}
-{"en":"acronym","pos":"n.","th_correct":"อักษรย่อที่อ่านออกเสียงเป็นคำได้","th_wrong":"คำพ้องความหมาย"}
-{"en":"across","pos":"prep.","th_correct":"ข้ามไปอีกฝั่ง / ทั่วทั้ง","th_wrong":"อยู่ข้างใต้"}
-{"en":"across","pos":"adv.","th_correct":"จากฝั่งหนึ่งไปอีกฝั่งหนึ่ง","th_wrong":"วนเป็นวงกลม"}
-{"en":"acrylic","pos":"n.","th_correct":"อะคริลิก (พลาสติก/เส้นใยสังเคราะห์)","th_wrong":"ไม้เนื้อแข็ง"}
-{"en":"act","pos":"n.","th_correct":"การกระทำ / องก์ละคร / พระราชบัญญัติ","th_wrong":"ความคิดในใจ"}
-{"en":"act","pos":"v.","th_correct":"ลงมือทำ / แสดงละคร","th_wrong":"นั่งดูเฉยๆ"}
-{"en":"act on","pos":"phr. v.","th_correct":"ลงมือทำตามคำแนะนำหรือข้อมูล","th_wrong":"เพิกเฉยต่อคำเตือน"}
-{"en":"act out","pos":"phr. v.","th_correct":"แสดงท่าทางประกอบ / ระบายอารมณ์ก้าวร้าว","th_wrong":"เก็บอารมณ์ไว้เงียบๆ"}
-{"en":"act up","pos":"phr. v.","th_correct":"งอแง / เครื่องรวนทำงานผิดปกติ","th_wrong":"ทำงานได้อย่างสมบูรณ์"}
-{"en":"acting","pos":"n.","th_correct":"ศิลปะการแสดง","th_wrong":"การกำกับภาพ"}
-{"en":"acting","pos":"adj.","th_correct":"รักษาการแทนชั่วคราว","th_wrong":"ดำรงตำแหน่งถาวร"}
-{"en":"action","pos":"n.","th_correct":"การกระทำ / ฉากต่อสู้","th_wrong":"การหยุดนิ่ง"}
-{"en":"actionable","pos":"adj.","th_correct":"นำไปปฏิบัติได้จริง / ฟ้องร้องได้ตามกฎหมาย","th_wrong":"เป็นเพียงทฤษฎีเลื่อนลอย"}
-{"en":"activate","pos":"v.","th_correct":"เปิดใช้งาน / กระตุ้นให้ทำงาน","th_wrong":"ปิดระบบการทำงาน"}
-{"en":"activation","pos":"n.","th_correct":"การเปิดใช้งาน","th_wrong":"การยกเลิกบัญชี"}
-{"en":"active","pos":"adj.","th_correct":"กระตือรือร้น / ใช้งานอยู่","th_wrong":"เฉื่อยชา"}
-{"en":"actively","pos":"adv.","th_correct":"อย่างแข็งขัน / อย่างกระตือรือร้น","th_wrong":"อย่างเกียจคร้าน"}
-{"en":"activism","pos":"n.","th_correct":"การเคลื่อนไหวเพื่อสังคมหรือการเมือง","th_wrong":"ความนิ่งเฉยต่อสังคม"}
-{"en":"activist","pos":"n.","th_correct":"นักเคลื่อนไหว / นักกิจกรรม","th_wrong":"ผู้สังเกตการณ์"}
-{"en":"activity","pos":"n.","th_correct":"กิจกรรม / ความเคลื่อนไหว","th_wrong":"การพักผ่อนอยู่นิ่งๆ"}
-{"en":"actor","pos":"n.","th_correct":"นักแสดงชาย / นักแสดง","th_wrong":"ผู้กำกับภาพยนตร์"}
-{"en":"actress","pos":"n.","th_correct":"นักแสดงหญิง","th_wrong":"นักเขียนบทละคร"}
-{"en":"actual","pos":"adj.","th_correct":"แท้จริง / ตามความเป็นจริง","th_wrong":"สมมติขึ้นมา"}
-{"en":"actuality","pos":"n.","th_correct":"ความเป็นจริง","th_wrong":"จินตนาการ"}
-{"en":"actually","pos":"adv.","th_correct":"อันที่จริงแล้ว / จริงๆ แล้ว","th_wrong":"แทบจะไม่เลย"}
-{"en":"acumen","pos":"n.","th_correct":"ความเฉียบแหลม (ทางธุรกิจ/การตัดสินใจ)","th_wrong":"ความประมาทเลินเล่อ"}
-{"en":"acupuncture","pos":"n.","th_correct":"การฝังเข็ม","th_wrong":"การผ่าตัดใหญ่"}
-{"en":"acute","pos":"adj.","th_correct":"เฉียบพลัน / รุนแรง / เฉียบแหลม","th_wrong":"เรื้อรังและเบาบาง"}
-{"en":"acutely","pos":"adv.","th_correct":"อย่างรุนแรง / อย่างเฉียบแหลม","th_wrong":"อย่างผิวเผิน"}
-{"en":"ad","pos":"n.","th_correct":"โฆษณา","th_wrong":"บทความข่าว"}
-{"en":"adage","pos":"n.","th_correct":"สุภาษิต / คำพังเพย","th_wrong":"ข่าวลือสมัยใหม่"}
-{"en":"adamant","pos":"adj.","th_correct":"ยืนกรานหนักแน่น / ไม่ยอมเปลี่ยนใจ","th_wrong":"ลังเลและเปลี่ยนใจง่าย"}
-{"en":"adapt","pos":"v.","th_correct":"ปรับตัว / ดัดแปลง","th_wrong":"ต่อต้านการเปลี่ยนแปลง"}
-{"en":"adaptability","pos":"n.","th_correct":"ความสามารถในการปรับตัว","th_wrong":"ความดื้อรั้นไม่ยืดหยุ่น"}
-{"en":"adaptable","pos":"adj.","th_correct":"ปรับตัวได้ง่าย / ยืดหยุ่น","th_wrong":"แข็งทื่อปรับเปลี่ยนไม่ได้"}
-{"en":"adaptation","pos":"n.","th_correct":"การปรับตัว / บทดัดแปลง","th_wrong":"ต้นฉบับดั้งเดิม"}
-{"en":"adapter","pos":"n.","th_correct":"หัวแปลงปลั๊ก / ตัวแปลงไฟ","th_wrong":"แบตเตอรี่สำรอง"}
-{"en":"add","pos":"v.","th_correct":"เพิ่ม / บวกเลข","th_wrong":"หักลบออก"}
-{"en":"add on","pos":"phr. v.","th_correct":"เพิ่มเติมเข้าไป / ต่อเติม","th_wrong":"ตัดทอนส่วนเกินออก"}
-{"en":"add to","pos":"phr. v.","th_correct":"ทำให้เพิ่มขึ้น (ปัญหา/ความสุข)","th_wrong":"ทำให้ลดน้อยลง"}
-{"en":"add up","pos":"phr. v.","th_correct":"สมเหตุสมผล / รวมยอดเข้าด้วยกัน","th_wrong":"ขัดแย้งกันเอง"}
-{"en":"addendum","pos":"n.","th_correct":"ภาคผนวก / ส่วนที่เพิ่มท้ายเอกสาร","th_wrong":"คำนำหน้าหนังสือ"}
-{"en":"addict","pos":"n.","th_correct":"ผู้เสพติด / คนคลั่งไคล้","th_wrong":"ผู้เชี่ยวชาญด้านยา"}
-{"en":"addicted","pos":"adj.","th_correct":"เสพติด / ติดงอมแงม","th_wrong":"เบื่อหน่ายอย่างหนัก"}
-{"en":"addiction","pos":"n.","th_correct":"อาการเสพติด","th_wrong":"การบำบัดรักษา"}
-{"en":"addictive","pos":"adj.","th_correct":"ทำให้เสพติดได้ง่าย","th_wrong":"ปลอดภัยไม่ติดใจ"}
-{"en":"addition","pos":"n.","th_correct":"การบวก / ส่วนที่เพิ่มเข้ามา","th_wrong":"การหารเลข"}
-{"en":"additional","pos":"adj.","th_correct":"เพิ่มเติม / เสริม","th_wrong":"ขาดหายไป"}
-{"en":"additionally","pos":"adv.","th_correct":"นอกจากนี้ / ยิ่งไปกว่านั้น","th_wrong":"ในทางตรงกันข้าม"}
-{"en":"additive","pos":"n.","th_correct":"สารเติมแต่ง (ในอาหาร/น้ำมัน)","th_wrong":"วัตถุดิบธรรมชาติล้วน"}
-{"en":"address","pos":"n.","th_correct":"ที่อยู่ / คำปราศรัย","th_wrong":"รหัสผ่านเข้าสู่ระบบ"}
-{"en":"address","pos":"v.","th_correct":"จัดการปัญหา / กล่าวปราศรัย","th_wrong":"หลีกเลี่ยงปัญหา"}
-{"en":"adept","pos":"adj.","th_correct":"เชี่ยวชาญ / ชำนาญมาก","th_wrong":"งุ่มง่ามไร้ฝีมือ"}
-{"en":"adequacy","pos":"n.","th_correct":"ความเพียงพอ / ความเหมาะสม","th_wrong":"ความขาดแคลน"}
-{"en":"adequate","pos":"adj.","th_correct":"เพียงพอ / เหมาะสม","th_wrong":"ไม่เพียงพออย่างยิ่ง"}
-{"en":"adequately","pos":"adv.","th_correct":"อย่างเพียงพอ","th_wrong":"อย่างขาดตกบกพร่อง"}
-{"en":"adhere","pos":"v.","th_correct":"ยึดติด / ปฏิบัติตามอย่างเคร่งครัด","th_wrong":"หลุดลอกออกจากกัน"}
-{"en":"adherence","pos":"n.","th_correct":"การยึดมั่น / การปฏิบัติตามกฎ","th_wrong":"การละเมิดข้อตกลง"}
-{"en":"adherent","pos":"n.","th_correct":"ผู้สนับสนุน / สาวก","th_wrong":"ผู้ต่อต้าน"}
-{"en":"adhesion","pos":"n.","th_correct":"การยึดเกาะ / แรงยึดติด","th_wrong":"แรงผลักออกจากกัน"}
-{"en":"adhesive","pos":"n.","th_correct":"กาว / สารยึดติด","th_wrong":"น้ำยาล้างคราบ"}
-{"en":"adhesive","pos":"adj.","th_correct":"เหนียวติดแน่น","th_wrong":"ลื่นไถลได้ง่าย"}
-{"en":"adjacent","pos":"adj.","th_correct":"อยู่ติดกัน / ใกล้เคียงกัน","th_wrong":"อยู่ห่างไกลคนละฝั่ง"}
-{"en":"adjective","pos":"n.","th_correct":"คำคุณศัพท์","th_wrong":"คำกริยา"}
-{"en":"adjoin","pos":"v.","th_correct":"อยู่ติดกับ / เชื่อมต่อกัน","th_wrong":"แยกห่างออกจากกัน"}
-{"en":"adjoining","pos":"adj.","th_correct":"ที่อยู่ติดกัน (เช่น ห้องติดกัน)","th_wrong":"ที่อยู่แยกเดี่ยว"}
-{"en":"adjourn","pos":"v.","th_correct":"เลื่อนการประชุม / ปิดประชุมชั่วคราว","th_wrong":"เปิดการประชุมทันที"}
-{"en":"adjournment","pos":"n.","th_correct":"การเลื่อนหรือพักการประชุม","th_wrong":"การลงมติเป็นเอกฉันท์"}
-{"en":"adjudicate","pos":"v.","th_correct":"ตัดสินชี้ขาด (คดี/การแข่งขัน)","th_wrong":"ยื่นเรื่องร้องเรียน"}
-{"en":"adjunct","pos":"n.","th_correct":"ส่วนเสริม / อาจารย์พิเศษ","th_wrong":"โครงสร้างหลัก"}
-{"en":"adjust","pos":"v.","th_correct":"ปรับแต่ง / ปรับตัว","th_wrong":"ปล่อยทิ้งไว้เหมือนเดิม"}
-{"en":"adjustable","pos":"adj.","th_correct":"สามารถปรับระดับได้","th_wrong":"ยึดตายตัวขยับไม่ได้"}
-{"en":"adjustment","pos":"n.","th_correct":"การปรับแก้ / การปรับตัว","th_wrong":"การรื้อถอนทั้งหมด"}
-{"en":"ad-lib","pos":"v.","th_correct":"ด้นสด / พูดนอกบท","th_wrong":"อ่านตามสคริปต์ทุกคำ"}
-{"en":"administer","pos":"v.","th_correct":"บริหารจัดการ / ให้ยา","th_wrong":"รับคำสั่งไปทำ"}
-{"en":"administration","pos":"n.","th_correct":"การบริหารงาน / คณะรัฐบาล","th_wrong":"ฝ่ายผลิตในโรงงาน"}
-{"en":"administrative","pos":"adj.","th_correct":"เกี่ยวกับงานธุรการหรือการบริหาร","th_wrong":"เกี่ยวกับงานช่างเทคนิค"}
-{"en":"administrator","pos":"n.","th_correct":"ผู้บริหาร / ผู้ดูแลระบบ","th_wrong":"พนักงานฝึกหัด"}
-{"en":"admirable","pos":"adj.","th_correct":"น่าชื่นชม / น่ายกย่อง","th_wrong":"น่าตำหนิติเตียน"}
-{"en":"admiral","pos":"n.","th_correct":"พลเรือเอก","th_wrong":"นายทหารชั้นผู้น้อย"}
-{"en":"admiration","pos":"n.","th_correct":"ความชื่นชมยกย่อง","th_wrong":"ความริษยา"}
-{"en":"admire","pos":"v.","th_correct":"ชื่นชม / นับถือ","th_wrong":"ดูถูกเหยียดหยาม"}
-{"en":"admirer","pos":"n.","th_correct":"ผู้ชื่นชม / แฟนคลับ","th_wrong":"คู่แข่งตัวฉกาจ"}
-{"en":"admiring","pos":"adj.","th_correct":"เต็มไปด้วยความชื่นชม","th_wrong":"เต็มไปด้วยความสงสัย"}
-{"en":"admissible","pos":"adj.","th_correct":"ยอมรับได้ (เช่น หลักฐานในศาล)","th_wrong":"ถูกปัดตกไม่รับพิจารณา"}
-{"en":"admission","pos":"n.","th_correct":"ค่าเข้าชม / การรับเข้าเรียน / การยอมรับผิด","th_wrong":"การปฏิเสธเสียงแข็ง"}
-{"en":"admit","pos":"v.","th_correct":"ยอมรับ / อนุญาตให้เข้า","th_wrong":"ห้ามเข้าเด็ดขาด"}
-{"en":"admittedly","pos":"adv.","th_correct":"ต้องยอมรับว่า","th_wrong":"ไม่มีทางเป็นไปได้ที่"}
-{"en":"admonish","pos":"v.","th_correct":"ตักเตือน / ตำหนิอย่างจริงจัง","th_wrong":"ยกย่องชมเชย"}
-{"en":"ado","pos":"n.","th_correct":"ความวุ่นวาย / เรื่องยุ่งยาก","th_wrong":"ความสงบเรียบร้อย"}
-{"en":"adolescence","pos":"n.","th_correct":"วัยรุ่น / ช่วงวัยแรกรุ่น","th_wrong":"วัยชรา"}
-{"en":"adolescent","pos":"n.","th_correct":"วัยรุ่น","th_wrong":"ทารกแรกเกิด"}
-{"en":"adolescent","pos":"adj.","th_correct":"เกี่ยวกับวัยรุ่น","th_wrong":"เกี่ยวกับผู้สูงอายุ"}
-{"en":"adopt","pos":"v.","th_correct":"รับเลี้ยงเป็นบุตรบุญธรรม / นำมาใช้","th_wrong":"ทอดทิ้งไม่ดูแล"}
-{"en":"adoption","pos":"n.","th_correct":"การรับบุตรบุญธรรม / การนำมาใช้","th_wrong":"การยกเลิกใช้งาน"}
-{"en":"adoptive","pos":"adj.","th_correct":"ที่เป็นบุญธรรม (พ่อแม่บุญธรรม)","th_wrong":"ที่เป็นสายเลือดแท้ๆ"}
-{"en":"adorable","pos":"adj.","th_correct":"น่ารักน่าเอ็นดูมาก","th_wrong":"น่ากลัวและดุร้าย"}
-{"en":"adoration","pos":"n.","th_correct":"ความรักเทิดทูน / การบูชา","th_wrong":"ความเกลียดชัง"}
-{"en":"adore","pos":"v.","th_correct":"รักมาก / คลั่งไคล้","th_wrong":"รังเกียจอย่างยิ่ง"}
-{"en":"adorn","pos":"v.","th_correct":"ประดับตกแต่งให้งดงาม","th_wrong":"ปลดของตกแต่งออก"}
-{"en":"adornment","pos":"n.","th_correct":"เครื่องประดับ / ของตกแต่ง","th_wrong":"รอยตำหนิ"}
-{"en":"adrenaline","pos":"n.","th_correct":"สารอะดรีนาลีน (ฮอร์โมนตื่นตัว)","th_wrong":"ยานอนหลับ"}
-{"en":"adrift","pos":"adj.","th_correct":"ลอยเคว้งคว้างไร้ทิศทาง","th_wrong":"จอดเทียบท่าอย่างมั่นคง"}
-{"en":"adroit","pos":"adj.","th_correct":"คล่องแคล่ว / ชำนาญและไหวพริบดี","th_wrong":"เชื่องช้าและซุ่มซ่าม"}
-{"en":"adulation","pos":"n.","th_correct":"การเยินยอเกินจริง / การเทิดทูน","th_wrong":"การวิจารณ์อย่างตรงไปตรงมา"}
-{"en":"adult","pos":"n.","th_correct":"ผู้ใหญ่","th_wrong":"เด็กเล็ก"}
-{"en":"adult","pos":"adj.","th_correct":"โตเต็มวัย / สำหรับผู้ใหญ่","th_wrong":"สำหรับเด็กอนุบาล"}
-{"en":"adulterate","pos":"v.","th_correct":"ปลอมปน (อาหาร/สินค้าให้ด้อยคุณภาพ)","th_wrong":"กลั่นกรองให้บริสุทธิ์"}
-{"en":"adultery","pos":"n.","th_correct":"การคบชู้ / การนอกใจคู่สมรส","th_wrong":"ความซื่อสัตย์ต่อคู่ครอง"}
-{"en":"adulthood","pos":"n.","th_correct":"วัยผู้ใหญ่","th_wrong":"วัยเด็ก"}
-{"en":"advance","pos":"n.","th_correct":"ความก้าวหน้า / เงินจ่ายล่วงหน้า","th_wrong":"การถอยหลัง"}
-{"en":"advance","pos":"v.","th_correct":"ก้าวหน้า / เคลื่อนทัพไปข้างหน้า","th_wrong":"ถอยร่นกลับไป"}
-{"en":"advanced","pos":"adj.","th_correct":"ขั้นสูง / ก้าวหน้าทันสมัย","th_wrong":"ขั้นพื้นฐานเบื้องต้น"}
-{"en":"advancement","pos":"n.","th_correct":"ความก้าวหน้า / การเลื่อนตำแหน่ง","th_wrong":"การถูกลดตำแหน่ง"}
-{"en":"advantage","pos":"n.","th_correct":"ข้อได้เปรียบ / ผลประโยชน์","th_wrong":"ข้อเสียเปรียบ"}
-{"en":"advantageous","pos":"adj.","th_correct":"ที่เป็นประโยชน์ / ได้เปรียบ","th_wrong":"ที่สร้างความเสียหาย"}
-{"en":"advent","pos":"n.","th_correct":"การมาถึง / การถือกำเนิดขึ้น","th_wrong":"การจากไปอย่างถาวร"}
-{"en":"adventure","pos":"n.","th_correct":"การผจญภัย","th_wrong":"กิจวัตรที่ซ้ำซาก"}
-{"en":"adventurer","pos":"n.","th_correct":"นักผจญภัย","th_wrong":"คนติดบ้าน"}
-{"en":"adventurous","pos":"adj.","th_correct":"รักการผจญภัย / กล้าเสี่ยง","th_wrong":"ขี้กลัวไม่กล้าลองของใหม่"}
-{"en":"adverb","pos":"n.","th_correct":"คำกริยาวิเศษณ์","th_wrong":"คำนามนับไม่ได้"}
-{"en":"adversary","pos":"n.","th_correct":"คู่ต่อสู้ / ศัตรู","th_wrong":"พันธมิตรใกล้ชิด"}
-{"en":"adverse","pos":"adj.","th_correct":"เป็นผลเสีย / ไม่เป็นใจ","th_wrong":"เอื้ออำนวยอย่างยิ่ง"}
-{"en":"adversely","pos":"adv.","th_correct":"ในทางที่เป็นผลเสีย","th_wrong":"ในทางที่ส่งเสริม"}
-{"en":"adversity","pos":"n.","th_correct":"ความยากลำบาก / เคราะห์กรรม","th_wrong":"ความโชคดีมหาศาล"}
-{"en":"advertise","pos":"v.","th_correct":"โฆษณา / ประชาสัมพันธ์","th_wrong":"ปกปิดเป็นความลับ"}
-{"en":"advertisement","pos":"n.","th_correct":"สื่อโฆษณา","th_wrong":"รายงานการเงิน"}
-{"en":"advertiser","pos":"n.","th_correct":"ผู้ลงโฆษณา","th_wrong":"ผู้บริโภคทั่วไป"}
-{"en":"advertising","pos":"n.","th_correct":"ธุรกิจการโฆษณา","th_wrong":"ธุรกิจการขนส่ง"}
-{"en":"advice","pos":"n.","th_correct":"คำแนะนำ","th_wrong":"คำสั่งห้าม"}
-{"en":"advisable","pos":"adj.","th_correct":"สมควรทำ / แนะนำให้ทำ","th_wrong":"ไม่เหมาะสมอย่างยิ่ง"}
-{"en":"advise","pos":"v.","th_correct":"ให้คำแนะนำ / แจ้งให้ทราบ","th_wrong":"บังคับขู่เข็ญ"}
-{"en":"advisedly","pos":"adv.","th_correct":"อย่างรอบคอบและตั้งใจ","th_wrong":"อย่างประมาทเลินเล่อ"}
-{"en":"advisor","pos":"n.","th_correct":"ที่ปรึกษา","th_wrong":"ผู้ฝึกหัดงาน"}
-{"en":"advisory","pos":"adj.","th_correct":"เพื่อให้คำปรึกษา / เป็นคำเตือน","th_wrong":"ที่มีอำนาจสั่งการเด็ดขาด"}
-{"en":"advocacy","pos":"n.","th_correct":"การสนับสนุน / การรณรงค์เพื่อสิทธิ","th_wrong":"การคัดค้านอย่างเงียบๆ"}
-{"en":"advocate","pos":"n.","th_correct":"ผู้สนับสนุน / นักรณรงค์","th_wrong":"ผู้ต่อต้าน"}
-{"en":"advocate","pos":"v.","th_correct":"สนับสนุนอย่างเปิดเผย","th_wrong":"วิพากษ์วิจารณ์อย่างหนัก"}
-{"en":"aerial","pos":"adj.","th_correct":"ทางอากาศ / บนอากาศ","th_wrong":"ใต้พื้นดิน"}
-{"en":"aerial","pos":"n.","th_correct":"เสาอากาศ","th_wrong":"สายไฟใต้ดิน"}
-{"en":"aerobic","pos":"adj.","th_correct":"ที่ใช้ออกซิเจน / แบบแอโรบิก","th_wrong":"ที่ไม่ออกแรงเลย"}
-{"en":"aerobics","pos":"n.","th_correct":"การออกกำลังกายแบบแอโรบิก","th_wrong":"การนั่งสมาธิ"}
-{"en":"aerodynamic","pos":"adj.","th_correct":"ตามหลักอากาศพลศาสตร์ / ลู่ลม","th_wrong":"ต้านลมและเทอะทะ"}
-{"en":"aerosol","pos":"n.","th_correct":"สเปรย์อัดกระป๋อง / ละอองลอย","th_wrong":"ของแข็งเนื้อแน่น"}
-{"en":"aerospace","pos":"n.","th_correct":"อุตสาหกรรมการบินและอวกาศ","th_wrong":"อุตสาหกรรมการประมง"}
-{"en":"aesthetic","pos":"adj.","th_correct":"เกี่ยวกับความงาม / สุนทรียศาสตร์","th_wrong":"เกี่ยวกับการใช้งานล้วนๆ"}
-{"en":"aesthetics","pos":"n.","th_correct":"สุนทรียศาสตร์ / ความงดงาม","th_wrong":"คณิตศาสตร์ประยุกต์"}
-{"en":"afar","pos":"adv.","th_correct":"จากระยะไกล / ไกลออกไป","th_wrong":"ในระยะประชิด"}
-{"en":"affable","pos":"adj.","th_correct":"เป็นมิตร / อัธยาศัยดี","th_wrong":"บึ้งตึงและเข้าถึงยาก"}
-{"en":"affair","pos":"n.","th_correct":"เรื่องราว / กิจธุระ / ความสัมพันธ์ชู้สาว","th_wrong":"ความว่างเปล่า"}
-{"en":"affect","pos":"v.","th_correct":"ส่งผลกระทบต่อ / แสร้งทำ","th_wrong":"ไม่มีความเกี่ยวข้องกัน"}
-{"en":"affectation","pos":"n.","th_correct":"การเสแสร้งดัดจริต","th_wrong":"ความเป็นธรรมชาติจริงใจ"}
-{"en":"affected","pos":"adj.","th_correct":"ได้รับผลกระทบ / เสแสร้ง","th_wrong":"ไม่ได้รับความเสียหาย"}
-{"en":"affection","pos":"n.","th_correct":"ความรักใคร่เอ็นดู","th_wrong":"ความเฉยเมย"}
-{"en":"affectionate","pos":"adj.","th_correct":"อ่อนโยนและเปี่ยมด้วยความรัก","th_wrong":"เย็นชาและห่างเหิน"}
-{"en":"affectionately","pos":"adv.","th_correct":"อย่างรักใคร่เอ็นดู","th_wrong":"อย่างหยาบกระด้าง"}
-{"en":"affidavit","pos":"n.","th_correct":"คำให้การเป็นลายลักษณ์อักษรต่อศาล","th_wrong":"จดหมายส่วนตัว"}
-{"en":"affiliate","pos":"n.","th_correct":"บริษัทในเครือ / องค์กรพันธมิตร","th_wrong":"คู่แข่งทางการค้า"}
-{"en":"affiliate","pos":"v.","th_correct":"เข้าร่วมเป็นเครือข่าย / สังกัด","th_wrong":"แยกตัวเป็นอิสระ"}
-{"en":"affiliated","pos":"adj.","th_correct":"ในเครือ / มีความเชื่อมโยงกัน","th_wrong":"ไม่เกี่ยวข้องกันเลย"}
-{"en":"affiliation","pos":"n.","th_correct":"การสังกัด / ความเป็นพันธมิตร","th_wrong":"การตัดขาดความสัมพันธ์"}
-{"en":"affinity","pos":"n.","th_correct":"ความผูกพัน / ความเข้ากันได้ดี","th_wrong":"ความขัดแย้งกันเอง"}
-{"en":"affirm","pos":"v.","th_correct":"ยืนยันหนักแน่น / รับรอง","th_wrong":"ปฏิเสธว่าไม่จริง"}
-{"en":"affirmation","pos":"n.","th_correct":"คำยืนยัน / การให้กำลังใจตัวเอง","th_wrong":"คำปฏิเสธ"}
-{"en":"affirmative","pos":"adj.","th_correct":"เชิงบวก / เป็นการตอบรับ","th_wrong":"เชิงลบ / ปฏิเสธ"}
-{"en":"affirmative action","pos":"n.","th_correct":"นโยบายส่งเสริมความเท่าเทียมแก่กลุ่มด้อยโอกาส","th_wrong":"นโยบายกีดกันทางการค้า"}
-{"en":"affix","pos":"v.","th_correct":"ติดลงไป / แนบติด (เช่น แสตมป์/ป้าย)","th_wrong":"ลอกหลุดออก"}
-{"en":"afflict","pos":"v.","th_correct":"ทำให้ทุกข์ทรมาน / รุมเร้า","th_wrong":"ช่วยเยียวยาให้หายดี"}
-{"en":"affliction","pos":"n.","th_correct":"ความทุกข์ทรมาน / โรคภัยไข้เจ็บ","th_wrong":"ความสุขสบาย"}
-{"en":"affluence","pos":"n.","th_correct":"ความมั่งคั่งร่ำรวย","th_wrong":"ความยากจนข้นแค้น"}
-{"en":"affluent","pos":"adj.","th_correct":"มั่งคั่ง / ร่ำรวย","th_wrong":"ขัดสนเงินทอง"}
-{"en":"afford","pos":"v.","th_correct":"มีกำลังทรัพย์พอที่จะซื้อ / มอบให้","th_wrong":"ขาดทุนย่อยยับ"}
-{"en":"affordable","pos":"adj.","th_correct":"ราคาย่อมเยา / พอจ่ายไหว","th_wrong":"แพงเกินเอื้อม"}
-{"en":"affront","pos":"n.","th_correct":"การดูหมิ่น / การสบประมาท","th_wrong":"คำยกย่องเชิดชู"}
-{"en":"affront","pos":"v.","th_correct":"ดูหมิ่น / ทำให้ขุ่นเคืองใจ","th_wrong":"เอาอกเอาใจ"}
-{"en":"afield","pos":"adv.","th_correct":"ห่างไกลออกไป / นอกพื้นที่","th_wrong":"อยู่ใกล้แค่เอื้อม"}
-{"en":"aflame","pos":"adj.","th_correct":"ลุกเป็นไฟ / โชติช่วง","th_wrong":"มอดดับสนิท"}
-{"en":"afloat","pos":"adj.","th_correct":"ลอยอยู่บนน้ำ / ประคองตัวอยู่รอดได้","th_wrong":"จมดิ่งลงก้นทะเล"}
-{"en":"afoot","pos":"adj.","th_correct":"กำลังดำเนินอยู่ / กำลังจะเกิดขึ้น","th_wrong":"ยุติลงไปนานแล้ว"}
-{"en":"aforementioned","pos":"adj.","th_correct":"ที่ได้กล่าวถึงไปแล้วข้างต้น","th_wrong":"ที่จะกล่าวถึงในอนาคต"}
-{"en":"afraid","pos":"adj.","th_correct":"กลัว / เกรงว่า","th_wrong":"กล้าหาญไม่หวั่นเกรง"}
-{"en":"afresh","pos":"adv.","th_correct":"ใหม่อีกครั้ง / เริ่มต้นใหม่","th_wrong":"ทำต่อจากเดิม"}
-{"en":"after","pos":"prep.","th_correct":"หลังจาก / ตามหลัง","th_wrong":"ก่อนหน้า"}
-{"en":"after","pos":"conj.","th_correct":"หลังจากที่","th_wrong":"ในขณะที่"}
-{"en":"after","pos":"adv.","th_correct":"ในภายหลัง / ต่อมา","th_wrong":"ล่วงหน้า"}
-{"en":"aftereffect","pos":"n.","th_correct":"ผลที่ตามมาภายหลัง / ผลข้างเคียง","th_wrong":"สาเหตุเริ่มต้น"}
-{"en":"afterlife","pos":"n.","th_correct":"ชีวิตหลังความตาย / โลกหน้า","th_wrong":"วัยเด็กตอนต้น"}
-{"en":"aftermath","pos":"n.","th_correct":"ผลพวงที่ตามมา (มักเป็นเรื่องร้าย)","th_wrong":"การเตรียมตัวล่วงหน้า"}
-{"en":"afternoon","pos":"n.","th_correct":"ตอนบ่าย","th_wrong":"ตอนเช้ามืด"}
-{"en":"aftershave","pos":"n.","th_correct":"โลชั่นทาหลังโกนหนวด","th_wrong":"ครีมบำรุงผม"}
-{"en":"aftershock","pos":"n.","th_correct":"แผ่นดินไหวตาม (อาฟเตอร์ช็อก)","th_wrong":"พายุฝนฟ้าคะนอง"}
-{"en":"aftertaste","pos":"n.","th_correct":"รสชาติที่ค้างอยู่ในปากหลังกลืน","th_wrong":"กลิ่นหอมก่อนรับประทาน"}
-{"en":"afterthought","pos":"n.","th_correct":"ความคิดที่เพิ่งนึกขึ้นได้ทีหลัง","th_wrong":"แผนการที่วางไว้แต่แรก"}
-{"en":"afterward","pos":"adv.","th_correct":"หลังจากนั้น / ต่อมา","th_wrong":"ก่อนหน้านั้น"}
-{"en":"again","pos":"adv.","th_correct":"อีกครั้ง / อีกที","th_wrong":"ไม่เคยเลย"}
-{"en":"against","pos":"prep.","th_correct":"ต่อต้าน / พิงกับ / ปะทะกับ","th_wrong":"เห็นด้วยกับ"}
-{"en":"age","pos":"n.","th_correct":"อายุ / ยุคสมัย","th_wrong":"ส่วนสูง"}
-{"en":"age","pos":"v.","th_correct":"แก่ตัวลง / บ่มให้ได้ที่","th_wrong":"อ่อนเยาว์ลง"}
-{"en":"aged","pos":"adj.","th_correct":"ที่มีอายุ... / สูงวัย","th_wrong":"แรกเกิด"}
-{"en":"ageless","pos":"adj.","th_correct":"ดูอ่อนเยาว์ไม่สร่าง / อมตะเหนือกาลเวลา","th_wrong":"ล้าสมัยอย่างรวดเร็ว"}
-{"en":"agency","pos":"n.","th_correct":"หน่วยงาน / บริษัทตัวแทน","th_wrong":"ลูกค้ารายย่อย"}
-{"en":"agenda","pos":"n.","th_correct":"วาระการประชุม / แผนการแอบแฝง","th_wrong":"รายงานสรุปผล"}
-{"en":"agent","pos":"n.","th_correct":"ตัวแทน / นายหน้า / สายลับ","th_wrong":"เจ้าของกิจการ"}
-{"en":"aggravate","pos":"v.","th_correct":"ทำให้แย่ลง / ทำให้รำคาญใจ","th_wrong":"ช่วยบรรเทาให้ดีขึ้น"}
-{"en":"aggravating","pos":"adj.","th_correct":"น่ารำคาญ / ชวนหงุดหงิด","th_wrong":"น่าผ่อนคลายสบายใจ"}
-{"en":"aggravation","pos":"n.","th_correct":"ความหงุดหงิดรำคาญ / การทำให้ทรุดลง","th_wrong":"ความพึงพอใจ"}
-{"en":"aggregate","pos":"n.","th_correct":"ยอดรวมทั้งหมด / มวลรวม","th_wrong":"เศษส่วนเล็กน้อย"}
-{"en":"aggregate","pos":"adj.","th_correct":"รวมทั้งหมด / โดยรวม","th_wrong":"แยกเป็นรายชิ้น"}
-{"en":"aggression","pos":"n.","th_correct":"ความก้าวร้าว / การรุกราน","th_wrong":"ความอ่อนน้อมถ่อมตน"}
-{"en":"aggressive","pos":"adj.","th_correct":"ก้าวร้าว / ดุดัน / รุกหนัก","th_wrong":"สุภาพเรียบร้อย"}
-{"en":"aggressively","pos":"adv.","th_correct":"อย่างก้าวร้าว / อย่างดุดัน","th_wrong":"อย่างนุ่มนวล"}
-{"en":"aggressor","pos":"n.","th_correct":"ผู้รุกราน / ฝ่ายที่เริ่มโจมตีก่อน","th_wrong":"ผู้ไกล่เกลี่ยสันติภาพ"}
-{"en":"aggrieved","pos":"adj.","th_correct":"รู้สึกไม่ได้รับความเป็นธรรม / ขุ่นเคืองใจ","th_wrong":"รู้สึกขอบคุณและพอใจ"}
-{"en":"aghast","pos":"adj.","th_correct":"ตกใจสุดขีด / ตะลึงงันด้วยความหวาดกลัว","th_wrong":"เฉยเมยไม่รู้สึกอะไร"}
-{"en":"agile","pos":"adj.","th_correct":"คล่องแคล่วว่องไว / ปราดเปรียว","th_wrong":"อุ้ยอ้ายเชื่องช้า"}
-{"en":"agility","pos":"n.","th_correct":"ความคล่องแคล่วว่องไว","th_wrong":"ความแข็งทื่อ"}
-{"en":"aging","pos":"n.","th_correct":"ความชรา / กระบวนการแก่ตัวลง","th_wrong":"การเจริญเติบโตวัยเด็ก"}
-{"en":"aging","pos":"adj.","th_correct":"ที่กำลังแก่ตัวลง / เสื่อมสภาพตามวัย","th_wrong":"ที่เพิ่งสร้างเสร็จใหม่"}
-{"en":"agitate","pos":"v.","th_correct":"ทำให้กระวนกระวาย / ปลุกระดม / เขย่า","th_wrong":"ปลอบโยนให้สงบลง"}
-{"en":"agitated","pos":"adj.","th_correct":"กระวนกระวายใจ / ตื่นตระหนก","th_wrong":"สงบนิ่งและผ่อนคลาย"}
-{"en":"agitation","pos":"n.","th_correct":"ความกระวนกระวายใจ / การปลุกระดม","th_wrong":"ความสงบเงียบ"}
-{"en":"agitator","pos":"n.","th_correct":"ผู้ปลุกระดม / แกนนำประท้วง","th_wrong":"ผู้ไกล่เกลี่ยข้อพิพาท"}
-{"en":"aglow","pos":"adj.","th_correct":"เปล่งประกายเรืองรอง","th_wrong":"มืดสลัวไร้แสง"}
-{"en":"agnostic","pos":"n.","th_correct":"ผู้ที่ไม่เชื่อว่ามนุษย์จะพิสูจน์การมีอยู่ของพระเจ้าได้","th_wrong":"นักบวชผู้เคร่งศาสนา"}
-{"en":"agnostic","pos":"adj.","th_correct":"ไม่ยึดติดกับความเชื่อหรือระบบใดระบบหนึ่ง","th_wrong":"ยึดมั่นในลัทธิอย่างเคร่งครัด"}
-{"en":"ago","pos":"adv.","th_correct":"ที่แล้ว / ผ่านมาแล้ว","th_wrong":"ในอนาคตอันใกล้"}
-{"en":"agog","pos":"adj.","th_correct":"ตื่นเต้นอยากรู้อยากเห็นมาก","th_wrong":"เบื่อหน่ายไม่สนใจ"}
-{"en":"agonize","pos":"v.","th_correct":"ครุ่นคิดอย่างทุกข์ทรมานใจ","th_wrong":"ตัดสินใจอย่างสบายใจ"}
-{"en":"agonizing","pos":"adj.","th_correct":"เจ็บปวดรวดร้าวอย่างแสนสาหัส","th_wrong":"ผ่อนคลายและเพลิดเพลิน"}
-{"en":"agony","pos":"n.","th_correct":"ความเจ็บปวดทุกข์ทรมานอย่างหนัก","th_wrong":"ความสุขสงบ"}
-{"en":"agrarian","pos":"adj.","th_correct":"เกี่ยวกับเกษตรกรรมหรือที่ดินทำกิน","th_wrong":"เกี่ยวกับอุตสาหกรรมหนัก"}
-{"en":"agree","pos":"v.","th_correct":"เห็นด้วย / ตกลง","th_wrong":"คัดค้านอย่างหนัก"}
-{"en":"agreeable","pos":"adj.","th_correct":"น่ารื่นรมย์ / ยินยอมพร้อมใจ","th_wrong":"น่ารำคาญและดื้อรั้น"}
-{"en":"agreed","pos":"adj.","th_correct":"ที่ตกลงกันไว้แล้ว","th_wrong":"ที่ยังโต้เถียงกันอยู่"}
-{"en":"agreement","pos":"n.","th_correct":"ข้อตกลง / สัญญา / ความเห็นพ้อง","th_wrong":"ความขัดแย้ง"}
-{"en":"agricultural","pos":"adj.","th_correct":"ทางการเกษตร","th_wrong":"ทางการพาณิชย์"}
-{"en":"agriculture","pos":"n.","th_correct":"เกษตรกรรม / การเพาะปลูก","th_wrong":"การทำเหมืองแร่"}
-{"en":"aground","pos":"adv.","th_correct":"เกยตื้น (เรือติดพื้นทรายหรือหิน)","th_wrong":"ลอยลำกลางมหาสมุทร"}
-{"en":"ahead","pos":"adv.","th_correct":"ข้างหน้า / ล่วงหน้า","th_wrong":"ข้างหลัง"}
-{"en":"aid","pos":"n.","th_correct":"ความช่วยเหลือ / เงินช่วยเหลือ","th_wrong":"อุปสรรคขัดขวาง"}
-{"en":"aid","pos":"v.","th_correct":"ช่วยเหลือ / สนับสนุน","th_wrong":"ซ้ำเติม"}
-{"en":"aide","pos":"n.","th_correct":"ผู้ช่วยคนสนิท (นักการเมือง/ผู้บริหาร)","th_wrong":"คู่แข่งทางการเมือง"}
-{"en":"ail","pos":"v.","th_correct":"ทำให้เจ็บป่วย / ทำให้เดือดร้อน","th_wrong":"บำรุงรักษาให้แข็งแรง"}
-{"en":"ailing","pos":"adj.","th_correct":"เจ็บป่วย / ซบเซา (เศรษฐกิจ/ธุรกิจ)","th_wrong":"รุ่งเรืองและแข็งแรง"}
-{"en":"ailment","pos":"n.","th_correct":"อาการเจ็บป่วยเล็กๆ น้อยๆ","th_wrong":"ยารักษาโรค"}
-{"en":"aim","pos":"n.","th_correct":"เป้าหมาย / จุดมุ่งหมาย","th_wrong":"ความบังเอิญ"}
-{"en":"aim","pos":"v.","th_correct":"เล็งเป้า / ตั้งเป้าหมาย","th_wrong":"หลบเลี่ยง"}
-{"en":"aimless","pos":"adj.","th_correct":"ไร้จุดหมาย / เลื่อนลอย","th_wrong":"มุ่งมั่นชัดเจน"}
-{"en":"aimlessly","pos":"adv.","th_correct":"อย่างไร้จุดหมาย","th_wrong":"อย่างมีแบบแผน"}
-{"en":"air","pos":"n.","th_correct":"อากาศ / ท่าที / การออกอากาศ","th_wrong":"พื้นดิน"}
-{"en":"air","pos":"v.","th_correct":"ออกอากาศ / ผึ่งลม / ระบายความในใจ","th_wrong":"ปิดบังซ่อนเร้น"}
-{"en":"air bag","pos":"n.","th_correct":"ถุงลมนิรภัย","th_wrong":"เข็มขัดนิรภัย"}
-{"en":"airborne","pos":"adj.","th_correct":"ลอยอยู่ในอากาศ / พาหะทางอากาศ","th_wrong":"อยู่ใต้พื้นดิน"}
-{"en":"airbrush","pos":"v.","th_correct":"ตกแต่งภาพลบจุดบกพร่อง / พ่นสี","th_wrong":"วาดเส้นด้วยดินสอ"}
-{"en":"air-conditioned","pos":"adj.","th_correct":"ที่ติดเครื่องปรับอากาศ","th_wrong":"ที่เปิดโล่งรับลมธรรมชาติ"}
-{"en":"air conditioner","pos":"n.","th_correct":"เครื่องปรับอากาศ / แอร์","th_wrong":"เครื่องทำความร้อน"}
-{"en":"air conditioning","pos":"n.","th_correct":"ระบบปรับอากาศ","th_wrong":"ระบบระบายน้ำ"}
-{"en":"aircraft","pos":"n.","th_correct":"อากาศยาน / เครื่องบิน","th_wrong":"เรือดำน้ำ"}
-{"en":"aircraft carrier","pos":"n.","th_correct":"เรือบรรทุกเครื่องบิน","th_wrong":"เรือสำราญท่องเที่ยว"}
-{"en":"airfield","pos":"n.","th_correct":"สนามบินขนาดเล็ก / ลานจอดเครื่องบิน","th_wrong":"ท่าเรือขนส่งสินค้า"}
-{"en":"air force","pos":"n.","th_correct":"กองทัพอากาศ","th_wrong":"กองทัพเรือ"}
-{"en":"airless","pos":"adj.","th_correct":"อับอากาศ / ไม่มีลมถ่ายเท","th_wrong":"โปร่งสบายลมพัดเย็น"}
-{"en":"airlift","pos":"n.","th_correct":"การลำเลียงสิ่งของหรือผู้คนทางอากาศ","th_wrong":"การขนส่งทางรางรถไฟ"}
-{"en":"airline","pos":"n.","th_correct":"สายการบิน","th_wrong":"บริษัทรถทัวร์"}
-{"en":"airliner","pos":"n.","th_correct":"เครื่องบินโดยสารขนาดใหญ่","th_wrong":"เฮลิคอปเตอร์กู้ภัย"}
-{"en":"airmail","pos":"n.","th_correct":"ไปรษณีย์อากาศ","th_wrong":"พัสดุส่งทางเรือ"}
-{"en":"airplane","pos":"n.","th_correct":"เครื่องบิน","th_wrong":"รถไฟความเร็วสูง"}
-{"en":"airport","pos":"n.","th_correct":"สนามบิน / ท่าอากาศยาน","th_wrong":"สถานีขนส่งผู้โดยสาร"}
-{"en":"air raid","pos":"n.","th_correct":"การโจมตีทางอากาศ / ทิ้งระเบิด","th_wrong":"การซ้อมดับเพลิง"}
-{"en":"airship","pos":"n.","th_correct":"เรือเหาะ","th_wrong":"เรือใบ"}
-{"en":"airsick","pos":"adj.","th_correct":"เมาเครื่องบิน","th_wrong":"เมาเรือ"}
-{"en":"airspace","pos":"n.","th_correct":"น่านฟ้า","th_wrong":"น่านน้ำสากล"}
-{"en":"airstrip","pos":"n.","th_correct":"ลานบินชั่วคราว / รันเวย์ขนาดเล็ก","th_wrong":"ทางด่วนยกระดับ"}
-{"en":"airtight","pos":"adj.","th_correct":"ปิดสนิทอากาศเข้าไม่ได้ / ไร้ช่องโหว่","th_wrong":"รั่วซึมได้ง่าย"}
-{"en":"airwaves","pos":"n.","th_correct":"คลื่นวิทยุและโทรทัศน์","th_wrong":"คลื่นทะเล"}
-{"en":"airway","pos":"n.","th_correct":"ทางเดินหายใจ / เส้นทางการบิน","th_wrong":"เส้นทางเดินป่า"}
-{"en":"airy","pos":"adj.","th_correct":"โปร่งสบายอากาศถ่ายเทดี / เบาหวิว","th_wrong":"คับแคบและอึดอัด"}
-{"en":"aisle","pos":"n.","th_correct":"ทางเดินระหว่างแถว (ในเครื่องบิน/ห้าง)","th_wrong":"ห้องเก็บของด้านหลัง"}
-{"en":"ajar","pos":"adj.","th_correct":"แง้มเปิดไว้เล็กน้อย (ประตู/หน้าต่าง)","th_wrong":"ปิดล็อกไว้อย่างแน่นหนา"}
-{"en":"akin","pos":"adj.","th_correct":"คล้ายคลึงกัน / มีลักษณะใกล้เคียงกับ","th_wrong":"แตกต่างกันโดยสิ้นเชิง"}
-{"en":"alarm","pos":"n.","th_correct":"สัญญาณเตือนภัย / ความตื่นตระหนก","th_wrong":"ความอุ่นใจ"}
-{"en":"alarm","pos":"v.","th_correct":"ทำให้ตกใจ / ทำให้หวาดหวั่น","th_wrong":"ปลอบโยนให้คลายกังวล"}
-{"en":"alarm clock","pos":"n.","th_correct":"นาฬิกาปลุก","th_wrong":"นาฬิกาจับเวลา"}
-{"en":"alarmed","pos":"adj.","th_correct":"ตื่นตระหนก / หวาดวิตก","th_wrong":"สงบนิ่งไม่หวั่นไหว"}
-{"en":"alarming","pos":"adj.","th_correct":"น่าตกใจ / น่าเป็นห่วงอย่างยิ่ง","th_wrong":"น่าอุ่นใจ"}
-{"en":"alarmingly","pos":"adv.","th_correct":"อย่างน่าตกใจ","th_wrong":"อย่างค่อยเป็นค่อยไป"}
-{"en":"alarmist","pos":"n.","th_correct":"คนชอบตีตนไปก่อนไข้ / คนสร้างความตื่นตระหนก","th_wrong":"คนมองโลกในแง่ดี"}
-{"en":"alas","pos":"interj.","th_correct":"อนิจจา / น่าเสียดายเหลือเกิน","th_wrong":"ไชโย / ยินดีด้วย"}
-{"en":"albatross","pos":"n.","th_correct":"นกอัลบาทรอส / ภาระหนักอึ้งที่สลัดไม่หลุด","th_wrong":"รางวัลอันทรงเกียรติ"}
-{"en":"albeit","pos":"conj.","th_correct":"ถึงแม้ว่า / แม้จะเป็นเช่นนั้น","th_wrong":"เพราะฉะนั้น"}
-{"en":"albino","pos":"n.","th_correct":"คนหรือสัตว์เผือก","th_wrong":"สัตว์เลี้ยงลูกด้วยนม"}
-{"en":"album","pos":"n.","th_correct":"อัลบั้มรูป / อัลบั้มเพลง","th_wrong":"สมุดบัญชี"}
-{"en":"alchemy","pos":"n.","th_correct":"การเล่นแร่แปรธาตุ","th_wrong":"วิชาภูมิศาสตร์"}
-{"en":"alcohol","pos":"n.","th_correct":"แอลกอฮอล์ / เครื่องดื่มมึนเมา","th_wrong":"น้ำแร่ธรรมชาติ"}
-{"en":"alcoholic","pos":"n.","th_correct":"ผู้ติดสุราเรื้อรัง","th_wrong":"ผู้เชี่ยวชาญด้านไวน์"}
-{"en":"alcoholic","pos":"adj.","th_correct":"ที่มีส่วนผสมของแอลกอฮอล์","th_wrong":"ที่ปราศจากน้ำตาล"}
-{"en":"alcoholism","pos":"n.","th_correct":"โรคพิษสุราเรื้อรัง","th_wrong":"อาการแพ้อาหาร"}
-{"en":"alcove","pos":"n.","th_correct":"ซอกผนัง / มุมเว้าเข้าไปในห้อง","th_wrong":"ระเบียงยื่นออกไปนอกบ้าน"}
-{"en":"ale","pos":"n.","th_correct":"เบียร์เอล (เบียร์รสเข้ม)","th_wrong":"น้ำผลไม้ปั่น"}
-{"en":"alert","pos":"adj.","th_correct":"ตื่นตัว / ระมัดระวังตัวอยู่เสมอ","th_wrong":"ง่วงซึมเหม่อลอย"}
-{"en":"alert","pos":"n.","th_correct":"การแจ้งเตือน / สัญญาณเตือนภัย","th_wrong":"ประกาศวันหยุด"}
-{"en":"alert","pos":"v.","th_correct":"แจ้งเตือนให้ระวัง","th_wrong":"ปิดข่าวเงียบ"}
-{"en":"alertness","pos":"n.","th_correct":"ความตื่นตัว / ความว่องไวในการรับรู้","th_wrong":"ความอ่อนเพลีย"}
-{"en":"alfalfa","pos":"n.","th_correct":"ต้นอัลฟัลฟา (พืชตระกูลถั่ว)","th_wrong":"ต้นกระบองเพชร"}
-{"en":"algae","pos":"n.","th_correct":"สาหร่าย / ตะไคร่น้ำ","th_wrong":"ปะการังแข็ง"}
-{"en":"algebra","pos":"n.","th_correct":"พีชคณิต","th_wrong":"เรขาคณิต"}
-{"en":"algorithm","pos":"n.","th_correct":"อัลกอริทึม / ขั้นตอนวิธีคำนวณ","th_wrong":"รหัสผ่านส่วนตัว"}
-{"en":"alias","pos":"n.","th_correct":"นามแฝง / ชื่อปลอม","th_wrong":"ชื่อจริงตามกฎหมาย"}
-{"en":"alibi","pos":"n.","th_correct":"หลักฐานยืนยันที่อยู่ (เพื่อพิสูจน์ความบริสุทธิ์)","th_wrong":"คำรับสารภาพผิด"}
-{"en":"alien","pos":"n.","th_correct":"มนุษย์ต่างดาว / คนต่างด้าว","th_wrong":"พลเมืองท้องถิ่น"}
-{"en":"alien","pos":"adj.","th_correct":"แปลกแยก / ไม่คุ้นเคย / ต่างถิ่น","th_wrong":"คุ้นเคยเป็นอย่างดี"}
-{"en":"alienate","pos":"v.","th_correct":"ทำให้เหินห่าง / ทำให้รู้สึกแปลกแยก","th_wrong":"สร้างความสนิทสนม"}
-{"en":"alienation","pos":"n.","th_correct":"ความรู้สึกแปลกแยก / การถูกตัดขาดจากสังคม","th_wrong":"ความกลมเกลียวในชุมชน"}
-{"en":"alight","pos":"v.","th_correct":"ลงจากรถ / ร่อนลงเกาะ (นก)","th_wrong":"ขึ้นเครื่องบิน"}
-{"en":"alight","pos":"adj.","th_correct":"กำลังลุกไหม้ / เปล่งประกายสดใส","th_wrong":"ดับมอดสนิท"}
-{"en":"align","pos":"v.","th_correct":"จัดให้ตรงแนว / ปรับให้สอดคล้องกัน","th_wrong":"ทำให้เบี้ยวไม่ตรงกัน"}
-{"en":"alignment","pos":"n.","th_correct":"การจัดแนวให้ตรงกัน / การจับมือเป็นพันธมิตร","th_wrong":"การแยกตัวออกจากกลุ่ม"}
-{"en":"alike","pos":"adj.","th_correct":"คล้ายคลึงกัน / เหมือนกัน","th_wrong":"แตกต่างกันลิบลับ"}
-{"en":"alike","pos":"adv.","th_correct":"อย่างเท่าเทียมกัน / ในแบบเดียวกัน","th_wrong":"อย่างไม่ยุติธรรม"}
-{"en":"alimony","pos":"n.","th_correct":"ค่าเลี้ยงดูอดีตคู่สมรสหลังหย่าร้าง","th_wrong":"สินสอดทองหมั้น"}
+{"en":"aback","pos":"adv.","sentence":"She was taken ___ by the sudden announcement.","wrong":"outside","def":"surprised or shocked so that you pause for a moment"}
+{"en":"abandon","pos":"v.","sentence":"The crew had to ___ the sinking boat.","wrong":"repair","def":"to leave a place, thing, or person permanently"}
+{"en":"abandoned","pos":"adj.","sentence":"They explored the ___ factory at the edge of town.","wrong":"crowded","def":"left empty and no longer used or cared for"}
+{"en":"abandonment","pos":"n.","sentence":"The ___ of the project cost the company millions.","wrong":"celebration","def":"the act of leaving something behind or stopping it completely"}
+{"en":"abashed","pos":"adj.","sentence":"He looked ___ after realizing he forgot her name.","wrong":"hungry","def":"feeling embarrassed or ashamed"}
+{"en":"abate","pos":"v.","sentence":"We waited inside for the heavy storm to ___.","wrong":"arrive","def":"to become less strong, loud, or severe"}
+{"en":"abbey","pos":"n.","sentence":"Tourists visited the historic ___ built by monks.","wrong":"stadium","def":"a large church or group of buildings where monks or nuns live"}
+{"en":"abbreviate","pos":"v.","sentence":"People often ___ the word 'doctor' to 'Dr.'","wrong":"translate","def":"to make a word or phrase shorter"}
+{"en":"abbreviation","pos":"n.","sentence":"'USA' is the standard ___ for the United States of America.","wrong":"population","def":"a shortened form of a word or phrase"}
+{"en":"abdicate","pos":"v.","sentence":"The aging king decided to ___ and pass the crown to his son.","wrong":"compete","def":"to formally give up a throne or high position of power"}
+{"en":"abdomen","pos":"n.","sentence":"The patient felt a sharp pain in his lower ___.","wrong":"shoulder","def":"the part of the body below the chest that contains the stomach"}
+{"en":"abdominal","pos":"adj.","sentence":"Planks are great for building ___ strength.","wrong":"musical","def":"relating to the stomach area of the body"}
+{"en":"abduct","pos":"v.","sentence":"The villains plotted to ___ the wealthy banker.","wrong":"interview","def":"to take someone away illegally by force"}
+{"en":"abduction","pos":"n.","sentence":"Police launched a search immediately after the ___.","wrong":"graduation","def":"the crime of taking someone away by force"}
+{"en":"aberration","pos":"n.","sentence":"Snow in July was a rare weather ___.","wrong":"tradition","def":"something unusual that differs from what is normal"}
+{"en":"abet","pos":"v.","sentence":"It is illegal to ___ a criminal by hiding evidence.","wrong":"arrest","def":"to help or encourage someone to commit a crime"}
+{"en":"abhor","pos":"v.","sentence":"Most people ___ cruelty toward animals.","wrong":"admire","def":"to hate something strongly because it seems morally wrong"}
+{"en":"abhorrent","pos":"adj.","sentence":"The court described the violent act as ___.","wrong":"hilarious","def":"disgusting and completely unacceptable"}
+{"en":"abide","pos":"v.","sentence":"I cannot ___ people who talk loudly in movie theaters.","wrong":"invent","def":"to tolerate or put up with something"}
+{"en":"abide by","pos":"phr. v.","sentence":"Every player must ___ the referee's decision.","wrong":"laugh at","def":"to accept and follow a rule, law, or agreement"}
+{"en":"abiding","pos":"adj.","sentence":"She has a deep and ___ love for classical music.","wrong":"temporary","def":"lasting for a very long time"}
+{"en":"ability","pos":"n.","sentence":"He has the ___ to solve complex math problems quickly.","wrong":"excuse","def":"the skill or power needed to do something"}
+{"en":"abject","pos":"adj.","sentence":"The charity works to help families living in ___ poverty.","wrong":"wealthy","def":"extremely bad, severe, or hopeless"}
+{"en":"ablaze","pos":"adj.","sentence":"Firefighters arrived to find the barn completely ___.","wrong":"frozen","def":"burning fiercely with bright flames"}
+{"en":"able","pos":"adj.","sentence":"Will you be ___ to attend the meeting tomorrow?","wrong":"afraid","def":"having the skill, time, or power to do something"}
+{"en":"able-bodied","pos":"adj.","sentence":"Every ___ volunteer helped carry the heavy sandbags.","wrong":"sleepy","def":"physically healthy and strong"}
+{"en":"abnormal","pos":"adj.","sentence":"The lab test showed ___ levels of sugar in his blood.","wrong":"polite","def":"different from what is usual or expected"}
+{"en":"abnormality","pos":"n.","sentence":"The doctor checked the scan for any sign of ___.","wrong":"punctuation","def":"a feature or condition that is not normal"}
+{"en":"abnormally","pos":"adv.","sentence":"The winter has been ___ warm this year.","wrong":"secretly","def":"in a way that is unusual or not normal"}
+{"en":"aboard","pos":"adv.","sentence":"All passengers must be ___ before the train departs.","wrong":"asleep","def":"on or onto a ship, train, plane, or bus"}
+{"en":"abode","pos":"n.","sentence":"Welcome to my humble ___.","wrong":"schedule","def":"a formal or humorous word for a person's home"}
+{"en":"abolish","pos":"v.","sentence":"Lawmakers voted to ___ the outdated tax.","wrong":"celebrate","def":"to officially end a law, system, or practice"}
+{"en":"abolition","pos":"n.","sentence":"Activists campaigned for the ___ of unfair fees.","wrong":"invention","def":"the official ending of a law or system"}
+{"en":"abominable","pos":"adj.","sentence":"The restaurant served ___ food with terrible service.","wrong":"delicious","def":"extremely bad or unpleasant"}
+{"en":"abomination","pos":"n.","sentence":"Critics called the ugly concrete tower a visual ___.","wrong":"masterpiece","def":"something that causes strong disgust or hatred"}
+{"en":"aboriginal","pos":"adj.","sentence":"The museum displays ___ art from thousands of years ago.","wrong":"digital","def":"relating to the earliest known people of a region"}
+{"en":"abort","pos":"v.","sentence":"Engineers had to ___ the rocket launch due to high winds.","wrong":"applaud","def":"to stop a process or mission before it is finished"}
+{"en":"abortion","pos":"n.","sentence":"The clinic provides counseling and medical ___.","wrong":"nutrition","def":"a medical procedure to end a pregnancy"}
+{"en":"abortive","pos":"adj.","sentence":"After an ___ attempt to climb the peak, they turned back.","wrong":"successful","def":"failing to achieve the intended result"}
+{"en":"abound","pos":"v.","sentence":"Wildflowers ___ in the valley every spring.","wrong":"vanish","def":"to exist in very large numbers"}
+{"en":"about","pos":"prep.","sentence":"We talked ___ our plans for the summer.","wrong":"under","def":"on the subject of; concerning"}
+{"en":"about-face","pos":"n.","sentence":"The senator made a sudden ___ on the housing bill.","wrong":"sandwich","def":"a complete reversal of an opinion or plan"}
+{"en":"above","pos":"prep.","sentence":"The plane flew high ___ the dark clouds.","wrong":"inside","def":"at a higher level or position than"}
+{"en":"aboveboard","pos":"adj.","sentence":"The audit proved that every financial deal was ___.","wrong":"dishonest","def":"honest, open, and legal"}
+{"en":"abrasion","pos":"n.","sentence":"She cleaned the minor ___ on her knee after falling.","wrong":"bracelet","def":"a scrape on the surface of the skin"}
+{"en":"abrasive","pos":"adj.","sentence":"His ___ tone made everyone in the room uncomfortable.","wrong":"gentle","def":"rude and harsh in manner, or rough in texture"}
+{"en":"abreast","pos":"adv.","sentence":"The narrow bridge is only wide enough for two bikes ___.","wrong":"underground","def":"side by side and facing the same direction"}
+{"en":"abridge","pos":"v.","sentence":"The editor had to ___ the long novel for young readers.","wrong":"memorize","def":"to shorten a book or speech by cutting parts out"}
+{"en":"abridged","pos":"adj.","sentence":"I listened to the ___ audiobook during my flight.","wrong":"handwritten","def":"made shorter by removing less important parts"}
+{"en":"abroad","pos":"adv.","sentence":"She plans to study ___ in Spain next semester.","wrong":"downstairs","def":"in or to a foreign country"}
+{"en":"abrupt","pos":"adj.","sentence":"The driver came to a sudden, ___ stop at the red light.","wrong":"smooth","def":"sudden and unexpected, often without warning"}
+{"en":"abruptly","pos":"adv.","sentence":"The phone call ended ___ when the battery died.","wrong":"politely","def":"suddenly and without warning"}
+{"en":"abscess","pos":"n.","sentence":"The dentist treated the painful ___ near his molar.","wrong":"necklace","def":"a swollen, infected area filled with pus"}
+{"en":"abscond","pos":"v.","sentence":"The thief tried to ___ with the stolen cash.","wrong":"volunteer","def":"to leave secretly and hurriedly to avoid being caught"}
+{"en":"absence","pos":"n.","sentence":"His ___ from the meeting was noticed by everyone.","wrong":"signature","def":"the state of being away from a place"}
+{"en":"absent","pos":"adj.","sentence":"Three students were ___ from class today.","wrong":"noisy","def":"not present in a place"}
+{"en":"absentee","pos":"n.","sentence":"The teacher marked each ___ on the attendance sheet.","wrong":"champion","def":"a person who is not at work or school when expected"}
+{"en":"absent-minded","pos":"adj.","sentence":"My ___ professor forgot his glasses on his own head.","wrong":"athletic","def":"tending to forget things because you are distracted"}
+{"en":"absolute","pos":"adj.","sentence":"The witness told the ___ truth in court.","wrong":"partial","def":"complete and total, without any doubt"}
+{"en":"absolutely","pos":"adv.","sentence":"You are ___ right about the deadline.","wrong":"barely","def":"completely and totally"}
+{"en":"absolution","pos":"n.","sentence":"He sought ___ for the mistakes of his past.","wrong":"homework","def":"formal forgiveness for a sin or wrongdoing"}
+{"en":"absolve","pos":"v.","sentence":"The new evidence will ___ him of all blame.","wrong":"accuse","def":"to declare someone free from guilt or responsibility"}
+{"en":"absorb","pos":"v.","sentence":"Dry paper towels quickly ___ spilled coffee.","wrong":"freeze","def":"to soak up or take in a liquid, gas, or information"}
+{"en":"absorbed","pos":"adj.","sentence":"She was so ___ in her book that she missed her stop.","wrong":"bored","def":"completely focused on something"}
+{"en":"absorbent","pos":"adj.","sentence":"Use thick, ___ cotton to dry the dishes.","wrong":"slippery","def":"able to soak up liquid easily"}
+{"en":"absorbing","pos":"adj.","sentence":"The documentary was so ___ that nobody checked their phone.","wrong":"tiring","def":"very interesting and holding your full attention"}
+{"en":"absorption","pos":"n.","sentence":"Vitamin D helps with the ___ of calcium in the body.","wrong":"painting","def":"the process of taking in or soaking up a substance"}
+{"en":"abstain","pos":"v.","sentence":"Two board members chose to ___ from the final vote.","wrong":"shout","def":"to choose not to do something or not to vote"}
+{"en":"abstinence","pos":"n.","sentence":"The doctor recommended total ___ from alcohol.","wrong":"addiction","def":"the practice of avoiding something, such as alcohol"}
+{"en":"abstract","pos":"adj.","sentence":"Love and justice are ___ ideas you cannot touch.","wrong":"wooden","def":"existing as an idea or feeling rather than a physical object"}
+{"en":"abstract","pos":"n.","sentence":"Read the short ___ at the top of the research paper.","wrong":"receipt","def":"a brief summary of a scholarly article or study"}
+{"en":"abstraction","pos":"n.","sentence":"He spoke about freedom as a pure ___ rather than daily life.","wrong":"photograph","def":"a general idea rather than a specific real event or thing"}
+{"en":"absurd","pos":"adj.","sentence":"The idea of wearing a winter coat to the beach is ___.","wrong":"sensible","def":"completely silly, unreasonable, or ridiculous"}
+{"en":"absurdity","pos":"n.","sentence":"Everyone laughed at the ___ of the rumor.","wrong":"accuracy","def":"the quality of being ridiculous or nonsensical"}
+{"en":"abundance","pos":"n.","sentence":"The garden produced food in great ___.","wrong":"shortage","def":"a very large quantity of something"}
+{"en":"abundant","pos":"adj.","sentence":"Fresh water is ___ in the mountain region.","wrong":"scarce","def":"existing in large quantities; more than enough"}
+{"en":"abundantly","pos":"adv.","sentence":"She made her feelings ___ clear during the talk.","wrong":"vaguely","def":"in a very large amount or to a very high degree"}
+{"en":"abuse","pos":"n.","sentence":"The hotline offers support for victims of ___.","wrong":"kindness","def":"cruel or violent treatment, or improper use of something"}
+{"en":"abuse","pos":"v.","sentence":"Leaders must never ___ their power for personal gain.","wrong":"protect","def":"to treat someone cruelly or use something in a bad way"}
+{"en":"abusive","pos":"adj.","sentence":"The moderator banned the user for posting ___ comments.","wrong":"helpful","def":"extremely rude, insulting, or cruel"}
+{"en":"abysmal","pos":"adj.","sentence":"The team's ___ performance led to a huge loss.","wrong":"brilliant","def":"extremely bad or of very poor quality"}
+{"en":"abyss","pos":"n.","sentence":"The divers peered down into the dark ocean ___.","wrong":"meadow","def":"a very deep, seemingly bottomless hole or space"}
+{"en":"academia","pos":"n.","sentence":"She left ___ to start her own tech company.","wrong":"farming","def":"the world of universities, teaching, and scholarly research"}
+{"en":"academic","pos":"adj.","sentence":"He won a scholarship for his strong ___ record.","wrong":"culinary","def":"relating to schools, colleges, and studying"}
+{"en":"academic","pos":"n.","sentence":"The panel featured a well-known ___ from Harvard.","wrong":"plumber","def":"a person who teaches or does research at a university"}
+{"en":"academy","pos":"n.","sentence":"She trained for four years at the police ___.","wrong":"bakery","def":"a school for special training in a particular field"}
+{"en":"accede","pos":"v.","sentence":"Management agreed to ___ to the workers' demands.","wrong":"object","def":"to agree to a request, demand, or proposal"}
+{"en":"accelerate","pos":"v.","sentence":"Press the gas pedal gently to ___ onto the highway.","wrong":"brake","def":"to start moving faster or happen more quickly"}
+{"en":"acceleration","pos":"n.","sentence":"Electric cars are famous for their rapid ___.","wrong":"decoration","def":"an increase in speed or rate of progress"}
+{"en":"accelerator","pos":"n.","sentence":"He lifted his foot off the ___ as he neared the curve.","wrong":"windshield","def":"the pedal in a car that makes it go faster"}
+{"en":"accent","pos":"n.","sentence":"You can still hear her slight Southern ___.","wrong":"shadow","def":"a distinct way of pronouncing words from a specific region"}
+{"en":"accent","pos":"v.","sentence":"Bright pillows ___ the gray sofa nicely.","wrong":"destroy","def":"to make a feature stand out or look more noticeable"}
+{"en":"accentuate","pos":"v.","sentence":"The lighting was designed to ___ the painting's colors.","wrong":"hide","def":"to emphasize something so it is easier to notice"}
+{"en":"accept","pos":"v.","sentence":"I am happy to ___ your job offer.","wrong":"refuse","def":"to say yes to an offer, invitation, or gift"}
+{"en":"acceptable","pos":"adj.","sentence":"Casual jeans are ___ attire for Friday at the office.","wrong":"forbidden","def":"good enough or allowed by rules"}
+{"en":"acceptance","pos":"n.","sentence":"She jumped for joy when her college ___ letter arrived.","wrong":"rejection","def":"the act of agreeing to take or welcome something"}
+{"en":"access","pos":"n.","sentence":"Only staff members have ___ to the server room.","wrong":"allergy","def":"the right or ability to enter a place or use something"}
+{"en":"access","pos":"v.","sentence":"You need a password to ___ your bank account online.","wrong":"delete","def":"to open, enter, or retrieve information or a place"}
+{"en":"accessible","pos":"adj.","sentence":"The museum is wheelchair ___ from the main entrance.","wrong":"invisible","def":"easy to reach, enter, or understand"}
+{"en":"accessory","pos":"n.","sentence":"A leather belt is a classic fashion ___.","wrong":"vegetable","def":"an extra item worn or added to make something more useful or stylish"}
