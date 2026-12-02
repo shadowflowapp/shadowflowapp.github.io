@@ -1,20 +1,20 @@
-{"en":"abandon","th_correct":"ละทิ้ง / ปล่อยทิ้งไว้","th_wrong":"เก็บรักษาไว้อย่างดี"}
-{"en":"ability","th_correct":"ความสามารถ","th_wrong":"ความรับผิดชอบ"}
-{"en":"abroad","th_correct":"ในต่างประเทศ","th_wrong":"ในเขตชนบท"}
-{"en":"absence","th_correct":"การขาดหายไป / การไม่อยู่","th_wrong":"การเข้าร่วมประชุม"}
-{"en":"absolute","th_correct":"อย่างสมบูรณ์ / เด็ดขาด","th_wrong":"ไม่แน่นอน / ชั่วคราว"}
-{"en":"absorb","th_correct":"ดูดซับ / ซึมซับ","th_wrong":"ปล่อยออกมา"}
-{"en":"abstract","th_correct":"เป็นนามธรรม","th_wrong":"จับต้องได้จริง"}
-{"en":"abundant","th_correct":"อุดมสมบูรณ์ / มีมากมาย","th_wrong":"ขาดแคลนอย่างหนัก"}
-{"en":"academic","th_correct":"ทางวิชาการ","th_wrong":"ทางธุรกิจ"}
-{"en":"accelerate","th_correct":"เร่งความเร็ว","th_wrong":"ชะลอตัวลง"}
-{"en":"accept","th_correct":"ยอมรับ","th_wrong":"ปฏิเสธ"}
-{"en":"access","th_correct":"การเข้าถึง","th_wrong":"การปิดกั้น"}
-{"en":"accident","th_correct":"อุบัติเหตุ","th_wrong":"ความตั้งใจ"}
-{"en":"accommodate","th_correct":"จัดหาที่พัก / รองรับได้","th_wrong":"ขับไล่ออกไป"}
-{"en":"accomplish","th_correct":"ทำให้สำเร็จลุล่วง","th_wrong":"ล้มเลิกกลางคัน"}
-{"en":"account","th_correct":"บัญชี / คำบอกเล่า","th_wrong":"ใบเสร็จรับเงิน"}
-{"en":"accurate","th_correct":"แม่นยำ / ถูกต้อง","th_wrong":"คลาดเคลื่อน"}
-{"en":"achieve","th_correct":"บรรลุเป้าหมาย","th_wrong":"ยอมแพ้"}
-{"en":"acknowledge","th_correct":"ยอมรับรู้ / ตอบรับ","th_wrong":"เมินเฉย"}
-{"en":"acquire","th_correct":"ได้รับมา / ซื้อกิจการ","th_wrong":"สูญเสียไป"}
+{"en":"abandon","pos":"v.","th_correct":"ละทิ้ง / ปล่อยทิ้งไว้","th_wrong":"เก็บรักษาไว้อย่างดี"}
+{"en":"ability","pos":"n.","th_correct":"ความสามารถ","th_wrong":"ความรับผิดชอบ"}
+{"en":"account","pos":"n.","th_correct":"บัญชี / คำบอกเล่า","th_wrong":"ใบเสร็จรับเงิน"}
+{"en":"account for","pos":"phr. v.","th_correct":"อธิบายเหตุผล / คิดเป็นสัดส่วน","th_wrong":"ปิดบัญชีธนาคาร"}
+{"en":"accurate","pos":"adj.","th_correct":"แม่นยำ / ถูกต้อง","th_wrong":"คลาดเคลื่อน"}
+{"en":"act up","pos":"phr. v.","th_correct":"งอแง / เครื่องรวนทำงานผิดปกติ","th_wrong":"แสดงละครบนเวที"}
+{"en":"add up","pos":"phr. v.","th_correct":"สมเหตุสมผล / รวมยอดเข้าด้วยกัน","th_wrong":"หักลบออกจากกัน"}
+{"en":"address","pos":"n.","th_correct":"ที่อยู่","th_wrong":"รหัสผ่าน"}
+{"en":"address","pos":"v.","th_correct":"จัดการปัญหา / กล่าวปราศรัย","th_wrong":"หลีกเลี่ยงปัญหา"}
+{"en":"air conditioning","pos":"n.","th_correct":"เครื่องปรับอากาศ","th_wrong":"เครื่องฟอกอากาศ"}
+{"en":"alarm clock","pos":"n.","th_correct":"นาฬิกาปลุก","th_wrong":"นาฬิกาข้อมือ"}
+{"en":"always","pos":"adv.","th_correct":"เสมอ / ตลอดเวลา","th_wrong":"นานๆ ครั้ง"}
+{"en":"ambitious","pos":"adj.","th_correct":"ทะเยอทะยาน","th_wrong":"มักน้อย"}
+{"en":"answer back","pos":"phr. v.","th_correct":"เถียงกลับอย่างไม่สุภาพ","th_wrong":"ตอบกลับอย่างนอบน้อม"}
+{"en":"apartment","pos":"n.","th_correct":"อพาร์ตเมนต์ / ห้องชุด","th_wrong":"โรงแรมหรู"}
+{"en":"apologize","pos":"v.","th_correct":"ขอโทษ","th_wrong":"กล่าวโทษ"}
+{"en":"ask out","pos":"phr. v.","th_correct":"ชวนออกเดต","th_wrong":"เชิญออกจากห้อง"}
+{"en":"available","pos":"adj.","th_correct":"ว่าง / มีพร้อมใช้งาน","th_wrong":"หมดสต็อก"}
+{"en":"aware","pos":"adj.","th_correct":"ตระหนักรู้ / รู้ตัว","th_wrong":"ไม่รู้เรื่องเลย"}
+{"en":"abroad","pos":"adv.","th_correct":"ในต่างประเทศ","th_wrong":"ในเขตชนบท"}
