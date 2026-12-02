@@ -102,15 +102,21 @@
 
     .timer-pill {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--cyan);
       background: rgba(0, 229, 255, 0.1);
       border: 1px solid rgba(0, 229, 255, 0.3);
       padding: 3px 10px;
       border-radius: 6px;
-      min-width: 68px;
       text-align: center;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .timer-pill.overtime {
+      color: var(--gold);
+      border-color: rgba(245, 183, 0, 0.45);
+      background: rgba(245, 183, 0, 0.1);
     }
 
     .hud-right {
@@ -527,7 +533,7 @@
       <div class="hud-row">
         <div class="hud-left">
           <span class="cefr-badge" id="hudLevel">CEFR A1</span>
-          <span class="timer-pill" id="hudTimer">00:00</span>
+          <span class="timer-pill" id="hudTimer">00:00 / 01:30</span>
         </div>
         <div class="hud-right">
           <button class="icon-btn" id="statsBtn" aria-label="Stats">☰</button>
