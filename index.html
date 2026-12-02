@@ -21,7 +21,7 @@
       --pink: #ff2a85;
       --gold: #f5b700;
       --cyan: #00e5ff;
-      --red: #ff3b5c;
+      --red: #ff2a4b;
     }
 
     * {
@@ -29,6 +29,9 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     body {
@@ -54,6 +57,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      transition: transform 0.1s;
     }
 
     @media (min-width: 520px) {
@@ -64,6 +68,78 @@
         border: 2px solid #222634;
         box-shadow: 0 28px 90px rgba(0, 0, 0, 0.9);
       }
+    }
+
+    /* AAA FX Layers */
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Call of Duty–style Rim Vignette */
+    .vignette-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .vignette-overlay.cod-critical {
+      opacity: 1;
+      background: radial-gradient(circle at center, transparent 52%, rgba(255, 25, 60, 0.58) 100%);
+      animation: codPulse 0.9s ease-in-out infinite;
+    }
+
+    .vignette-overlay.cod-overtime {
+      opacity: 1;
+      background: radial-gradient(circle at center, transparent 48%, rgba(255, 20, 50, 0.72) 100%);
+      animation: codPulseFast 0.55s ease-in-out infinite;
+    }
+
+    .vignette-overlay.hit-correct {
+      opacity: 1;
+      background: radial-gradient(circle at center, transparent 50%, rgba(0, 230, 118, 0.55) 100%);
+      animation: flashOut 0.6s ease-out forwards;
+    }
+
+    .vignette-overlay.hit-wrong {
+      opacity: 1;
+      background: radial-gradient(circle at center, transparent 42%, rgba(255, 30, 60, 0.78) 100%);
+      animation: flashOut 0.65s ease-out forwards;
+    }
+
+    @keyframes codPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+    }
+
+    @keyframes codPulseFast {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes flashOut {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      15% { transform: translate3d(-7px, 4px, 0); }
+      30% { transform: translate3d(7px, -4px, 0); }
+      45% { transform: translate3d(-5px, -3px, 0); }
+      60% { transform: translate3d(5px, 3px, 0); }
+      75% { transform: translate3d(-2px, 1px, 0); }
+    }
+
+    .app-shell.shake {
+      animation: screenShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
 
     /* HUD */
@@ -110,13 +186,14 @@
       padding: 3px 10px;
       border-radius: 6px;
       text-align: center;
-      transition: color 0.2s, border-color 0.2s;
+      transition: all 0.2s;
     }
 
-    .timer-pill.overtime {
-      color: var(--gold);
-      border-color: rgba(245, 183, 0, 0.45);
-      background: rgba(245, 183, 0, 0.1);
+    .timer-pill.critical {
+      color: #ff6b81;
+      border-color: var(--red);
+      background: rgba(255, 42, 75, 0.18);
+      box-shadow: 0 0 12px rgba(255, 42, 75, 0.45);
     }
 
     .hud-right {
@@ -137,7 +214,10 @@
       justify-content: center;
       cursor: pointer;
       font-size: 0.95rem;
+      transition: transform 0.12s;
     }
+
+    .icon-btn:active { transform: scale(0.92); }
 
     /* CEFR A1-C2 Adaptive Bar */
     .cefr-bar {
@@ -168,6 +248,7 @@
       background: rgba(245, 183, 0, 0.18);
       color: var(--gold);
       border-color: var(--gold);
+      box-shadow: 0 0 8px rgba(245, 183, 0, 0.35);
     }
 
     /* Passage Scroll Area */
@@ -203,49 +284,6 @@
       padding-top: 4px;
     }
 
-    /* Audio Lock / Player Bar */
-    .audio-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--muted);
-      gap: 10px;
-    }
-
-    .audio-bar.unlocked {
-      border-color: rgba(0, 230, 118, 0.45);
-      background: rgba(0, 230, 118, 0.08);
-      color: var(--green);
-    }
-
-    .audio-controls {
-      display: flex;
-      gap: 6px;
-    }
-
-    .audio-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--cyan);
-      background: rgba(0, 229, 255, 0.12);
-      color: var(--cyan);
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .audio-pill.stop {
-      border-color: var(--red);
-      background: rgba(255, 59, 92, 0.12);
-      color: var(--red);
-    }
-
     /* Passage Text & Inline Blanks */
     .passage-body {
       background: var(--bg-card);
@@ -255,6 +293,17 @@
       font-size: 1.04rem;
       line-height: 2.05;
       color: #e2e8f0;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .passage-body.glow-perfect {
+      border-color: var(--green);
+      box-shadow: 0 0 28px rgba(0, 230, 118, 0.28);
+    }
+
+    .passage-body.glow-wrong {
+      border-color: var(--red);
+      box-shadow: 0 0 24px rgba(255, 42, 75, 0.25);
     }
 
     .blank-pill {
@@ -289,7 +338,7 @@
       border-color: var(--gold);
       background: rgba(245, 183, 0, 0.18);
       color: var(--gold);
-      box-shadow: 0 0 12px rgba(245, 183, 0, 0.4);
+      box-shadow: 0 0 14px rgba(245, 183, 0, 0.45);
     }
 
     .blank-pill.correct {
@@ -297,12 +346,13 @@
       border-color: var(--green);
       background: rgba(0, 230, 118, 0.16);
       color: var(--green);
+      box-shadow: 0 0 10px rgba(0, 230, 118, 0.3);
     }
 
     .blank-pill.wrong {
       border-style: solid;
       border-color: var(--red);
-      background: rgba(255, 59, 92, 0.16);
+      background: rgba(255, 42, 75, 0.16);
       color: #fecdd3;
       text-decoration: line-through;
     }
@@ -327,6 +377,12 @@
       font-size: 0.88rem;
       line-height: 1.45;
       border: 1px solid;
+      animation: popIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .result-banner.show { display: block; }
@@ -335,32 +391,24 @@
       background: rgba(0, 230, 118, 0.12);
       border-color: var(--green);
       color: #d1fae5;
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.2);
     }
 
     .result-banner.partial {
-      background: rgba(255, 59, 92, 0.1);
+      background: rgba(255, 42, 75, 0.1);
       border-color: var(--red);
       color: #ffe4e6;
     }
 
-    /* Bottom Choice Dock */
+    /* Minimalistic Bottom Choice Dock */
     .dock {
-      padding: 12px 18px 18px;
+      padding: 14px 18px 18px;
       background: #0f1118;
       border-top: 1px solid var(--border-strong);
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .dock-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.78rem;
-      color: var(--gold);
-      letter-spacing: 0.05em;
+      z-index: 10;
     }
 
     .options-grid {
@@ -370,7 +418,7 @@
     }
 
     .opt-btn {
-      padding: 12px 10px;
+      padding: 13px 10px;
       border-radius: 10px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-panel);
@@ -379,14 +427,16 @@
       font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
 
-    .opt-btn:active { transform: scale(0.97); }
+    .opt-btn:active { transform: scale(0.96); }
+
     .opt-btn.selected {
       border-color: var(--cyan);
       background: rgba(0, 229, 255, 0.16);
       color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.28);
     }
 
     .dock-actions {
@@ -407,7 +457,10 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.2s;
     }
+
+    .btn-primary:not(:disabled):active { transform: scale(0.98); }
 
     .btn-primary:disabled {
       background: #232736;
@@ -446,7 +499,7 @@
       border-radius: 4px;
     }
 
-    /* Stats Modal */
+    /* Profile & Stats Modal */
     .modal-backdrop {
       position: absolute;
       inset: 0;
@@ -486,6 +539,29 @@
       letter-spacing: 0.06em;
     }
 
+    .auth-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .google-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #ffffff;
+      color: #090a0d;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -516,7 +592,7 @@
     .reset-btn {
       padding: 11px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 59, 92, 0.4);
+      border: 1px solid rgba(255, 42, 75, 0.4);
       background: transparent;
       color: var(--red);
       font-family: 'Chakra Petch', sans-serif;
@@ -527,7 +603,10 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell" id="appShell">
+    <canvas id="fxCanvas"></canvas>
+    <div class="vignette-overlay" id="vignetteOverlay"></div>
+
     <!-- HUD -->
     <header class="hud">
       <div class="hud-row">
@@ -536,7 +615,7 @@
           <span class="timer-pill" id="hudTimer">00:00 / 01:30</span>
         </div>
         <div class="hud-right">
-          <button class="icon-btn" id="statsBtn" aria-label="Stats">☰</button>
+          <button class="icon-btn" id="statsBtn" aria-label="Profile">☰</button>
         </div>
       </div>
       <div class="cefr-bar" id="cefrBar"></div>
@@ -545,15 +624,23 @@
     <!-- Passage Reader -->
     <main class="passage-area" id="passageArea"></main>
 
-    <!-- Bottom Interactive Dock -->
+    <!-- Minimalistic Bottom Choice Dock -->
     <footer class="dock" id="dock"></footer>
 
-    <!-- Stats Modal -->
+    <!-- Profile & Stats Modal -->
     <div class="modal-backdrop" id="statsModal">
       <div class="sheet">
         <div class="sheet-head">
           <h2>Adaptive Profile</h2>
           <button class="icon-btn" id="closeStatsBtn">✕</button>
+        </div>
+
+        <div class="auth-card">
+          <div>
+            <div style="font-size:0.88rem; font-weight:700;" id="authUserLabel">Guest Player</div>
+            <div style="font-size:0.72rem; color:var(--muted);" id="authSubLabel">Local progress only</div>
+          </div>
+          <button class="google-btn" id="googleAuthBtn">Sign in with Google</button>
         </div>
 
         <div class="stats-grid">
@@ -580,6 +667,8 @@
     </div>
   </div>
 
+  <!-- Optional: uncomment when ready to connect Supabase Google Auth -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
   <script src="app.js"></script>
 </body>
 </html>
