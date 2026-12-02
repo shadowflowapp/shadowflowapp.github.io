@@ -6,7 +6,7 @@
   <title>SwipeLingo A–Z</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-outer: #050507;
@@ -16,7 +16,7 @@
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f5f7fa;
-      --muted: #767d8f;
+      --muted: #848c9e;
       --gta-green: #00e676;
       --gta-pink: #ff2a85;
       --gta-gold: #f5b700;
@@ -33,7 +33,7 @@
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+      font-family: 'Inter', sans-serif;
       background:
         radial-gradient(circle at 20% 15%, rgba(255, 42, 133, 0.12), transparent 45%),
         radial-gradient(circle at 80% 85%, rgba(0, 229, 255, 0.1), transparent 45%),
@@ -206,7 +206,7 @@
       overflow: hidden;
     }
 
-    /* Vocab Card */
+    /* Context Card */
     .vocab-card {
       flex: 1;
       border-radius: 18px;
@@ -226,8 +226,7 @@
 
     .vocab-card.glow-correct {
       border-color: var(--gta-green);
-      box-shadow: 0 0 38px rgba(0, 230, 118, 0.55), inset 0 0 22px rgba(0, 230, 118, 0.2);
-      transform: scale(1.015);
+      box-shadow: 0 0 38px rgba(0, 230, 118, 0.5), inset 0 0 22px rgba(0, 230, 118, 0.16);
     }
 
     .vocab-card.glow-wrong {
@@ -261,51 +260,98 @@
       color: var(--gta-cyan);
     }
 
-    .en-word {
-      font-weight: 700;
-      line-height: 1.2;
-      color: #ffffff;
+    .sentence-text {
+      font-weight: 500;
+      line-height: 1.5;
+      color: #f1f5f9;
       word-break: break-word;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 76px;
+      border-bottom: 2.5px dashed var(--gta-cyan);
+      color: transparent;
+      margin: 0 4px;
+      vertical-align: baseline;
+    }
+
+    .blank-filled {
+      display: inline-block;
+      color: var(--gta-green);
+      font-weight: 700;
+      border-bottom: 2px solid var(--gta-green);
+      padding: 0 4px;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Plain-English Definition & Full-Sentence Audio Reveal */
+    .reveal-box {
+      width: 100%;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popIn 0.22s ease-out;
+    }
+
+    .reveal-box.show { display: flex; }
+
+    .def-headword {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gta-gold);
+      letter-spacing: 0.04em;
+    }
+
+    .def-text {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.45;
     }
 
     .audio-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 4px;
+      gap: 10px;
+      margin-top: 2px;
     }
 
     .audio-btn {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 2px solid var(--gta-cyan);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gta-cyan);
       background: rgba(0, 229, 255, 0.12);
       color: var(--gta-cyan);
-      font-size: 1.35rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.2s;
     }
 
-    .audio-btn:active { transform: scale(0.92); }
-    .audio-btn.playing { box-shadow: 0 0 24px rgba(0, 229, 255, 0.8); }
+    .audio-btn:active { transform: scale(0.94); }
+    .audio-btn.playing { box-shadow: 0 0 18px rgba(0, 229, 255, 0.75); }
 
     .audio-btn.slow {
-      width: 44px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
+      border-color: var(--border-strong);
       background: rgba(255, 255, 255, 0.05);
       color: var(--muted);
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
     }
 
-    /* Two-Choice Thai Options */
+    /* Two-Choice Word Options */
     .choices {
       display: flex;
       flex-direction: column;
@@ -315,23 +361,21 @@
 
     .choice-btn {
       width: 100%;
-      min-height: 82px;
+      min-height: 68px;
       padding: 14px 18px;
       border-radius: 14px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-panel);
       color: var(--text);
-      font-family: 'Noto Sans Thai', sans-serif;
-      font-weight: 500;
-      line-height: 1.35;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: transform 0.12s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
-      overflow-wrap: break-word;
-      word-break: keep-all;
     }
 
     .choice-btn:active:not(:disabled) {
@@ -352,14 +396,14 @@
       color: #fecdd3;
     }
 
-    .choice-btn.dim { opacity: 0.4; }
+    .choice-btn.dim { opacity: 0.38; }
 
     .continue-btn {
       width: 100%;
       padding: 14px;
       border-radius: 12px;
-      border: 1.5px solid var(--gta-red);
-      background: rgba(255, 59, 92, 0.16);
+      border: 1.5px solid var(--gta-green);
+      background: rgba(0, 230, 118, 0.16);
       color: #ffffff;
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
@@ -368,6 +412,11 @@
       text-transform: uppercase;
       cursor: pointer;
       display: none;
+    }
+
+    .continue-btn.wrong-mode {
+      border-color: var(--gta-red);
+      background: rgba(255, 59, 92, 0.16);
     }
 
     .continue-btn.show { display: block; }
