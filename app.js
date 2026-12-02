@@ -2,7 +2,23 @@
   'use strict';
 
   const CEFR_LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
-  const STORAGE_KEY = 'clozelingo_cefr_v1';
+
+  // Calibrated fluency target & slow thresholds (in seconds) per CEFR level
+  const CEFR_TIME_RULES = {
+    a1: { targetSec: 90,  slowSec: 150 },
+    a2: { targetSec: 110, slowSec: 180 },
+    b1: { targetSec: 135, slowSec: 210 },
+    b2: { targetSec: 160, slowSec: 240 },
+    c1: { targetSec: 190, slowSec: 280 },
+    c2: { targetSec: 220, slowSec: 320 }
+  };
+
+  const STORAGE_KEY = 'clozelingo_cefr_v2';
+
+  // Deterministic key from level + title (no manual id needed in .jsonl)
+  function makePassageKey(level, title) {
+    return `${level}:${String(title || '').trim().toLowerCase()}`;
+  }
 
   // =========================================================================
   // 1. DATA SERVICE (db/{level}/{level}_batch001.jsonl via db/manifest.json)
@@ -48,12 +64,14 @@
         })
       );
 
-      // Deduplicate by id (or title), preserving natural order (no A-Z sort)
+      // Deduplicate by (level + title), preserving natural order
       const map = new Map();
       arrays.flat().forEach(p => {
         if (!p?.title || !p?.text || !Array.isArray(p?.blanks)) return;
-        const key = p.id || p.title;
-        if (!map.has(key)) map.set(key, { ...p, id: key, level });
+        const key = makePassageKey(level, p.title);
+        if (!map.has(key)) {
+          map.set(key, { ...p, key, level });
+        }
       });
 
       const list = Array.from(map.values());
@@ -64,9 +82,9 @@
     loadProfile() {
       const defaults = {
         levelIndex: 0,       // 0 = a1 ... 5 = c2
-        highStreak: 0,       // consecutive >= 90% scores
-        lowStreak: 0,        // consecutive <= 50% scores
-        masteredIds: [],     // passage IDs solved with 10/10
+        highStreak: 0,       // consecutive >= 90% AND within targetSec
+        lowStreak: 0,        // consecutive <= 50%
+        masteredKeys: [],    // passage keys solved with 10/10
         attempts: 0,
         totalScoreSum: 0,
         totalTimeSec: 0
@@ -85,26 +103,38 @@
   };
 
   // =========================================================================
-  // 2. ADAPTIVE DIFFICULTY ENGINE
+  // 2. TIME-AWARE ADAPTIVE DIFFICULTY ENGINE
   // =========================================================================
-  function evaluateAdaptiveLevel(profile, score, total) {
+  function evaluateAdaptiveLevel(profile, score, total, elapsedSec, level) {
     const pct = score / total;
-    let levelChange = null;
+    const { targetSec, slowSec } = CEFR_TIME_RULES[level] || CEFR_TIME_RULES.a1;
+    let feedback = null;
 
     if (pct >= 0.9) {
-      profile.highStreak++;
       profile.lowStreak = 0;
-      if (profile.highStreak >= 2 && profile.levelIndex < CEFR_LEVELS.length - 1) {
-        profile.levelIndex++;
+
+      if (elapsedSec <= targetSec) {
+        profile.highStreak++;
+        if (profile.highStreak >= 2 && profile.levelIndex < CEFR_LEVELS.length - 1) {
+          profile.levelIndex++;
+          profile.highStreak = 0;
+          feedback = `Promoted to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()}!`;
+        } else if (profile.levelIndex < CEFR_LEVELS.length - 1) {
+          feedback = `Fast & accurate! 1 more like this to reach ${CEFR_LEVELS[profile.levelIndex + 1].toUpperCase()}.`;
+        }
+      } else if (elapsedSec > slowSec) {
         profile.highStreak = 0;
-        levelChange = `Promoted to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()}!`;
+        feedback = `Great accuracy! Aim for under ${formatTime(targetSec)} to level up.`;
+      } else {
+        profile.highStreak = 0;
+        feedback = `Strong score! Finish within ${formatTime(targetSec)} to advance.`;
       }
     } else if (pct <= 0.3) {
-      profile.lowStreak = 0;
       profile.highStreak = 0;
+      profile.lowStreak = 0;
       if (profile.levelIndex > 0) {
         profile.levelIndex--;
-        levelChange = `Adjusted down to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()} for practice.`;
+        feedback = `Adjusted down to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()} for practice.`;
       }
     } else if (pct <= 0.5) {
       profile.lowStreak++;
@@ -112,14 +142,14 @@
       if (profile.lowStreak >= 2 && profile.levelIndex > 0) {
         profile.levelIndex--;
         profile.lowStreak = 0;
-        levelChange = `Adjusted down to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()} for practice.`;
+        feedback = `Adjusted down to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()} for practice.`;
       }
     } else {
       profile.highStreak = 0;
       profile.lowStreak = 0;
     }
 
-    return levelChange;
+    return feedback;
   }
 
   // =========================================================================
@@ -155,7 +185,7 @@
   }
 
   // =========================================================================
-  // 4. TIMER
+  // 4. TIMER (WITH LEVEL TARGET PACE)
   // =========================================================================
   let timerId = null;
   let elapsedSec = 0;
@@ -166,13 +196,20 @@
     return `${m}:${s}`;
   }
 
-  function startTimer() {
+  function updateTimerDisplay(level) {
+    const { targetSec } = CEFR_TIME_RULES[level] || CEFR_TIME_RULES.a1;
+    const timerEl = document.getElementById('hudTimer');
+    timerEl.textContent = `${formatTime(elapsedSec)} / ${formatTime(targetSec)}`;
+    timerEl.classList.toggle('overtime', elapsedSec > targetSec);
+  }
+
+  function startTimer(level) {
     stopTimer();
     elapsedSec = 0;
-    document.getElementById('hudTimer').textContent = '00:00';
+    updateTimerDisplay(level);
     timerId = setInterval(() => {
       elapsedSec++;
-      document.getElementById('hudTimer').textContent = formatTime(elapsedSec);
+      updateTimerDisplay(level);
     }, 1000);
   }
 
@@ -192,7 +229,7 @@
   let userAnswers = {};
   let submitted = false;
   let isPerfect = false;
-  let lastLevelMsg = null;
+  let lastAdaptiveMsg = null;
 
   const passageArea = document.getElementById('passageArea');
   const dock = document.getElementById('dock');
@@ -226,7 +263,7 @@
     const targetLevel = CEFR_LEVELS[profile.levelIndex];
     let pool = await DataService.loadLevel(targetLevel);
 
-    // Fallback: if target level has no passages yet, search nearest available level
+    // Fallback to nearest available level if target level has no passages yet
     if (pool.length === 0) {
       for (const lvl of CEFR_LEVELS) {
         const alt = await DataService.loadLevel(lvl);
@@ -249,13 +286,12 @@
       return;
     }
 
-    const masteredSet = new Set(profile.masteredIds);
-    const unmastered = pool.filter(p => !masteredSet.has(p.id));
+    const masteredSet = new Set(profile.masteredKeys);
+    const unmastered = pool.filter(p => !masteredSet.has(p.key));
     const candidates = unmastered.length > 0 ? unmastered : pool;
 
-    // Avoid repeating the exact same passage back-to-back if possible
     const filtered = candidates.length > 1 && currentPassage
-      ? candidates.filter(p => p.id !== currentPassage.id)
+      ? candidates.filter(p => p.key !== currentPassage.key)
       : candidates;
 
     currentPassage = filtered[0];
@@ -269,10 +305,10 @@
     userAnswers = {};
     submitted = false;
     isPerfect = false;
-    lastLevelMsg = null;
+    lastAdaptiveMsg = null;
 
     renderHud();
-    startTimer();
+    startTimer(passage.level);
     renderPassageUI();
     renderDockUI();
   }
@@ -322,7 +358,7 @@
       bannerHtml = `
         <div class="result-banner show ${cls}">
           <strong>Score: ${score} / ${total}</strong> in ${formatTime(elapsedSec)}
-          ${lastLevelMsg ? `<div style="margin-top:4px; color:var(--gold); font-weight:600;">${escapeHtml(lastLevelMsg)}</div>` : ''}
+          ${lastAdaptiveMsg ? `<div style="margin-top:4px; color:var(--gold); font-weight:600;">${escapeHtml(lastAdaptiveMsg)}</div>` : ''}
         </div>`;
     }
 
@@ -336,7 +372,6 @@
       <div class="passage-body">${renderedText}</div>
     `;
 
-    // Bind blank taps
     if (!submitted) {
       passageArea.querySelectorAll('.blank-pill').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -347,7 +382,6 @@
       });
     }
 
-    // Bind unlocked audio controls
     if (isPerfect) {
       const fullText = buildFullPassageText(p);
       document.getElementById('btnPlayAudio').addEventListener('click', () => speakPassage(fullText, 0.95));
@@ -401,7 +435,6 @@
       btn.addEventListener('click', () => {
         userAnswers[blank.id] = btn.dataset.opt;
 
-        // Auto-advance to next unfilled blank
         const nextUnfilled = p.blanks.find(b => !userAnswers[b.id]);
         if (nextUnfilled) activeBlankId = nextUnfilled.id;
 
@@ -426,11 +459,11 @@
     profile.totalScoreSum += (score / total) * 100;
     profile.totalTimeSec += elapsedSec;
 
-    if (isPerfect && !profile.masteredIds.includes(currentPassage.id)) {
-      profile.masteredIds.push(currentPassage.id);
+    if (isPerfect && !profile.masteredKeys.includes(currentPassage.key)) {
+      profile.masteredKeys.push(currentPassage.key);
     }
 
-    lastLevelMsg = evaluateAdaptiveLevel(profile, score, total);
+    lastAdaptiveMsg = evaluateAdaptiveLevel(profile, score, total, elapsedSec, currentPassage.level);
     DataService.saveProfile(profile);
 
     renderHud();
@@ -447,7 +480,7 @@
     const avgSec = profile.attempts ? Math.round(profile.totalTimeSec / profile.attempts) : 0;
 
     document.getElementById('statLevel').textContent = CEFR_LEVELS[profile.levelIndex].toUpperCase();
-    document.getElementById('statPerfect').textContent = profile.masteredIds.length;
+    document.getElementById('statPerfect').textContent = profile.masteredKeys.length;
     document.getElementById('statAcc').textContent = `${avgAcc}%`;
     document.getElementById('statTime').textContent = formatTime(avgSec);
     statsModal.classList.add('open');
