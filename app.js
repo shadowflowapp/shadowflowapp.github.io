@@ -7,16 +7,16 @@
     anonKey: ''
   };
 
-  const STORAGE_KEY = 'swipelago_az_v2';
+  const STORAGE_KEY = 'swipelago_az_en_v1';
   const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
 
-  // Composite key: allows same word with different POS (e.g. "address|n." vs "address|v.")
+  // Composite key: allows same headword with different POS (e.g. "address|n." vs "address|v.")
   function makeItemKey(en, pos) {
     return `${String(en || '').trim().toLowerCase()}|${String(pos || '').trim().toLowerCase()}`;
   }
 
   // =========================================================================
-  // 1. DATA SERVICE (Auto-Deduplicate + Auto-Sort A-Z + Supabase Ready)
+  // 1. DATA SERVICE (Auto-Deduplicate + Auto-Sort A-Z + Inflected Form Support)
   // =========================================================================
   const DataService = {
     supabase: null,
@@ -80,10 +80,10 @@
         }
       }
 
-      // 1) Deduplicate by (en + pos) so daily additions never create duplicates
+      // 1) Deduplicate by (en + pos)
       const uniqueMap = new Map();
       rawItems.forEach(item => {
-        if (!item?.en || !item?.th_correct || !item?.th_wrong) return;
+        if (!item?.en || !item?.sentence || !item?.wrong) return;
         const cleanEn = item.en.trim();
         const cleanPos = (item.pos || '').trim();
         const key = makeItemKey(cleanEn, cleanPos);
@@ -93,13 +93,16 @@
             key,
             en: cleanEn,
             pos: cleanPos,
-            th_correct: item.th_correct.trim(),
-            th_wrong: item.th_wrong.trim()
+            // Optional inflected form (e.g. "went" for "go"); defaults to headword
+            answer: (item.answer || cleanEn).trim(),
+            wrong: item.wrong.trim(),
+            sentence: item.sentence.trim(),
+            def: (item.def || '').trim()
           });
         }
       });
 
-      // 2) Sort strictly in alphabetical order (A -> Z), then by part of speech
+      // 2) Sort strictly alphabetically by headword (en), then by pos
       const sorted = Array.from(uniqueMap.values()).sort((a, b) => {
         const cmp = a.en.localeCompare(b.en, 'en', { sensitivity: 'base' });
         return cmp !== 0 ? cmp : a.pos.localeCompare(b.pos, 'en', { sensitivity: 'base' });
@@ -113,8 +116,8 @@
       const defaults = {
         userId: null,
         currentLetterIndex: 0,
-        masteredByLetter: {}, // { a: ['abandon|v.', 'address|n.', ...] }
-        retryByLetter: {},    // { a: ['account for|phr. v.'] }
+        masteredByLetter: {},
+        retryByLetter: {},
         streak: 0,
         bestStreak: 0,
         totalAnswered: 0,
@@ -219,7 +222,7 @@
   }
 
   // =========================================================================
-  // 3. AUDIO (US English TTS — Manual Tap Only) & SFX
+  // 3. AUDIO (US English Full-Sentence TTS & SFX)
   // =========================================================================
   let preferredVoice = null;
   let audioCtx = null;
@@ -285,22 +288,20 @@
   }
 
   // =========================================================================
-  // 4. ADAPTIVE TYPOGRAPHY
+  // 4. TYPOGRAPHY & SENTENCE HELPERS
   // =========================================================================
-  function getEnFontSize(text) {
+  function getSentenceFontSize(text) {
     const len = text.length;
-    if (len <= 10) return '2.35rem';
-    if (len <= 18) return '1.9rem';
-    if (len <= 28) return '1.55rem';
-    return '1.3rem';
+    if (len <= 42) return '1.38rem';
+    if (len <= 68) return '1.22rem';
+    return '1.08rem';
   }
 
-  function getThOptionFontSize(text) {
+  function getOptionFontSize(text) {
     const len = text.length;
-    if (len <= 14) return '1.28rem';
-    if (len <= 26) return '1.12rem';
-    if (len <= 40) return '0.98rem';
-    return '0.88rem';
+    if (len <= 14) return '1.25rem';
+    if (len <= 22) return '1.1rem';
+    return '0.98rem';
   }
 
   function escapeHtml(str) {
@@ -309,8 +310,20 @@
     }[ch]));
   }
 
+  function formatSentenceHtml(sentence, filledWord = null) {
+    const safeSentence = escapeHtml(sentence);
+    const replacement = filledWord
+      ? `<span class="blank-filled">${escapeHtml(filledWord)}</span>`
+      : `<span class="blank-slot">_____</span>`;
+    return safeSentence.replace(/___+/, replacement);
+  }
+
+  function buildFullSentence(sentence, answerWord) {
+    return sentence.replace(/___+/, answerWord);
+  }
+
   // =========================================================================
-  // 5. A-Z PROGRESSION & RETRY QUEUE ENGINE
+  // 5. A-Z PROGRESSION & CONTEXT-CLOZE ENGINE
   // =========================================================================
   let player = DataService.loadProfile();
   let currentItems = [];
@@ -338,7 +351,6 @@
   function renderHud() {
     const letter = currentLetter();
     const masteredSet = getMasteredSet(letter);
-    // Count only mastered items that exist in the current loaded database
     const validMasteredCount = currentItems.filter(i => masteredSet.has(i.key)).length;
     const total = currentItems.length;
     const pct = total > 0 ? Math.min(100, (validMasteredCount / total) * 100) : 0;
@@ -360,7 +372,6 @@
     currentItems = await DataService.loadLetter(letter);
     const mastered = getMasteredSet(letter);
 
-    // Only unmastered words, strictly in sorted alphabetical order
     queue = currentItems.filter(item => !mastered.has(item.key));
     renderHud();
 
@@ -412,32 +423,41 @@
       return;
     }
 
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     isLocked = false;
     awaitingContinue = false;
     currentCard = queue[0];
 
     const letter = currentLetter();
     const isRetry = getRetrySet(letter).has(currentCard.key);
-    const enSize = getEnFontSize(currentCard.en);
+    const sentenceSize = getSentenceFontSize(currentCard.sentence);
+    const showBaseFormNote = currentCard.answer.toLowerCase() !== currentCard.en.toLowerCase();
 
     const options = Math.random() < 0.5
       ? [
-          { text: currentCard.th_correct, isCorrect: true },
-          { text: currentCard.th_wrong, isCorrect: false }
+          { text: currentCard.answer, isCorrect: true },
+          { text: currentCard.wrong, isCorrect: false }
         ]
       : [
-          { text: currentCard.th_wrong, isCorrect: false },
-          { text: currentCard.th_correct, isCorrect: true }
+          { text: currentCard.wrong, isCorrect: false },
+          { text: currentCard.answer, isCorrect: true }
         ];
 
     arena.innerHTML = `
       <div class="vocab-card" id="vocabCard">
         ${isRetry ? '<span class="retry-tag">RETRY</span>' : ''}
         ${currentCard.pos ? `<span class="pos-badge">${escapeHtml(currentCard.pos)}</span>` : ''}
-        <div class="en-word" style="font-size:${enSize};">${escapeHtml(currentCard.en)}</div>
-        <div class="audio-row">
-          <button class="audio-btn" id="btnAudioNormal" aria-label="Play audio">🔊</button>
-          <button class="audio-btn slow" id="btnAudioSlow" aria-label="Slow audio">0.7x</button>
+        <div class="sentence-text" id="sentenceText" style="font-size:${sentenceSize};">
+          ${formatSentenceHtml(currentCard.sentence)}
+        </div>
+
+        <div class="reveal-box" id="revealBox">
+          ${showBaseFormNote ? `<div class="def-headword">${escapeHtml(currentCard.en)} (${escapeHtml(currentCard.pos)})</div>` : ''}
+          ${currentCard.def ? `<div class="def-text">${escapeHtml(currentCard.def)}</div>` : ''}
+          <div class="audio-row">
+            <button class="audio-btn" id="btnAudioNormal" aria-label="Listen to full sentence">🔊 Listen</button>
+            <button class="audio-btn slow" id="btnAudioSlow" aria-label="Listen slowly">0.75x</button>
+          </div>
         </div>
       </div>
 
@@ -445,20 +465,21 @@
         ${options
           .map(
             (opt, i) => `
-          <button class="choice-btn" data-index="${i}" data-correct="${opt.isCorrect}" style="font-size:${getThOptionFontSize(opt.text)};">
+          <button class="choice-btn" data-index="${i}" data-correct="${opt.isCorrect}" style="font-size:${getOptionFontSize(opt.text)};">
             ${escapeHtml(opt.text)}
           </button>`
           )
           .join('')}
-        <button class="continue-btn" id="continueBtn">Continue</button>
+        <button class="continue-btn" id="continueBtn">Next</button>
       </div>
     `;
 
+    const fullSentence = buildFullSentence(currentCard.sentence, currentCard.answer);
     const btnNormal = document.getElementById('btnAudioNormal');
     const btnSlow = document.getElementById('btnAudioSlow');
 
-    btnNormal.addEventListener('click', () => speakEnglish(currentCard.en, 0.95, btnNormal));
-    btnSlow.addEventListener('click', () => speakEnglish(currentCard.en, 0.7, btnNormal));
+    btnNormal.addEventListener('click', () => speakEnglish(fullSentence, 0.95, btnNormal));
+    btnSlow.addEventListener('click', () => speakEnglish(fullSentence, 0.75, btnNormal));
 
     document.querySelectorAll('.choice-btn').forEach(btn => {
       btn.addEventListener('click', () => handleChoice(btn));
@@ -475,11 +496,18 @@
 
     const isCorrect = selectedBtn.dataset.correct === 'true';
     const cardEl = document.getElementById('vocabCard');
+    const sentenceEl = document.getElementById('sentenceText');
+    const revealBox = document.getElementById('revealBox');
+    const continueBtn = document.getElementById('continueBtn');
     const allBtns = Array.from(document.querySelectorAll('.choice-btn'));
     const letter = currentLetter();
 
     allBtns.forEach(b => (b.disabled = true));
     player.totalAnswered++;
+
+    // Fill the blank in the sentence & reveal plain-English definition + audio
+    sentenceEl.innerHTML = formatSentenceHtml(currentCard.sentence, currentCard.answer);
+    revealBox.classList.add('show');
 
     queue.shift();
 
@@ -505,7 +533,9 @@
       launchParticles(cardEl);
 
       setTimeout(renderHud, 200);
-      setTimeout(() => renderQuestion(), 680);
+      awaitingContinue = true;
+      continueBtn.textContent = 'Next';
+      continueBtn.classList.add('show');
     } else {
       player.streak = 0;
 
@@ -513,7 +543,7 @@
       retries.add(currentCard.key);
       player.retryByLetter[letter] = Array.from(retries);
 
-      // Re-insert into queue 3 spots later so user practices it again
+      // Re-insert into queue 3 spots later
       const insertAt = Math.min(queue.length, 3);
       queue.splice(insertAt, 0, currentCard);
 
@@ -527,7 +557,8 @@
       cardEl.classList.add('glow-wrong');
 
       awaitingContinue = true;
-      document.getElementById('continueBtn').classList.add('show');
+      continueBtn.textContent = 'Continue';
+      continueBtn.classList.add('wrong-mode', 'show');
     }
   }
 
@@ -578,19 +609,21 @@
   window.addEventListener('keydown', e => {
     if (dashboardModal.classList.contains('open')) return;
     if (awaitingContinue) {
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === 'Enter') {
         e.preventDefault();
         renderQuestion();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        if (currentCard) {
+          const fullSentence = buildFullSentence(currentCard.sentence, currentCard.answer);
+          speakEnglish(fullSentence, 0.95, document.getElementById('btnAudioNormal'));
+        }
       }
       return;
     }
     const btns = document.querySelectorAll('.choice-btn');
     if ((e.key === '1' || e.key === 'ArrowUp') && btns[0]) handleChoice(btns[0]);
     else if ((e.key === '2' || e.key === 'ArrowDown') && btns[1]) handleChoice(btns[1]);
-    else if (e.key === ' ') {
-      e.preventDefault();
-      if (currentCard) speakEnglish(currentCard.en, 0.95, document.getElementById('btnAudioNormal'));
-    }
   });
 
   // Boot
