@@ -10,27 +10,23 @@
     anonKey: ''
   };
 
-  const CEFR_LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+  const TIERS = [
+    { level: 'a1', prize: '$1,000',     short: '$1K',   readSec: 30 },
+    { level: 'a2', prize: '$10,000',    short: '$10K',  readSec: 35 },
+    { level: 'b1', prize: '$50,000',    short: '$50K',  readSec: 40 },
+    { level: 'b2', prize: '$250,000',   short: '$250K', readSec: 45 },
+    { level: 'c1', prize: '$500,000',   short: '$500K', readSec: 50 },
+    { level: 'c2', prize: '$1,000,000', short: '$1M',   readSec: 55 }
+  ];
 
-  // Calibrated fluency target & slow thresholds (seconds) per CEFR level
-  const CEFR_TIME_RULES = {
-    a1: { targetSec: 90,  slowSec: 150 },
-    a2: { targetSec: 110, slowSec: 180 },
-    b1: { targetSec: 135, slowSec: 210 },
-    b2: { targetSec: 160, slowSec: 240 },
-    c1: { targetSec: 190, slowSec: 280 },
-    c2: { targetSec: 220, slowSec: 320 }
-  };
+  const CRITICAL_SEC = 5; // CoD red rim flash on final 5 seconds
+  const MAX_ATTEMPTS = 2;
+  const STORAGE_KEY = 'speedread_1m_v1';
 
-  const CRITICAL_WARNING_SEC = 15; // Red rim flash starts 15s before targetSec
-  const STORAGE_KEY = 'clozelingo_cefr_v3';
-
-  // Block Ctrl+C / Cmd+C, Cut, Select All, View Source, and Context Menu
   function initAntiCopy() {
     ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(evt => {
       document.addEventListener(evt, e => e.preventDefault());
     });
-
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u', 's'].includes(e.key.toLowerCase())) {
         e.preventDefault();
@@ -51,8 +47,14 @@
     return copy;
   }
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
   // =========================================================================
-  // 1. AUTH & DATA SERVICE (Google Auth Ready via Supabase)
+  // 1. GOOGLE AUTH & DATA SERVICE
   // =========================================================================
   const AuthService = {
     client: null,
@@ -130,7 +132,7 @@
 
       const map = new Map();
       arrays.flat().forEach(p => {
-        if (!p?.title || !p?.text || !Array.isArray(p?.blanks)) return;
+        if (!p?.title || !p?.text || !p?.question || !Array.isArray(p?.options) || !p?.answer) return;
         const key = makePassageKey(level, p.title);
         if (!map.has(key)) {
           map.set(key, { ...p, key, level });
@@ -144,13 +146,14 @@
 
     loadProfile() {
       const defaults = {
-        levelIndex: 0,
-        highStreak: 0,
-        lowStreak: 0,
-        masteredKeys: [],
-        attempts: 0,
-        totalScoreSum: 0,
-        totalTimeSec: 0
+        tierIndex: 0,
+        firstTryStreak: 0,
+        failStreak: 0,
+        streak: 0,
+        bestStreak: 0,
+        clearedKeys: [],
+        totalPlayed: 0,
+        firstTryWins: 0
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -166,13 +169,12 @@
   };
 
   // =========================================================================
-  // 2. AAA VISUAL FX ENGINE (Particles, Screen Shake, CoD Rim Vignette)
+  // 2. AAA FX ENGINE (Particles, Screen Shake, CoD Vignette)
   // =========================================================================
   const appShell = document.getElementById('appShell');
   const fxCanvas = document.getElementById('fxCanvas');
   const fxCtx = fxCanvas.getContext('2d');
   const vignette = document.getElementById('vignetteOverlay');
-
   let particles = [];
   let fxRaf = null;
 
@@ -185,25 +187,21 @@
   function launchBurst(type) {
     resizeFx();
     const cx = fxCanvas.width / 2;
-    const cy = fxCanvas.height * 0.42;
-
+    const cy = fxCanvas.height * 0.45;
     const palette =
-      type === 'perfect'
+      type === 'win'
         ? ['#00e676', '#f5b700', '#00e5ff', '#ffffff']
-        : type === 'good'
-          ? ['#00e5ff', '#00e676', '#ffffff']
-          : ['#ff2a4b', '#ff6b81', '#f5b700'];
-
-    const count = type === 'perfect' ? 65 : type === 'good' ? 35 : 28;
+        : ['#ff2a4b', '#ff6b81', '#f5b700'];
+    const count = type === 'win' ? 65 : 30;
 
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = (type === 'perfect' ? 3.5 : 2.5) + Math.random() * 6;
+      const speed = 3 + Math.random() * 6.5;
       particles.push({
         x: cx + (Math.random() - 0.5) * 40,
         y: cy + (Math.random() - 0.5) * 30,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - (type === 'wrong' ? 1 : 2.5),
+        vy: Math.sin(angle) * speed - 2.5,
         gravity: 0.16,
         life: 1,
         decay: 0.015 + Math.random() * 0.015,
@@ -211,25 +209,21 @@
         color: palette[i % palette.length]
       });
     }
-
     if (!fxRaf) animateFx();
   }
 
   function animateFx() {
     fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
       p.vy += p.gravity;
       p.life -= p.decay;
-
       if (p.life <= 0) {
         particles.splice(i, 1);
         continue;
       }
-
       fxCtx.save();
       fxCtx.globalAlpha = p.life;
       fxCtx.shadowBlur = 10;
@@ -240,7 +234,6 @@
       fxCtx.fill();
       fxCtx.restore();
     }
-
     if (particles.length > 0) fxRaf = requestAnimationFrame(animateFx);
     else fxRaf = null;
   }
@@ -262,156 +255,110 @@
   }
 
   // =========================================================================
-  // 3. TIME-AWARE ADAPTIVE DIFFICULTY ENGINE
+  // 3. ADAPTIVE ENGINE (2x 1st-Try Wins -> Promote | 2x Eliminated -> Demote)
   // =========================================================================
-  function evaluateAdaptiveLevel(profile, score, total, elapsedSec, level) {
-    const pct = score / total;
-    const { targetSec, slowSec } = CEFR_TIME_RULES[level] || CEFR_TIME_RULES.a1;
-    let feedback = null;
+  function evaluateAdaptive(profile, outcome) {
+    let msg = '';
 
-    if (pct >= 0.9) {
-      profile.lowStreak = 0;
+    if (outcome === 'first_try') {
+      profile.firstTryStreak++;
+      profile.failStreak = 0;
+      profile.firstTryWins++;
+      profile.streak++;
+      if (profile.streak > profile.bestStreak) profile.bestStreak = profile.streak;
 
-      if (elapsedSec <= targetSec) {
-        profile.highStreak++;
-        if (profile.highStreak >= 2 && profile.levelIndex < CEFR_LEVELS.length - 1) {
-          profile.levelIndex++;
-          profile.highStreak = 0;
-          feedback = `Promoted to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()}!`;
-        } else if (profile.levelIndex < CEFR_LEVELS.length - 1) {
-          feedback = `Fast & accurate! 1 more like this to reach ${CEFR_LEVELS[profile.levelIndex + 1].toUpperCase()}.`;
-        }
-      } else if (elapsedSec > slowSec) {
-        profile.highStreak = 0;
-        feedback = `Great accuracy! Aim for under ${formatTime(targetSec)} to level up.`;
+      if (profile.firstTryStreak >= 2 && profile.tierIndex < TIERS.length - 1) {
+        profile.tierIndex++;
+        profile.firstTryStreak = 0;
+        msg = `LEVEL UP! Welcome to the ${TIERS[profile.tierIndex].prize} Tier!`;
+      } else if (profile.tierIndex < TIERS.length - 1) {
+        msg = `1 more first-try clear to unlock ${TIERS[profile.tierIndex + 1].prize}!`;
       } else {
-        profile.highStreak = 0;
-        feedback = `Strong score! Finish within ${formatTime(targetSec)} to advance.`;
+        msg = `Champion speed! You're dominating the $1,000,000 Tier.`;
       }
-    } else if (pct <= 0.3) {
-      profile.highStreak = 0;
-      profile.lowStreak = 0;
-      if (profile.levelIndex > 0) {
-        profile.levelIndex--;
-        feedback = `Adjusted down to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()} for practice.`;
-      }
-    } else if (pct <= 0.5) {
-      profile.lowStreak++;
-      profile.highStreak = 0;
-      if (profile.lowStreak >= 2 && profile.levelIndex > 0) {
-        profile.levelIndex--;
-        profile.lowStreak = 0;
-        feedback = `Adjusted down to CEFR ${CEFR_LEVELS[profile.levelIndex].toUpperCase()} for practice.`;
-      }
+    } else if (outcome === 'second_try') {
+      profile.firstTryStreak = 0;
+      profile.failStreak = 0;
+      profile.streak++;
+      if (profile.streak > profile.bestStreak) profile.bestStreak = profile.streak;
+      msg = `Clutch save! Clear on Attempt 1 to climb higher.`;
     } else {
-      profile.highStreak = 0;
-      profile.lowStreak = 0;
+      profile.firstTryStreak = 0;
+      profile.failStreak++;
+      profile.streak = 0;
+
+      if (profile.failStreak >= 2 && profile.tierIndex > 0) {
+        profile.tierIndex--;
+        profile.failStreak = 0;
+        msg = `Dropped to ${TIERS[profile.tierIndex].prize} Tier to rebuild momentum.`;
+      } else {
+        msg = `Streak reset. Read sharp on the next one!`;
+      }
     }
 
-    return feedback;
+    return msg;
   }
 
   // =========================================================================
-  // 4. TIMER + CALL OF DUTY CRITICAL RIM FLASH
+  // 4. READING SPRINT COUNTDOWN & GAME LOOP
   // =========================================================================
+  let profile = DataService.loadProfile();
+  let currentPassage = null;
+  let shuffledOptions = [];
   let timerId = null;
-  let elapsedSec = 0;
+  let timeLeft = 0;
+  let totalReadSec = 30;
+  let attemptsLeft = MAX_ATTEMPTS;
+  let phase = 'reading'; // 'reading' | 'question' | 'result'
 
-  function formatTime(sec) {
-    const m = String(Math.floor(sec / 60)).padStart(2, '0');
-    const s = String(sec % 60).padStart(2, '0');
-    return `${m}:${s}`;
-  }
+  const arena = document.getElementById('arena');
+  const dock = document.getElementById('dock');
+  const timerFill = document.getElementById('timerFill');
+  const statsModal = document.getElementById('statsModal');
 
-  function updateTimerDisplay(level) {
-    const { targetSec } = CEFR_TIME_RULES[level] || CEFR_TIME_RULES.a1;
-    const timerEl = document.getElementById('hudTimer');
-    timerEl.textContent = `${formatTime(elapsedSec)} / ${formatTime(targetSec)}`;
-
-    const remaining = targetSec - elapsedSec;
-    const isCritical = remaining <= CRITICAL_WARNING_SEC && remaining >= 0;
-    const isOvertime = remaining < 0;
-
-    timerEl.classList.toggle('critical', isCritical || isOvertime);
-
-    if (!submitted) {
-      vignette.classList.toggle('cod-critical', isCritical);
-      vignette.classList.toggle('cod-overtime', isOvertime);
-    }
-  }
-
-  function startTimer(level) {
-    stopTimer();
-    clearVignette();
-    elapsedSec = 0;
-    updateTimerDisplay(level);
-    timerId = setInterval(() => {
-      elapsedSec++;
-      updateTimerDisplay(level);
-    }, 1000);
-  }
-
-  function stopTimer() {
+  function stopCountdown() {
     if (timerId) {
       clearInterval(timerId);
       timerId = null;
     }
   }
 
-  // =========================================================================
-  // 5. APP STATE & RENDERING
-  // =========================================================================
-  let profile = DataService.loadProfile();
-  let currentPassage = null;
-  let activeBlankId = 1;
-  let userAnswers = {};
-  let submitted = false;
-  let isPerfect = false;
-  let lastAdaptiveMsg = null;
-
-  const passageArea = document.getElementById('passageArea');
-  const dock = document.getElementById('dock');
-  const statsModal = document.getElementById('statsModal');
-
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, ch => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
-  }
-
   function renderAuthUI() {
     const label = document.getElementById('authUserLabel');
     const sub = document.getElementById('authSubLabel');
     const btn = document.getElementById('googleAuthBtn');
-
     if (AuthService.user) {
       label.textContent = AuthService.user.email || 'Signed In';
       sub.textContent = 'Google account connected';
       btn.textContent = 'Sign Out';
     } else {
-      label.textContent = 'Guest Player';
+      label.textContent = 'Guest Challenger';
       sub.textContent = 'Local progress only';
       btn.textContent = 'Sign in with Google';
     }
   }
 
   function renderHud() {
-    const lvl = CEFR_LEVELS[profile.levelIndex];
-    document.getElementById('hudLevel').textContent = `CEFR ${lvl.toUpperCase()}`;
+    const tier = TIERS[profile.tierIndex];
+    document.getElementById('hudTier').textContent = `${tier.prize} • ${tier.level.toUpperCase()}`;
+    document.getElementById('hudStreak').textContent = `🔥 ${profile.streak}`;
 
-    document.getElementById('cefrBar').innerHTML = CEFR_LEVELS.map((code, idx) => {
-      const cls = idx < profile.levelIndex ? 'passed' : idx === profile.levelIndex ? 'active' : '';
-      return `<div class="cefr-step ${cls}">${code.toUpperCase()}</div>`;
+    document.getElementById('ladderBar').innerHTML = TIERS.map((t, idx) => {
+      const cls = idx < profile.tierIndex ? 'passed' : idx === profile.tierIndex ? 'active' : '';
+      return `<div class="ladder-step ${cls}">${t.short}</div>`;
     }).join('');
   }
 
-  async function pickNextPassage() {
-    const targetLevel = CEFR_LEVELS[profile.levelIndex];
-    let pool = await DataService.loadLevel(targetLevel);
+  async function loadNextChallenge() {
+    stopCountdown();
+    clearVignette();
+
+    const targetTier = TIERS[profile.tierIndex];
+    let pool = await DataService.loadLevel(targetTier.level);
 
     if (pool.length === 0) {
-      for (const lvl of CEFR_LEVELS) {
-        const alt = await DataService.loadLevel(lvl);
+      for (const t of TIERS) {
+        const alt = await DataService.loadLevel(t.level);
         if (alt.length > 0) {
           pool = alt;
           break;
@@ -420,208 +367,206 @@
     }
 
     if (pool.length === 0) {
-      stopTimer();
-      clearVignette();
       renderHud();
-      passageArea.innerHTML = `
+      timerFill.style.width = '0%';
+      arena.innerHTML = `
         <div class="empty-state">
-          No passages found.<br/>
-          Add <code>db/a1/a1_batch001.jsonl</code> and list it in <code>db/manifest.json</code>.
+          No challenges found.<br/>
+          Add passages to <code>db/a1/a1_batch001.jsonl</code> and register it in <code>db/manifest.json</code>.
         </div>`;
       dock.innerHTML = '';
       return;
     }
 
-    const masteredSet = new Set(profile.masteredKeys);
-    const unmastered = pool.filter(p => !masteredSet.has(p.key));
-    const candidates = unmastered.length > 0 ? unmastered : pool;
-
+    const clearedSet = new Set(profile.clearedKeys);
+    const fresh = pool.filter(p => !clearedSet.has(p.key));
+    const candidates = fresh.length > 0 ? fresh : pool;
     const filtered = candidates.length > 1 && currentPassage
       ? candidates.filter(p => p.key !== currentPassage.key)
       : candidates;
 
-    startPassage(filtered[0]);
+    startReadingSprint(filtered[0]);
   }
 
-  function startPassage(passage) {
-    // Permute options once per attempt so correct answer is never fixed in one slot
-    currentPassage = {
-      ...passage,
-      blanks: passage.blanks.map(b => ({
-        ...b,
-        options: shuffleArray(b.options)
-      }))
-    };
+  function startReadingSprint(passage) {
+    stopCountdown();
+    clearVignette();
 
-    activeBlankId = 1;
-    userAnswers = {};
-    submitted = false;
-    isPerfect = false;
-    lastAdaptiveMsg = null;
+    currentPassage = passage;
+    shuffledOptions = shuffleArray(passage.options);
+    attemptsLeft = MAX_ATTEMPTS;
+    phase = 'reading';
+
+    const tierObj = TIERS.find(t => t.level === passage.level) || TIERS[0];
+    totalReadSec = tierObj.readSec;
+    timeLeft = totalReadSec;
 
     renderHud();
-    startTimer(passage.level);
-    renderPassageUI();
-    renderDockUI();
+    renderReadingPhase();
+
+    timerId = setInterval(() => {
+      timeLeft--;
+      updateCountdownUI();
+      if (timeLeft <= 0) {
+        triggerBlackout();
+      }
+    }, 1000);
   }
 
-  function renderPassageUI() {
-    const p = currentPassage;
-    const filledCount = Object.keys(userAnswers).length;
-    const total = p.blanks.length;
+  function updateCountdownUI() {
+    const pct = Math.max(0, (timeLeft / totalReadSec) * 100);
+    const isCritical = timeLeft <= CRITICAL_SEC && timeLeft > 0;
 
-    const renderedText = escapeHtml(p.text).replace(/\{\{(\d+)\}\}/g, (_, numStr) => {
-      const id = Number(numStr);
-      const blank = p.blanks.find(b => b.id === id);
-      const chosen = userAnswers[id];
+    timerFill.style.width = `${pct}%`;
+    timerFill.classList.toggle('critical', isCritical);
 
-      if (!submitted) {
-        const cls = id === activeBlankId ? 'active' : chosen ? 'filled' : '';
-        const label = chosen ? escapeHtml(chosen) : `[ ${id} ]`;
-        return `<button type="button" class="blank-pill ${cls}" data-blank="${id}">${label}</button>`;
-      }
-
-      if (chosen === blank.answer) {
-        return `<span class="blank-pill correct">${escapeHtml(chosen)}</span>`;
-      }
-      return `<span class="blank-pill wrong">${escapeHtml(chosen || '—')}</span><span class="correction-tag">${escapeHtml(blank.answer)}</span>`;
-    });
-
-    let bannerHtml = '';
-    let bodyGlow = '';
-    if (submitted) {
-      const score = p.blanks.filter(b => userAnswers[b.id] === b.answer).length;
-      const cls = isPerfect ? 'perfect' : 'partial';
-      bodyGlow = isPerfect ? 'glow-perfect' : 'glow-wrong';
-      bannerHtml = `
-        <div class="result-banner show ${cls}">
-          <strong>Score: ${score} / ${total}</strong> in ${formatTime(elapsedSec)}
-          ${lastAdaptiveMsg ? `<div style="margin-top:4px; color:var(--gold); font-weight:600;">${escapeHtml(lastAdaptiveMsg)}</div>` : ''}
-        </div>`;
+    const numEl = document.getElementById('countdownNum');
+    if (numEl) {
+      numEl.textContent = `${timeLeft}s`;
+      numEl.classList.toggle('critical', isCritical);
     }
 
-    passageArea.innerHTML = `
-      <div class="passage-header">
-        <div class="passage-title">${escapeHtml(p.title)}</div>
-        <div class="fill-counter">${filledCount} / ${total}</div>
+    vignette.classList.toggle('cod-critical', isCritical);
+  }
+
+  function renderReadingPhase() {
+    arena.innerHTML = `
+      <div class="sprint-header">
+        <div class="passage-title">${escapeHtml(currentPassage.title)}</div>
+        <div class="countdown-num" id="countdownNum">${timeLeft}s</div>
       </div>
-      ${bannerHtml}
-      <div class="passage-body ${bodyGlow}">${renderedText}</div>
+      <div class="passage-card">${escapeHtml(currentPassage.text)}</div>
     `;
-
-    if (!submitted) {
-      passageArea.querySelectorAll('.blank-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeBlankId = Number(btn.dataset.blank);
-          renderPassageUI();
-          renderDockUI();
-        });
-      });
-    }
-  }
-
-  function renderDockUI() {
-    const p = currentPassage;
-    const total = p.blanks.length;
-
-    if (submitted) {
-      dock.innerHTML = `
-        <div class="dock-actions">
-          ${!isPerfect ? `<button class="btn-secondary" id="btnRetry">Retry Passage</button>` : ''}
-          <button class="btn-primary" id="btnNextPassage">Next Passage</button>
-        </div>
-      `;
-      const retryBtn = document.getElementById('btnRetry');
-      if (retryBtn) retryBtn.addEventListener('click', () => startPassage(p));
-      document.getElementById('btnNextPassage').addEventListener('click', pickNextPassage);
-      return;
-    }
-
-    const blank = p.blanks.find(b => b.id === activeBlankId) || p.blanks[0];
-    const filledCount = Object.keys(userAnswers).length;
-    const allFilled = filledCount === total;
 
     dock.innerHTML = `
-      <div class="options-grid">
-        ${blank.options
-          .map(opt => {
-            const sel = userAnswers[blank.id] === opt ? 'selected' : '';
-            return `<button type="button" class="opt-btn ${sel}" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
-          })
-          .join('')}
+      <button class="btn-primary ready-btn" id="btnReady">I'M READY</button>
+    `;
+
+    updateCountdownUI();
+    document.getElementById('btnReady').addEventListener('click', triggerBlackout);
+  }
+
+  function triggerBlackout() {
+    if (phase !== 'reading') return;
+    stopCountdown();
+    clearVignette();
+    phase = 'question';
+    timerFill.style.width = '0%';
+    timerFill.classList.remove('critical');
+
+    renderQuestionPhase();
+  }
+
+  function renderQuestionPhase() {
+    arena.innerHTML = `
+      <div class="blackout-badge">TEXT LOCKED • ANSWER FROM MEMORY</div>
+      <div class="attempts-row" id="attemptsRow">
+        <span class="life-dot" id="life1">ATTEMPT 1</span>
+        <span class="life-dot" id="life2">ATTEMPT 2</span>
       </div>
-      <div class="dock-actions">
-        <button class="btn-primary" id="btnSubmit" ${allFilled ? '' : 'disabled'}>
-          Submit (${filledCount}/${total})
-        </button>
+      <div class="question-card">${escapeHtml(currentPassage.question)}</div>
+      <div class="options-list" id="optionsList">
+        ${shuffledOptions
+          .map(
+            (opt, i) => `
+          <button type="button" class="opt-btn" data-index="${i}" data-opt="${escapeHtml(opt)}">
+            ${escapeHtml(opt)}
+          </button>`
+          )
+          .join('')}
       </div>
     `;
 
-    dock.querySelectorAll('.opt-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        userAnswers[blank.id] = btn.dataset.opt;
+    dock.innerHTML = '';
 
-        const nextUnfilled = p.blanks.find(b => !userAnswers[b.id]);
-        if (nextUnfilled) activeBlankId = nextUnfilled.id;
-
-        renderPassageUI();
-        renderDockUI();
-      });
+    arena.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleAnswer(btn));
     });
-
-    document.getElementById('btnSubmit').addEventListener('click', handleSubmit);
   }
 
-  function handleSubmit() {
-    if (submitted || !currentPassage) return;
-    stopTimer();
-    submitted = true;
+  function handleAnswer(btn) {
+    if (phase !== 'question' || btn.disabled) return;
 
-    const total = currentPassage.blanks.length;
-    const score = currentPassage.blanks.filter(b => userAnswers[b.id] === b.answer).length;
-    isPerfect = score === total;
+    const chosen = btn.dataset.opt;
+    const isCorrect = chosen === currentPassage.answer;
 
-    profile.attempts++;
-    profile.totalScoreSum += (score / total) * 100;
-    profile.totalTimeSec += elapsedSec;
+    if (isCorrect) {
+      phase = 'result';
+      const outcome = attemptsLeft === MAX_ATTEMPTS ? 'first_try' : 'second_try';
+      btn.classList.add('correct');
+      arena.querySelectorAll('.opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b !== btn) b.classList.add('dim');
+      });
 
-    if (isPerfect && !profile.masteredKeys.includes(currentPassage.key)) {
-      profile.masteredKeys.push(currentPassage.key);
-    }
+      profile.totalPlayed++;
+      if (!profile.clearedKeys.includes(currentPassage.key)) {
+        profile.clearedKeys.push(currentPassage.key);
+      }
 
-    lastAdaptiveMsg = evaluateAdaptiveLevel(profile, score, total, elapsedSec, currentPassage.level);
-    DataService.saveProfile(profile);
+      const msg = evaluateAdaptive(profile, outcome);
+      DataService.saveProfile(profile);
 
-    // AAA Visual Feedback
-    if (isPerfect) {
       triggerRimFlash('correct');
-      launchBurst('perfect');
-    } else if (score / total >= 0.8) {
-      triggerRimFlash('correct');
-      launchBurst('good');
+      launchBurst('win');
+      renderHud();
+      showResultBanner('win', outcome === 'first_try' ? 'CHALLENGE CLEARED!' : 'SURVIVED!', msg);
     } else {
+      attemptsLeft--;
+      btn.disabled = true;
+      btn.classList.add('wrong');
       triggerRimFlash('wrong');
       triggerShake();
-      launchBurst('wrong');
-    }
 
-    renderHud();
-    renderPassageUI();
-    renderDockUI();
-    passageArea.scrollTop = 0;
+      if (attemptsLeft > 0) {
+        const life1 = document.getElementById('life1');
+        if (life1) life1.classList.add('lost');
+        const badge = arena.querySelector('.blackout-badge');
+        if (badge) badge.textContent = 'FINAL CHANCE • 1 ATTEMPT LEFT';
+      } else {
+        phase = 'result';
+        const life2 = document.getElementById('life2');
+        if (life2) life2.classList.add('lost');
+
+        arena.querySelectorAll('.opt-btn').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.opt === currentPassage.answer) b.classList.add('correct');
+          else if (b !== btn) b.classList.add('dim');
+        });
+
+        profile.totalPlayed++;
+        const msg = evaluateAdaptive(profile, 'eliminated');
+        DataService.saveProfile(profile);
+
+        launchBurst('wrong');
+        renderHud();
+        showResultBanner('eliminated', 'ELIMINATED', msg);
+      }
+    }
+  }
+
+  function showResultBanner(type, headline, subtext) {
+    const banner = document.createElement('div');
+    banner.className = `result-banner ${type}`;
+    banner.innerHTML = `<h3>${escapeHtml(headline)}</h3><p>${escapeHtml(subtext)}</p>`;
+    arena.prepend(banner);
+    arena.scrollTop = 0;
+
+    dock.innerHTML = `
+      <button class="btn-primary" id="btnNextChallenge">Next Challenge</button>
+    `;
+    document.getElementById('btnNextChallenge').addEventListener('click', loadNextChallenge);
   }
 
   // =========================================================================
-  // 6. STATS MODAL & BOOT
+  // 5. PROFILE MODAL & BOOT
   // =========================================================================
   document.getElementById('statsBtn').addEventListener('click', () => {
-    const avgAcc = profile.attempts ? Math.round(profile.totalScoreSum / profile.attempts) : 0;
-    const avgSec = profile.attempts ? Math.round(profile.totalTimeSec / profile.attempts) : 0;
-
-    document.getElementById('statLevel').textContent = CEFR_LEVELS[profile.levelIndex].toUpperCase();
-    document.getElementById('statPerfect').textContent = profile.masteredKeys.length;
-    document.getElementById('statAcc').textContent = `${avgAcc}%`;
-    document.getElementById('statTime').textContent = formatTime(avgSec);
+    const acc = profile.totalPlayed ? Math.round((profile.firstTryWins / profile.totalPlayed) * 100) : 0;
+    document.getElementById('statTier').textContent = TIERS[profile.tierIndex].prize;
+    document.getElementById('statCleared').textContent = profile.clearedKeys.length;
+    document.getElementById('statAcc').textContent = `${acc}%`;
+    document.getElementById('statBestStreak').textContent = `🔥 ${profile.bestStreak}`;
     statsModal.classList.add('open');
   });
 
@@ -633,11 +578,12 @@
   document.getElementById('googleAuthBtn').addEventListener('click', () => AuthService.toggleGoogleAuth());
 
   document.getElementById('resetBtn').addEventListener('click', () => {
-    if (confirm('Reset all CEFR progress?')) {
+    if (confirm('Reset all challenge progress?')) {
+      stopCountdown();
       localStorage.removeItem(STORAGE_KEY);
       profile = DataService.loadProfile();
       statsModal.classList.remove('open');
-      pickNextPassage();
+      loadNextChallenge();
     }
   });
 
@@ -647,7 +593,7 @@
     window.addEventListener('resize', resizeFx);
     await AuthService.init();
     await DataService.loadManifest();
-    await pickNextPassage();
+    await loadNextChallenge();
   }
 
   init();
