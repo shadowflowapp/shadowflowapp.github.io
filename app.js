@@ -1,9 +1,18 @@
 (() => {
   'use strict';
 
+  // =========================================================================
+  // 0. CONFIGURATION & ANTI-COPY PROTECTION
+  // =========================================================================
+  const SUPABASE_CONFIG = {
+    enabled: false,
+    url: '',
+    anonKey: ''
+  };
+
   const CEFR_LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
 
-  // Calibrated fluency target & slow thresholds (in seconds) per CEFR level
+  // Calibrated fluency target & slow thresholds (seconds) per CEFR level
   const CEFR_TIME_RULES = {
     a1: { targetSec: 90,  slowSec: 150 },
     a2: { targetSec: 110, slowSec: 180 },
@@ -13,16 +22,71 @@
     c2: { targetSec: 220, slowSec: 320 }
   };
 
-  const STORAGE_KEY = 'clozelingo_cefr_v2';
+  const CRITICAL_WARNING_SEC = 15; // Red rim flash starts 15s before targetSec
+  const STORAGE_KEY = 'clozelingo_cefr_v3';
 
-  // Deterministic key from level + title (no manual id needed in .jsonl)
+  // Block Ctrl+C / Cmd+C, Cut, Select All, View Source, and Context Menu
+  function initAntiCopy() {
+    ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(evt => {
+      document.addEventListener(evt, e => e.preventDefault());
+    });
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u', 's'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    });
+  }
+
   function makePassageKey(level, title) {
     return `${level}:${String(title || '').trim().toLowerCase()}`;
   }
 
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
   // =========================================================================
-  // 1. DATA SERVICE (db/{level}/{level}_batch001.jsonl via db/manifest.json)
+  // 1. AUTH & DATA SERVICE (Google Auth Ready via Supabase)
   // =========================================================================
+  const AuthService = {
+    client: null,
+    user: null,
+
+    async init() {
+      if (SUPABASE_CONFIG.enabled && window.supabase) {
+        this.client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        const { data } = await this.client.auth.getSession();
+        this.user = data?.session?.user || null;
+        this.client.auth.onAuthStateChange((_event, session) => {
+          this.user = session?.user || null;
+          renderAuthUI();
+        });
+      }
+      renderAuthUI();
+    },
+
+    async toggleGoogleAuth() {
+      if (!this.client) {
+        alert('Add your Supabase URL & anonKey in SUPABASE_CONFIG and uncomment the Supabase script in index.html to enable Google Sign-In.');
+        return;
+      }
+      if (this.user) {
+        await this.client.auth.signOut();
+      } else {
+        await this.client.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: window.location.origin }
+        });
+      }
+    }
+  };
+
   const DataService = {
     manifest: {},
     cache: new Map(),
@@ -64,7 +128,6 @@
         })
       );
 
-      // Deduplicate by (level + title), preserving natural order
       const map = new Map();
       arrays.flat().forEach(p => {
         if (!p?.title || !p?.text || !Array.isArray(p?.blanks)) return;
@@ -81,10 +144,10 @@
 
     loadProfile() {
       const defaults = {
-        levelIndex: 0,       // 0 = a1 ... 5 = c2
-        highStreak: 0,       // consecutive >= 90% AND within targetSec
-        lowStreak: 0,        // consecutive <= 50%
-        masteredKeys: [],    // passage keys solved with 10/10
+        levelIndex: 0,
+        highStreak: 0,
+        lowStreak: 0,
+        masteredKeys: [],
         attempts: 0,
         totalScoreSum: 0,
         totalTimeSec: 0
@@ -103,7 +166,103 @@
   };
 
   // =========================================================================
-  // 2. TIME-AWARE ADAPTIVE DIFFICULTY ENGINE
+  // 2. AAA VISUAL FX ENGINE (Particles, Screen Shake, CoD Rim Vignette)
+  // =========================================================================
+  const appShell = document.getElementById('appShell');
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  const vignette = document.getElementById('vignetteOverlay');
+
+  let particles = [];
+  let fxRaf = null;
+
+  function resizeFx() {
+    const r = appShell.getBoundingClientRect();
+    fxCanvas.width = r.width;
+    fxCanvas.height = r.height;
+  }
+
+  function launchBurst(type) {
+    resizeFx();
+    const cx = fxCanvas.width / 2;
+    const cy = fxCanvas.height * 0.42;
+
+    const palette =
+      type === 'perfect'
+        ? ['#00e676', '#f5b700', '#00e5ff', '#ffffff']
+        : type === 'good'
+          ? ['#00e5ff', '#00e676', '#ffffff']
+          : ['#ff2a4b', '#ff6b81', '#f5b700'];
+
+    const count = type === 'perfect' ? 65 : type === 'good' ? 35 : 28;
+
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (type === 'perfect' ? 3.5 : 2.5) + Math.random() * 6;
+      particles.push({
+        x: cx + (Math.random() - 0.5) * 40,
+        y: cy + (Math.random() - 0.5) * 30,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - (type === 'wrong' ? 1 : 2.5),
+        gravity: 0.16,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.015,
+        size: 3 + Math.random() * 4.5,
+        color: palette[i % palette.length]
+      });
+    }
+
+    if (!fxRaf) animateFx();
+  }
+
+  function animateFx() {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.life -= p.decay;
+
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      fxCtx.save();
+      fxCtx.globalAlpha = p.life;
+      fxCtx.shadowBlur = 10;
+      fxCtx.shadowColor = p.color;
+      fxCtx.fillStyle = p.color;
+      fxCtx.beginPath();
+      fxCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      fxCtx.fill();
+      fxCtx.restore();
+    }
+
+    if (particles.length > 0) fxRaf = requestAnimationFrame(animateFx);
+    else fxRaf = null;
+  }
+
+  function triggerShake() {
+    appShell.classList.remove('shake');
+    void appShell.offsetWidth;
+    appShell.classList.add('shake');
+  }
+
+  function triggerRimFlash(kind) {
+    vignette.className = 'vignette-overlay';
+    void vignette.offsetWidth;
+    vignette.classList.add(kind === 'correct' ? 'hit-correct' : 'hit-wrong');
+  }
+
+  function clearVignette() {
+    vignette.className = 'vignette-overlay';
+  }
+
+  // =========================================================================
+  // 3. TIME-AWARE ADAPTIVE DIFFICULTY ENGINE
   // =========================================================================
   function evaluateAdaptiveLevel(profile, score, total, elapsedSec, level) {
     const pct = score / total;
@@ -153,39 +312,7 @@
   }
 
   // =========================================================================
-  // 3. US ENGLISH FULL-PASSAGE TTS (UNLOCKED ONLY ON 10/10)
-  // =========================================================================
-  let preferredVoice = null;
-
-  function initVoices() {
-    if (!('speechSynthesis' in window)) return;
-    const pick = () => {
-      const voices = window.speechSynthesis.getVoices();
-      preferredVoice =
-        voices.find(v => v.lang === 'en-US' && /Google|Samantha|Aria|Natural/i.test(v.name)) ||
-        voices.find(v => v.lang === 'en-US') ||
-        voices.find(v => v.lang.startsWith('en'));
-    };
-    pick();
-    window.speechSynthesis.onvoiceschanged = pick;
-  }
-
-  function speakPassage(text, rate = 0.95) {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'en-US';
-    utter.rate = rate;
-    if (preferredVoice) utter.voice = preferredVoice;
-    window.speechSynthesis.speak(utter);
-  }
-
-  function stopAudio() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  }
-
-  // =========================================================================
-  // 4. TIMER (WITH LEVEL TARGET PACE)
+  // 4. TIMER + CALL OF DUTY CRITICAL RIM FLASH
   // =========================================================================
   let timerId = null;
   let elapsedSec = 0;
@@ -200,11 +327,22 @@
     const { targetSec } = CEFR_TIME_RULES[level] || CEFR_TIME_RULES.a1;
     const timerEl = document.getElementById('hudTimer');
     timerEl.textContent = `${formatTime(elapsedSec)} / ${formatTime(targetSec)}`;
-    timerEl.classList.toggle('overtime', elapsedSec > targetSec);
+
+    const remaining = targetSec - elapsedSec;
+    const isCritical = remaining <= CRITICAL_WARNING_SEC && remaining >= 0;
+    const isOvertime = remaining < 0;
+
+    timerEl.classList.toggle('critical', isCritical || isOvertime);
+
+    if (!submitted) {
+      vignette.classList.toggle('cod-critical', isCritical);
+      vignette.classList.toggle('cod-overtime', isOvertime);
+    }
   }
 
   function startTimer(level) {
     stopTimer();
+    clearVignette();
     elapsedSec = 0;
     updateTimerDisplay(level);
     timerId = setInterval(() => {
@@ -241,11 +379,20 @@
     }[ch]));
   }
 
-  function buildFullPassageText(passage) {
-    return passage.text.replace(/\{\{(\d+)\}\}/g, (_, num) => {
-      const b = passage.blanks.find(x => x.id === Number(num));
-      return b ? b.answer : '';
-    });
+  function renderAuthUI() {
+    const label = document.getElementById('authUserLabel');
+    const sub = document.getElementById('authSubLabel');
+    const btn = document.getElementById('googleAuthBtn');
+
+    if (AuthService.user) {
+      label.textContent = AuthService.user.email || 'Signed In';
+      sub.textContent = 'Google account connected';
+      btn.textContent = 'Sign Out';
+    } else {
+      label.textContent = 'Guest Player';
+      sub.textContent = 'Local progress only';
+      btn.textContent = 'Sign in with Google';
+    }
   }
 
   function renderHud() {
@@ -259,11 +406,9 @@
   }
 
   async function pickNextPassage() {
-    stopAudio();
     const targetLevel = CEFR_LEVELS[profile.levelIndex];
     let pool = await DataService.loadLevel(targetLevel);
 
-    // Fallback to nearest available level if target level has no passages yet
     if (pool.length === 0) {
       for (const lvl of CEFR_LEVELS) {
         const alt = await DataService.loadLevel(lvl);
@@ -276,6 +421,7 @@
 
     if (pool.length === 0) {
       stopTimer();
+      clearVignette();
       renderHud();
       passageArea.innerHTML = `
         <div class="empty-state">
@@ -294,13 +440,19 @@
       ? candidates.filter(p => p.key !== currentPassage.key)
       : candidates;
 
-    currentPassage = filtered[0];
-    startPassage(currentPassage);
+    startPassage(filtered[0]);
   }
 
   function startPassage(passage) {
-    stopAudio();
-    currentPassage = passage;
+    // Permute options once per attempt so correct answer is never fixed in one slot
+    currentPassage = {
+      ...passage,
+      blanks: passage.blanks.map(b => ({
+        ...b,
+        options: shuffleArray(b.options)
+      }))
+    };
+
     activeBlankId = 1;
     userAnswers = {};
     submitted = false;
@@ -329,32 +481,18 @@
         return `<button type="button" class="blank-pill ${cls}" data-blank="${id}">${label}</button>`;
       }
 
-      const right = chosen === blank.answer;
-      if (right) {
+      if (chosen === blank.answer) {
         return `<span class="blank-pill correct">${escapeHtml(chosen)}</span>`;
       }
       return `<span class="blank-pill wrong">${escapeHtml(chosen || '—')}</span><span class="correction-tag">${escapeHtml(blank.answer)}</span>`;
     });
 
-    const audioBarHtml = isPerfect
-      ? `
-        <div class="audio-bar unlocked">
-          <span>🔓 Full Passage Audio Unlocked</span>
-          <div class="audio-controls">
-            <button class="audio-pill" id="btnPlayAudio">▶ Play</button>
-            <button class="audio-pill" id="btnSlowAudio">0.8x</button>
-            <button class="audio-pill stop" id="btnStopAudio">■</button>
-          </div>
-        </div>`
-      : `
-        <div class="audio-bar">
-          <span>🔒 Audio locked — score 10/10 to unlock</span>
-        </div>`;
-
     let bannerHtml = '';
+    let bodyGlow = '';
     if (submitted) {
       const score = p.blanks.filter(b => userAnswers[b.id] === b.answer).length;
       const cls = isPerfect ? 'perfect' : 'partial';
+      bodyGlow = isPerfect ? 'glow-perfect' : 'glow-wrong';
       bannerHtml = `
         <div class="result-banner show ${cls}">
           <strong>Score: ${score} / ${total}</strong> in ${formatTime(elapsedSec)}
@@ -367,9 +505,8 @@
         <div class="passage-title">${escapeHtml(p.title)}</div>
         <div class="fill-counter">${filledCount} / ${total}</div>
       </div>
-      ${audioBarHtml}
       ${bannerHtml}
-      <div class="passage-body">${renderedText}</div>
+      <div class="passage-body ${bodyGlow}">${renderedText}</div>
     `;
 
     if (!submitted) {
@@ -380,13 +517,6 @@
           renderDockUI();
         });
       });
-    }
-
-    if (isPerfect) {
-      const fullText = buildFullPassageText(p);
-      document.getElementById('btnPlayAudio').addEventListener('click', () => speakPassage(fullText, 0.95));
-      document.getElementById('btnSlowAudio').addEventListener('click', () => speakPassage(fullText, 0.8));
-      document.getElementById('btnStopAudio').addEventListener('click', stopAudio);
     }
   }
 
@@ -412,10 +542,6 @@
     const allFilled = filledCount === total;
 
     dock.innerHTML = `
-      <div class="dock-header">
-        <span>BLANK #${blank.id} OF ${total}</span>
-        <span>${allFilled ? 'READY TO SUBMIT' : 'SELECT AN OPTION'}</span>
-      </div>
       <div class="options-grid">
         ${blank.options
           .map(opt => {
@@ -466,6 +592,19 @@
     lastAdaptiveMsg = evaluateAdaptiveLevel(profile, score, total, elapsedSec, currentPassage.level);
     DataService.saveProfile(profile);
 
+    // AAA Visual Feedback
+    if (isPerfect) {
+      triggerRimFlash('correct');
+      launchBurst('perfect');
+    } else if (score / total >= 0.8) {
+      triggerRimFlash('correct');
+      launchBurst('good');
+    } else {
+      triggerRimFlash('wrong');
+      triggerShake();
+      launchBurst('wrong');
+    }
+
     renderHud();
     renderPassageUI();
     renderDockUI();
@@ -473,7 +612,7 @@
   }
 
   // =========================================================================
-  // 6. STATS MODAL
+  // 6. STATS MODAL & BOOT
   // =========================================================================
   document.getElementById('statsBtn').addEventListener('click', () => {
     const avgAcc = profile.attempts ? Math.round(profile.totalScoreSum / profile.attempts) : 0;
@@ -491,6 +630,8 @@
     if (e.target === statsModal) statsModal.classList.remove('open');
   });
 
+  document.getElementById('googleAuthBtn').addEventListener('click', () => AuthService.toggleGoogleAuth());
+
   document.getElementById('resetBtn').addEventListener('click', () => {
     if (confirm('Reset all CEFR progress?')) {
       localStorage.removeItem(STORAGE_KEY);
@@ -500,9 +641,11 @@
     }
   });
 
-  // Boot
   async function init() {
-    initVoices();
+    initAntiCopy();
+    resizeFx();
+    window.addEventListener('resize', resizeFx);
+    await AuthService.init();
     await DataService.loadManifest();
     await pickNextPassage();
   }
