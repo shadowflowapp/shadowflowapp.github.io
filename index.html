@@ -166,9 +166,7 @@
       transition: background 0.3s, box-shadow 0.3s;
     }
 
-    .az-seg.done {
-      background: var(--gta-green);
-    }
+    .az-seg.done { background: var(--gta-green); }
 
     .az-seg.active {
       background: var(--gta-gold);
@@ -221,7 +219,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 20px;
+      gap: 16px;
       position: relative;
       transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
@@ -251,6 +249,18 @@
       letter-spacing: 0.08em;
     }
 
+    .pos-badge {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 11px;
+      border-radius: 6px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--gta-cyan);
+    }
+
     .en-word {
       font-weight: 700;
       line-height: 1.2;
@@ -262,6 +272,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      margin-top: 4px;
     }
 
     .audio-btn {
@@ -341,9 +352,7 @@
       color: #fecdd3;
     }
 
-    .choice-btn.dim {
-      opacity: 0.4;
-    }
+    .choice-btn.dim { opacity: 0.4; }
 
     .continue-btn {
       width: 100%;
@@ -550,7 +559,7 @@
     <header class="hud">
       <div class="hud-row">
         <div class="hud-left" id="openDashboardBtn">
-          <span class="letter-badge" id="hudLetter">A</span>
+          <span class="letter-badge" id="hudLetter">LETTER A</span>
           <span class="letter-count" id="hudCount">0 / 0</span>
         </div>
         <div class="hud-right">
