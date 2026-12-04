@@ -1,662 +1,493 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SpeedRead $1M Challenge</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>WordBubble ESL — ฝึกพูดอังกฤษแบบลึกทีละคำ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-outer: #050507;
-      --bg-shell: #0b0c10;
-      --bg-panel: #13151c;
-      --bg-card: linear-gradient(165deg, #191d28 0%, #10121a 100%);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f1f5f9;
-      --muted: #848c9e;
-      --green: #00e676;
-      --pink: #ff2a85;
-      --gold: #f5b700;
-      --cyan: #00e5ff;
-      --red: #ff2a4b;
+      --bg-desktop: #0f172a;
+      --bg-app: #f8fafc;
+      --surface: #ffffff;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --text-main: #0f172a;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 42, 133, 0.14), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(0, 229, 255, 0.12), transparent 45%),
-        var(--bg-outer);
-      color: var(--text);
-      height: 100dvh;
-      width: 100vw;
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+      background: var(--bg-desktop);
+      color: var(--text-main);
       display: flex;
-      align-items: center;
       justify-content: center;
-      overflow: hidden;
+      align-items: center;
+      min-height: 100dvh;
     }
 
-    .app-shell {
-      position: relative;
+    /* Mobile Vertical Viewport Frame (enforced on PC & Tablet) */
+    .mobile-shell {
       width: 100%;
+      max-width: 412px;
       height: 100dvh;
-      background: var(--bg-shell);
+      max-height: 860px;
+      background: var(--bg-app);
+      border-radius: 36px;
+      border: 8px solid #1e293b;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
     }
 
-    @media (min-width: 520px) {
-      .app-shell {
-        width: 460px;
-        height: min(94dvh, 860px);
-        border-radius: 26px;
-        border: 2px solid #222634;
-        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.9);
+    @media (max-width: 480px) {
+      body { background: var(--bg-app); }
+      .mobile-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
       }
     }
 
-    /* AAA FX Layers */
-    #fxCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    .vignette-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 35;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .vignette-overlay.cod-critical {
-      opacity: 1;
-      background: radial-gradient(circle at center, transparent 48%, rgba(255, 25, 60, 0.72) 100%);
-      animation: codPulse 0.65s ease-in-out infinite;
-    }
-
-    .vignette-overlay.hit-correct {
-      opacity: 1;
-      background: radial-gradient(circle at center, transparent 48%, rgba(0, 230, 118, 0.6) 100%);
-      animation: flashOut 0.6s ease-out forwards;
-    }
-
-    .vignette-overlay.hit-wrong {
-      opacity: 1;
-      background: radial-gradient(circle at center, transparent 40%, rgba(255, 25, 55, 0.85) 100%);
-      animation: flashOut 0.65s ease-out forwards;
-    }
-
-    @keyframes codPulse {
-      0%, 100% { opacity: 0.35; }
-      50% { opacity: 1; }
-    }
-
-    @keyframes flashOut {
-      0% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    @keyframes screenShake {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      15% { transform: translate3d(-8px, 4px, 0); }
-      30% { transform: translate3d(8px, -4px, 0); }
-      45% { transform: translate3d(-6px, -3px, 0); }
-      60% { transform: translate3d(6px, 3px, 0); }
-      75% { transform: translate3d(-3px, 1px, 0); }
-    }
-
-    .app-shell.shake {
-      animation: screenShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-    }
-
-    /* HUD */
-    .hud {
-      padding: 14px 18px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* Header & Gamification Bar */
+    .app-header {
+      background: var(--surface);
+      padding: 14px 18px 12px;
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 12, 16, 0.96);
       z-index: 10;
     }
 
-    .hud-row {
+    .header-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
     }
 
-    .hud-left {
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
     }
 
-    .tier-badge {
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 4px 12px;
-      background: var(--gold);
-      color: #08090c;
-      clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
-      letter-spacing: 0.05em;
-    }
-
-    .streak-pill {
-      font-family: 'Chakra Petch', sans-serif;
-      padding: 4px 10px;
-      background: rgba(255, 42, 133, 0.14);
-      border: 1px solid rgba(255, 42, 133, 0.45);
-      color: var(--pink);
-      font-size: 0.82rem;
-      font-weight: 700;
-      border-radius: 6px;
-    }
-
-    .hud-right {
+    .stats-pill-group {
       display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-panel);
-      color: var(--text);
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    /* Prize Ladder ($1K -> $1M) */
-    .ladder-bar {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
       gap: 4px;
     }
 
-    .ladder-step {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-align: center;
-      padding: 4px 0;
-      border-radius: 4px;
-      background: #171a24;
-      color: var(--muted);
-      border: 1px solid transparent;
+    .pill-xp { background: var(--warning-soft); color: #b45309; }
+    .pill-lvl { background: var(--primary-soft); color: var(--primary); }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .ladder-step.passed {
-      background: rgba(0, 230, 118, 0.14);
-      color: var(--green);
-      border-color: rgba(0, 230, 118, 0.35);
-    }
-
-    .ladder-step.active {
-      background: rgba(245, 183, 0, 0.2);
-      color: var(--gold);
-      border-color: var(--gold);
-      box-shadow: 0 0 8px rgba(245, 183, 0, 0.35);
-    }
-
-    /* Countdown Bar */
-    .timer-track {
-      width: 100%;
-      height: 6px;
-      background: #1a1e29;
-      border-radius: 3px;
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
       overflow: hidden;
     }
 
-    .timer-fill {
+    .progress-fill {
       height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--green));
-      transition: width 0.2s linear, background 0.2s;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      width: 0%;
+      transition: width 0.4s ease;
     }
 
-    .timer-fill.critical {
-      background: var(--red);
-      box-shadow: 0 0 12px var(--red);
+    .progress-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      min-width: 48px;
+      text-align: right;
     }
 
-    /* Main Arena */
-    .arena {
+    /* Main Scrollable Content */
+    .main-view {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 20px 24px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Phase 1: Reading Sprint */
-    .sprint-header {
+    /* Home: Bubble Cards */
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin: 4px 0;
+    }
+
+    .bubble-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .passage-title {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.3;
-    }
+    .bubble-card:active { transform: scale(0.98); }
+    .bubble-card:hover { border-color: var(--primary); }
 
-    .countdown-num {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--cyan);
-      background: rgba(0, 229, 255, 0.1);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      padding: 4px 12px;
-      border-radius: 8px;
-      min-width: 64px;
-      text-align: center;
-    }
-
-    .countdown-num.critical {
-      color: #ff6b81;
-      border-color: var(--red);
-      background: rgba(255, 42, 75, 0.18);
-      box-shadow: 0 0 14px rgba(255, 42, 75, 0.5);
-    }
-
-    .passage-card {
-      flex: 1;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 20px;
-      font-size: 1.08rem;
-      line-height: 1.75;
-      color: #e2e8f0;
-      overflow-y: auto;
-    }
-
-    /* Phase 2/3: Blackout & 2-Attempt Question */
-    .blackout-badge {
-      align-self: center;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255, 42, 133, 0.14);
-      border: 1px solid rgba(255, 42, 133, 0.45);
-      color: var(--pink);
-      text-transform: uppercase;
-    }
-
-    .attempts-row {
+    .bubble-emoji {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--primary-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      font-size: 1.8rem;
+      flex-shrink: 0;
     }
 
-    .life-dot {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(0, 230, 118, 0.14);
-      border: 1px solid var(--green);
-      color: var(--green);
-    }
+    .bubble-info { flex: 1; min-width: 0; }
+    .bubble-word { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .bubble-level { font-size: 0.68rem; font-weight: 700; background: #f1f5f9; color: var(--text-sub); padding: 2px 7px; border-radius: 6px; }
+    .bubble-thai { font-size: 0.85rem; color: var(--text-sub); margin: 2px 0 8px; }
 
-    .life-dot.lost {
-      background: rgba(255, 42, 75, 0.14);
-      border-color: var(--red);
-      color: var(--red);
-      text-decoration: line-through;
-      opacity: 0.55;
-    }
-
-    .question-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 22px 18px;
-      text-align: center;
-      font-size: 1.15rem;
-      font-weight: 600;
-      line-height: 1.5;
-      color: #ffffff;
-      animation: popIn 0.25s ease-out;
-    }
-
-    .options-list {
+    .mini-progress {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .opt-btn {
-      width: 100%;
-      padding: 15px 16px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-panel);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.96rem;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
       font-weight: 600;
-      text-align: left;
-      line-height: 1.4;
-      cursor: pointer;
-      transition: transform 0.12s, border-color 0.2s, background 0.2s, opacity 0.2s;
+      color: var(--success);
     }
 
-    .opt-btn:active:not(:disabled) { transform: scale(0.98); border-color: var(--cyan); }
-
-    .opt-btn.correct {
-      border-color: var(--green);
-      background: rgba(0, 230, 118, 0.16);
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(0, 230, 118, 0.35);
+    .mini-bar {
+      flex: 1;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
     }
 
-    .opt-btn.wrong {
-      border-color: var(--red);
-      background: rgba(255, 42, 75, 0.16);
-      color: #fecdd3;
-      text-decoration: line-through;
-      opacity: 0.5;
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.3s ease;
     }
 
-    .opt-btn.dim { opacity: 0.35; }
-
-    /* Result Banner */
-    .result-banner {
-      padding: 14px 16px;
-      border-radius: 12px;
-      text-align: center;
-      font-family: 'Chakra Petch', sans-serif;
-      animation: popIn 0.25s ease-out;
-    }
-
-    .result-banner.win {
-      background: rgba(0, 230, 118, 0.14);
-      border: 1.5px solid var(--green);
-      color: #d1fae5;
-    }
-
-    .result-banner.eliminated {
-      background: rgba(255, 42, 75, 0.14);
-      border: 1.5px solid var(--red);
-      color: #ffe4e6;
-    }
-
-    .result-banner h3 {
-      font-size: 1.2rem;
-      letter-spacing: 0.08em;
-      margin-bottom: 4px;
-    }
-
-    .result-banner p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Bottom Action Dock */
-    .dock {
-      padding: 14px 18px 18px;
-      background: #0f1118;
-      border-top: 1px solid var(--border-strong);
-      z-index: 10;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 15px;
-      border-radius: 12px;
-      border: none;
-      background: var(--green);
-      color: #08090c;
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 0.12s;
-    }
-
-    .btn-primary:active { transform: scale(0.98); }
-
-    .btn-primary.ready-btn {
-      background: var(--gold);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 0.92rem;
-    }
-
-    .empty-state code {
-      color: var(--cyan);
-      background: rgba(255, 255, 255, 0.06);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    /* Profile Modal */
-    .modal-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(5, 5, 7, 0.88);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: flex-end;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .sheet {
-      width: 100%;
-      max-height: 84%;
-      background: #10121a;
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      border-top: 2px solid var(--pink);
-      padding: 22px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .sheet-head {
+    /* Bubble Detail View */
+    .sub-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .sheet-head h2 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .auth-card {
+    .btn-back {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 6px 0;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+      gap: 4px;
     }
 
-    .google-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: none;
-      background: #ffffff;
-      color: #090a0d;
-      font-weight: 700;
-      font-size: 0.8rem;
+    .toggle-blind {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .stats-grid {
+    .layer-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    /* Chunk Learning Card */
+    .chunk-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .chunk-card.mastered { border-color: var(--success); }
+
+    .chunk-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-sit { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 8px; }
+    .badge-reg { color: var(--text-sub); }
+
+    .audio-row {
+      display: flex;
       gap: 10px;
     }
 
-    .stat-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .btn-audio {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
       padding: 12px;
-    }
-
-    .stat-box .label {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .stat-box .val {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.35rem;
+      font-family: inherit;
       font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+
+    .btn-audio:active { transform: scale(0.97); }
+    .btn-play { background: var(--primary); color: #fff; }
+    .btn-slow { background: var(--primary-soft); color: var(--primary); flex: 0.65; }
+
+    .phrase-box {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .phrase-en {
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text-main);
+      transition: filter 0.25s;
+    }
+
+    .phrase-en.blurred { filter: blur(8px); user-select: none; }
+
+    .tap-hint {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .thai-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .phrase-th { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .nuance-th {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #475569;
+      background: var(--warning-soft);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
       margin-top: 4px;
     }
 
-    .reset-btn {
-      padding: 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 42, 75, 0.4);
-      background: transparent;
-      color: var(--red);
-      font-family: 'Chakra Petch', sans-serif;
+    .btn-action {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 10px;
+      font-family: inherit;
       font-weight: 700;
-      text-transform: uppercase;
+      font-size: 0.85rem;
       cursor: pointer;
     }
+
+    .btn-practice { background: #f1f5f9; color: var(--text-sub); }
+    .btn-master { background: var(--success); color: #fff; }
+    .btn-master.done { background: var(--success-soft); color: #047857; border: 1.5px solid var(--success); }
+
+    .card-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .btn-nav {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Speaking Challenge Tab */
+    .challenge-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn-mic {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-mic.listening { animation: pulse 1.2s infinite; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .transcript-box {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      min-height: 46px;
+      color: var(--text-main);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 50;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   </style>
 </head>
 <body>
-  <div class="app-shell" id="appShell">
-    <canvas id="fxCanvas"></canvas>
-    <div class="vignette-overlay" id="vignetteOverlay"></div>
-
-    <!-- HUD -->
-    <header class="hud">
-      <div class="hud-row">
-        <div class="hud-left">
-          <span class="tier-badge" id="hudTier">$1,000 • A1</span>
-          <span class="streak-pill" id="hudStreak">🔥 0</span>
-        </div>
-        <div class="hud-right">
-          <button class="icon-btn" id="statsBtn" aria-label="Profile">☰</button>
+  <div class="mobile-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">🫧 WordBubble</div>
+        <div class="stats-pill-group">
+          <div class="pill pill-xp">⚡ <span id="xp-count">0</span> XP</div>
+          <div class="pill pill-lvl">Lv.<span id="lvl-count">1</span></div>
         </div>
       </div>
-      <div class="ladder-bar" id="ladderBar"></div>
-      <div class="timer-track">
-        <div class="timer-fill" id="timerFill"></div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="global-progress-bar"></div>
+        </div>
+        <div class="progress-label" id="global-progress-text">0%</div>
       </div>
     </header>
 
-    <!-- Main Challenge Arena -->
-    <main class="arena" id="arena"></main>
+    <main class="main-view" id="app-root">
+      <p style="text-align:center; color:#64748b; margin-top:40px;">กำลังโหลดคลังคำศัพท์...</p>
+    </main>
 
-    <!-- Bottom Action Dock -->
-    <footer class="dock" id="dock"></footer>
-
-    <!-- Profile Modal -->
-    <div class="modal-backdrop" id="statsModal">
-      <div class="sheet">
-        <div class="sheet-head">
-          <h2>Challenger Profile</h2>
-          <button class="icon-btn" id="closeStatsBtn">✕</button>
-        </div>
-
-        <div class="auth-card">
-          <div>
-            <div style="font-size:0.88rem; font-weight:700;" id="authUserLabel">Guest Challenger</div>
-            <div style="font-size:0.72rem; color:var(--muted);" id="authSubLabel">Local progress only</div>
-          </div>
-          <button class="google-btn" id="googleAuthBtn">Sign in with Google</button>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="label">Current Tier</div>
-            <div class="val" id="statTier" style="color: var(--gold);">$1,000</div>
-          </div>
-          <div class="stat-box">
-            <div class="label">Cleared</div>
-            <div class="val" id="statCleared" style="color: var(--green);">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="label">1st-Try Rate</div>
-            <div class="val" id="statAcc" style="color: var(--cyan);">0%</div>
-          </div>
-          <div class="stat-box">
-            <div class="label">Best Streak</div>
-            <div class="val" id="statBestStreak" style="color: var(--pink);">0</div>
-          </div>
-        </div>
-
-        <button class="reset-btn" id="resetBtn">Reset Progress</button>
-      </div>
-    </div>
+    <div class="toast" id="toast"></div>
   </div>
 
-  <!-- Uncomment when ready to connect Supabase Google Auth -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
   <script src="app.js"></script>
 </body>
 </html>
