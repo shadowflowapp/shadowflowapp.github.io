@@ -1,600 +1,371 @@
-(() => {
-  'use strict';
+const STORAGE_KEY = 'wordbubble_esl_mvp_v1';
 
-  // =========================================================================
-  // 0. CONFIGURATION & ANTI-COPY PROTECTION
-  // =========================================================================
-  const SUPABASE_CONFIG = {
-    enabled: false,
-    url: '',
-    anonKey: ''
-  };
+const state = {
+  db: [],
+  currentBubbleId: null,
+  currentTab: 'core', // 'core' | 'situational' | 'idiomatic' | 'challenge'
+  cardIndex: 0,
+  blindMode: true,
+  revealedText: false,
+  revealedSample: false,
+  progress: loadProgress()
+};
 
-  const TIERS = [
-    { level: 'a1', prize: '$1,000',     short: '$1K',   readSec: 30 },
-    { level: 'a2', prize: '$10,000',    short: '$10K',  readSec: 35 },
-    { level: 'b1', prize: '$50,000',    short: '$50K',  readSec: 40 },
-    { level: 'b2', prize: '$250,000',   short: '$250K', readSec: 45 },
-    { level: 'c1', prize: '$500,000',   short: '$500K', readSec: 50 },
-    { level: 'c2', prize: '$1,000,000', short: '$1M',   readSec: 55 }
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) return saved;
+  } catch (e) {}
+  return { xp: 0, masteredIds: [], completedChallenges: [] };
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  updateHeaderStats();
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// --- Web Speech API (TTS) ---
+function speak(text, rate = 1.0) {
+  if (!('speechSynthesis' in window)) {
+    showToast('เบราว์เซอร์นี้ไม่รองรับเสียงพูด');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  window.speechSynthesis.speak(utter);
+}
+
+// --- Database Loader (JSONL) ---
+async function init() {
+  try {
+    const res = await fetch('./db.jsonl');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const raw = await res.text();
+    state.db = raw
+      .trim()
+      .split('\n')
+      .filter(line => line.trim().length > 0)
+      .map(line => JSON.parse(line));
+
+    updateHeaderStats();
+    renderHome();
+  } catch (err) {
+    document.getElementById('app-root').innerHTML = `
+      <div class="chunk-card">
+        <strong>โหลดไฟล์ db.jsonl ไม่สำเร็จ</strong>
+        <p style="font-size:0.85rem; color:#64748b; margin:0;">
+          หากเปิดไฟล์ตรงๆ บนคอมพิวเตอร์ (file://) เบราว์เซอร์จะบล็อกการอ่าน db.jsonl 
+          กรุณาอัปขึ้น <strong>GitHub Pages</strong> หรือรันผ่าน Local Server (เช่น VS Code Live Server)
+        </p>
+      </div>`;
+  }
+}
+
+// --- Progress & Gamification ---
+function getTotalChunks() {
+  return state.db.reduce((sum, b) => {
+    return sum + b.layers.core.length + b.layers.situational.length + b.layers.idiomatic.length;
+  }, 0);
+}
+
+function getBubbleStats(bubble) {
+  const allChunks = [
+    ...bubble.layers.core,
+    ...bubble.layers.situational,
+    ...bubble.layers.idiomatic
   ];
+  const mastered = allChunks.filter(c => state.progress.masteredIds.includes(c.id)).length;
+  return { mastered, total: allChunks.length };
+}
 
-  const CRITICAL_SEC = 5; // CoD red rim flash on final 5 seconds
-  const MAX_ATTEMPTS = 2;
-  const STORAGE_KEY = 'speedread_1m_v1';
+function updateHeaderStats() {
+  const xp = state.progress.xp;
+  const level = Math.floor(xp / 50) + 1;
+  document.getElementById('xp-count').textContent = xp;
+  document.getElementById('lvl-count').textContent = level;
 
-  function initAntiCopy() {
-    ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(evt => {
-      document.addEventListener(evt, e => e.preventDefault());
-    });
-    document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u', 's'].includes(e.key.toLowerCase())) {
-        e.preventDefault();
-      }
-    });
+  const total = getTotalChunks();
+  const done = state.progress.masteredIds.length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('global-progress-bar').style.width = `${pct}%`;
+  document.getElementById('global-progress-text').textContent = `${pct}%`;
+}
+
+// --- Views ---
+function renderHome() {
+  state.currentBubbleId = null;
+  const root = document.getElementById('app-root');
+
+  const cardsHtml = state.db.map(bubble => {
+    const { mastered, total } = getBubbleStats(bubble);
+    const pct = Math.round((mastered / total) * 100);
+    const challengeDone = state.progress.completedChallenges.includes(bubble.id);
+
+    return `
+      <div class="bubble-card" onclick="openBubble('${bubble.id}')">
+        <div class="bubble-emoji">${bubble.emoji}</div>
+        <div class="bubble-info">
+          <div class="bubble-word">
+            ${bubble.word}
+            <span class="bubble-level">${bubble.level}</span>
+            ${challengeDone ? '<span title="ผ่านด่านพูดแล้ว">🎤</span>' : ''}
+          </div>
+          <div class="bubble-thai">${bubble.thai_core}</div>
+          <div class="mini-progress">
+            <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+            <span>${mastered}/${total} ประโยค</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  root.innerHTML = `
+    <div class="section-title">เลือก Bubble คำศัพท์ที่อยากใช้ให้คล่อง (${state.db.length} คำ)</div>
+    ${cardsHtml}
+  `;
+}
+
+window.openBubble = function(id) {
+  state.currentBubbleId = id;
+  state.currentTab = 'core';
+  state.cardIndex = 0;
+  state.revealedText = false;
+  state.revealedSample = false;
+  renderBubbleView();
+};
+
+window.switchTab = function(tab) {
+  state.currentTab = tab;
+  state.cardIndex = 0;
+  state.revealedText = false;
+  state.revealedSample = false;
+  renderBubbleView();
+};
+
+window.toggleBlindMode = function() {
+  state.blindMode = !state.blindMode;
+  state.revealedText = false;
+  renderBubbleView();
+};
+
+window.revealPhrase = function() {
+  state.revealedText = true;
+  renderBubbleView();
+};
+
+window.navCard = function(dir) {
+  state.cardIndex += dir;
+  state.revealedText = false;
+  renderBubbleView();
+};
+
+window.toggleMaster = function(chunkId) {
+  const idx = state.progress.masteredIds.indexOf(chunkId);
+  if (idx === -1) {
+    state.progress.masteredIds.push(chunkId);
+    state.progress.xp += 10;
+    showToast('🎉 ยอดเยี่ยม! +10 XP');
+  } else {
+    state.progress.masteredIds.splice(idx, 1);
+    showToast('ย้ายกลับไปทบทวนแล้ว');
+  }
+  saveProgress();
+  renderBubbleView();
+};
+
+window.needPractice = function(text) {
+  showToast('ฟังช้าๆ แล้วลองพูดตามนะ 🐢');
+  speak(text, 0.72);
+};
+
+function renderBubbleView() {
+  const bubble = state.db.find(b => b.id === state.currentBubbleId);
+  if (!bubble) return renderHome();
+
+  const root = document.getElementById('app-root');
+  const headerNav = `
+    <div class="sub-nav">
+      <button class="btn-back" onclick="renderHome()">← กลับหน้าหลัก</button>
+      ${state.currentTab !== 'challenge' ? `
+        <label class="toggle-blind">
+          <input type="checkbox" ${state.blindMode ? 'checked' : ''} onchange="toggleBlindMode()" />
+          โหมดฝึกฟังก่อนอ่าน
+        </label>` : ''}
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span style="font-size:1.8rem;">${bubble.emoji}</span>
+      <div>
+        <div style="font-size:1.3rem; font-weight:800; line-height:1.1;">${bubble.word}</div>
+        <div style="font-size:0.8rem; color:#64748b;">${bubble.thai_core}</div>
+      </div>
+    </div>
+
+    <div class="layer-tabs">
+      <button class="tab-btn ${state.currentTab === 'core' ? 'active' : ''}" onclick="switchTab('core')">1. พื้นฐาน</button>
+      <button class="tab-btn ${state.currentTab === 'situational' ? 'active' : ''}" onclick="switchTab('situational')">2. สถานการณ์</button>
+      <button class="tab-btn ${state.currentTab === 'idiomatic' ? 'active' : ''}" onclick="switchTab('idiomatic')">3. สำนวน</button>
+      <button class="tab-btn ${state.currentTab === 'challenge' ? 'active' : ''}" onclick="switchTab('challenge')">🎤 ฝึกพูด</button>
+    </div>
+  `;
+
+  if (state.currentTab === 'challenge') {
+    root.innerHTML = headerNav + renderChallengeHtml(bubble);
+    return;
   }
 
-  function makePassageKey(level, title) {
-    return `${level}:${String(title || '').trim().toLowerCase()}`;
+  const list = bubble.layers[state.currentTab];
+  const chunk = list[state.cardIndex];
+  const isMastered = state.progress.masteredIds.includes(chunk.id);
+  const shouldBlur = state.blindMode && !state.revealedText;
+  const safeText = chunk.en.replace(/'/g, "\\'");
+
+  root.innerHTML = `
+    ${headerNav}
+    <div class="chunk-card ${isMastered ? 'mastered' : ''}">
+      <div class="chunk-meta">
+        <span class="badge-sit">📍 ${chunk.situation}</span>
+        <span class="badge-reg">${chunk.register}</span>
+      </div>
+
+      <div class="audio-row">
+        <button class="btn-audio btn-play" onclick="speak('${safeText}', 1.0)">🔊 ฟังเสียงปกติ</button>
+        <button class="btn-audio btn-slow" onclick="speak('${safeText}', 0.72)">🐢 ช้าลง</button>
+      </div>
+
+      <div class="phrase-box" onclick="revealPhrase()">
+        <div class="phrase-en ${shouldBlur ? 'blurred' : ''}">${chunk.en}</div>
+        ${shouldBlur ? '<div class="tap-hint">👆 แตะเพื่อดูประโยคภาษาอังกฤษ</div>' : ''}
+      </div>
+
+      <div class="thai-box">
+        <div class="phrase-th">🇹🇭 ${chunk.th}</div>
+        <div class="nuance-th">💡 <strong>ทริคการใช้งาน:</strong> ${chunk.nuance}</div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-action btn-practice" onclick="needPractice('${safeText}')">🔄 ขอฝึกเพิ่ม</button>
+        <button class="btn-action btn-master ${isMastered ? 'done' : ''}" onclick="toggleMaster('${chunk.id}')">
+          ${isMastered ? '✅ พูดได้คล่องแล้ว' : 'พูดประโยคนี้ได้! (+10 XP)'}
+        </button>
+      </div>
+    </div>
+
+    <div class="card-nav">
+      <button class="btn-nav" onclick="navCard(-1)" ${state.cardIndex === 0 ? 'disabled' : ''}>← ก่อนหน้า</button>
+      <span style="font-size:0.8rem; font-weight:700; color:#64748b;">${state.cardIndex + 1} / ${list.length}</span>
+      <button class="btn-nav" onclick="navCard(1)" ${state.cardIndex === list.length - 1 ? 'disabled' : ''}>ถัดไป →</button>
+    </div>
+  `;
+}
+
+// --- Output Bridge: Speaking Challenge ---
+function renderChallengeHtml(bubble) {
+  const ch = bubble.challenge;
+  const done = state.progress.completedChallenges.includes(bubble.id);
+  const safeSample = ch.sample_en.replace(/'/g, "\\'");
+
+  return `
+    <div class="challenge-box">
+      <div class="chunk-meta">
+        <span class="badge-sit">🎯 ด่านทดสอบการพูด</span>
+        <span class="badge-reg">${done ? '✅ ผ่านแล้ว' : '+25 XP'}</span>
+      </div>
+
+      <div style="font-size:0.95rem; font-weight:700; line-height:1.5;">${ch.prompt_th}</div>
+      <div style="font-size:0.82rem; color:#64748b;">${ch.prompt_en}</div>
+
+      <button class="btn-mic" id="mic-btn" onclick="startSpeakingCheck('${bubble.id}')">
+        🎤 แตะแล้วพูดเป็นภาษาอังกฤษ
+      </button>
+
+      <div class="transcript-box" id="transcript-box">
+        คำที่คุณพูดจะปรากฏที่นี่...
+      </div>
+
+      <button class="btn-action btn-practice" onclick="revealSample()">
+        👀 ดูตัวอย่างประโยคเจ้าของภาษา
+      </button>
+
+      ${state.revealedSample ? `
+        <div class="nuance-th" style="background:#eef2ff; color:#1e1b4b;">
+          <strong>ตัวอย่าง:</strong> "${ch.sample_en}"
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button class="btn-nav" onclick="speak('${safeSample}', 0.95)">🔊 ฟังตัวอย่าง</button>
+            ${!done ? `<button class="btn-nav" style="background:#10b981; color:#fff; border:none;" onclick="completeChallenge('${bubble.id}')">✅ ฉันลองพูดแล้ว (+25 XP)</button>` : ''}
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+window.revealSample = function() {
+  state.revealedSample = true;
+  renderBubbleView();
+};
+
+window.completeChallenge = function(bubbleId) {
+  if (!state.progress.completedChallenges.includes(bubbleId)) {
+    state.progress.completedChallenges.push(bubbleId);
+    state.progress.xp += 25;
+    saveProgress();
+    showToast('🔥 ผ่านด่านพูดแล้ว! +25 XP');
+  }
+  renderBubbleView();
+};
+
+window.startSpeakingCheck = function(bubbleId) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const box = document.getElementById('transcript-box');
+  const btn = document.getElementById('mic-btn');
+
+  if (!SpeechRecognition) {
+    box.innerHTML = 'เบราว์เซอร์นี้ไม่รองรับไมค์อัตโนมัติ ให้กด <strong>"ดูตัวอย่างประโยค"</strong> แล้วฝึกพูดออกเสียงด้วยตัวเองได้เลย';
+    return;
   }
 
-  function shuffleArray(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
+  const bubble = state.db.find(b => b.id === bubbleId);
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, ch => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
-  }
+  btn.classList.add('listening');
+  btn.textContent = '🔴 กำลังฟัง... พูดได้เลย!';
+  box.textContent = 'Listening...';
 
-  // =========================================================================
-  // 1. GOOGLE AUTH & DATA SERVICE
-  // =========================================================================
-  const AuthService = {
-    client: null,
-    user: null,
+  recognition.onresult = (event) => {
+    const spoken = event.results[0][0].transcript;
+    const hit = bubble.challenge.keywords.some(k => spoken.toLowerCase().includes(k));
+    box.innerHTML = `<strong>คุณพูดว่า:</strong> "${spoken}"<br/>` +
+      (hit
+        ? `<span style="color:#059669; font-weight:700;">✨ เยี่ยมมาก! คุณใช้คำเป้าหมายได้ถูกต้อง</span>`
+        : `<span style="color:#d97706;">ลองพยายามใส่คำว่า "${bubble.word}" ในประโยคดูนะ</span>`);
 
-    async init() {
-      if (SUPABASE_CONFIG.enabled && window.supabase) {
-        this.client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-        const { data } = await this.client.auth.getSession();
-        this.user = data?.session?.user || null;
-        this.client.auth.onAuthStateChange((_event, session) => {
-          this.user = session?.user || null;
-          renderAuthUI();
-        });
-      }
-      renderAuthUI();
-    },
-
-    async toggleGoogleAuth() {
-      if (!this.client) {
-        alert('Add your Supabase URL & anonKey in SUPABASE_CONFIG and uncomment the Supabase script in index.html to enable Google Sign-In.');
-        return;
-      }
-      if (this.user) {
-        await this.client.auth.signOut();
-      } else {
-        await this.client.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: window.location.origin }
-        });
-      }
-    }
+    if (hit) completeChallenge(bubbleId);
   };
 
-  const DataService = {
-    manifest: {},
-    cache: new Map(),
-
-    async loadManifest() {
-      try {
-        const res = await fetch('./db/manifest.json');
-        if (!res.ok) throw new Error('Missing db/manifest.json');
-        this.manifest = await res.json();
-      } catch (err) {
-        console.error('Manifest load error:', err);
-        this.manifest = {};
-      }
-    },
-
-    async loadLevel(level) {
-      if (this.cache.has(level)) return this.cache.get(level);
-
-      const files = this.manifest[level] || [];
-      if (files.length === 0) {
-        this.cache.set(level, []);
-        return [];
-      }
-
-      const arrays = await Promise.all(
-        files.map(async file => {
-          try {
-            const res = await fetch(`./db/${level}/${file}`);
-            if (!res.ok) return [];
-            const text = await res.text();
-            return text
-              .split('\n')
-              .map(l => l.trim())
-              .filter(Boolean)
-              .map(line => JSON.parse(line));
-          } catch {
-            return [];
-          }
-        })
-      );
-
-      const map = new Map();
-      arrays.flat().forEach(p => {
-        if (!p?.title || !p?.text || !p?.question || !Array.isArray(p?.options) || !p?.answer) return;
-        const key = makePassageKey(level, p.title);
-        if (!map.has(key)) {
-          map.set(key, { ...p, key, level });
-        }
-      });
-
-      const list = Array.from(map.values());
-      this.cache.set(level, list);
-      return list;
-    },
-
-    loadProfile() {
-      const defaults = {
-        tierIndex: 0,
-        firstTryStreak: 0,
-        failStreak: 0,
-        streak: 0,
-        bestStreak: 0,
-        clearedKeys: [],
-        totalPlayed: 0,
-        firstTryWins: 0
-      };
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaults, ...JSON.parse(raw) } : defaults;
-      } catch {
-        return defaults;
-      }
-    },
-
-    saveProfile(profile) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    }
+  recognition.onerror = () => {
+    box.textContent = 'ไม่ได้ยินเสียง หรือยังไม่ได้อนุญาตไมโครโฟน ลองใหม่อีกครั้งนะ';
   };
 
-  // =========================================================================
-  // 2. AAA FX ENGINE (Particles, Screen Shake, CoD Vignette)
-  // =========================================================================
-  const appShell = document.getElementById('appShell');
-  const fxCanvas = document.getElementById('fxCanvas');
-  const fxCtx = fxCanvas.getContext('2d');
-  const vignette = document.getElementById('vignetteOverlay');
-  let particles = [];
-  let fxRaf = null;
+  recognition.onend = () => {
+    btn.classList.remove('listening');
+    btn.textContent = '🎤 แตะแล้วพูดเป็นภาษาอังกฤษ';
+  };
 
-  function resizeFx() {
-    const r = appShell.getBoundingClientRect();
-    fxCanvas.width = r.width;
-    fxCanvas.height = r.height;
-  }
+  recognition.start();
+};
 
-  function launchBurst(type) {
-    resizeFx();
-    const cx = fxCanvas.width / 2;
-    const cy = fxCanvas.height * 0.45;
-    const palette =
-      type === 'win'
-        ? ['#00e676', '#f5b700', '#00e5ff', '#ffffff']
-        : ['#ff2a4b', '#ff6b81', '#f5b700'];
-    const count = type === 'win' ? 65 : 30;
-
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 3 + Math.random() * 6.5;
-      particles.push({
-        x: cx + (Math.random() - 0.5) * 40,
-        y: cy + (Math.random() - 0.5) * 30,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2.5,
-        gravity: 0.16,
-        life: 1,
-        decay: 0.015 + Math.random() * 0.015,
-        size: 3 + Math.random() * 4.5,
-        color: palette[i % palette.length]
-      });
-    }
-    if (!fxRaf) animateFx();
-  }
-
-  function animateFx() {
-    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += p.gravity;
-      p.life -= p.decay;
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
-      fxCtx.save();
-      fxCtx.globalAlpha = p.life;
-      fxCtx.shadowBlur = 10;
-      fxCtx.shadowColor = p.color;
-      fxCtx.fillStyle = p.color;
-      fxCtx.beginPath();
-      fxCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-      fxCtx.fill();
-      fxCtx.restore();
-    }
-    if (particles.length > 0) fxRaf = requestAnimationFrame(animateFx);
-    else fxRaf = null;
-  }
-
-  function triggerShake() {
-    appShell.classList.remove('shake');
-    void appShell.offsetWidth;
-    appShell.classList.add('shake');
-  }
-
-  function triggerRimFlash(kind) {
-    vignette.className = 'vignette-overlay';
-    void vignette.offsetWidth;
-    vignette.classList.add(kind === 'correct' ? 'hit-correct' : 'hit-wrong');
-  }
-
-  function clearVignette() {
-    vignette.className = 'vignette-overlay';
-  }
-
-  // =========================================================================
-  // 3. ADAPTIVE ENGINE (2x 1st-Try Wins -> Promote | 2x Eliminated -> Demote)
-  // =========================================================================
-  function evaluateAdaptive(profile, outcome) {
-    let msg = '';
-
-    if (outcome === 'first_try') {
-      profile.firstTryStreak++;
-      profile.failStreak = 0;
-      profile.firstTryWins++;
-      profile.streak++;
-      if (profile.streak > profile.bestStreak) profile.bestStreak = profile.streak;
-
-      if (profile.firstTryStreak >= 2 && profile.tierIndex < TIERS.length - 1) {
-        profile.tierIndex++;
-        profile.firstTryStreak = 0;
-        msg = `LEVEL UP! Welcome to the ${TIERS[profile.tierIndex].prize} Tier!`;
-      } else if (profile.tierIndex < TIERS.length - 1) {
-        msg = `1 more first-try clear to unlock ${TIERS[profile.tierIndex + 1].prize}!`;
-      } else {
-        msg = `Champion speed! You're dominating the $1,000,000 Tier.`;
-      }
-    } else if (outcome === 'second_try') {
-      profile.firstTryStreak = 0;
-      profile.failStreak = 0;
-      profile.streak++;
-      if (profile.streak > profile.bestStreak) profile.bestStreak = profile.streak;
-      msg = `Clutch save! Clear on Attempt 1 to climb higher.`;
-    } else {
-      profile.firstTryStreak = 0;
-      profile.failStreak++;
-      profile.streak = 0;
-
-      if (profile.failStreak >= 2 && profile.tierIndex > 0) {
-        profile.tierIndex--;
-        profile.failStreak = 0;
-        msg = `Dropped to ${TIERS[profile.tierIndex].prize} Tier to rebuild momentum.`;
-      } else {
-        msg = `Streak reset. Read sharp on the next one!`;
-      }
-    }
-
-    return msg;
-  }
-
-  // =========================================================================
-  // 4. READING SPRINT COUNTDOWN & GAME LOOP
-  // =========================================================================
-  let profile = DataService.loadProfile();
-  let currentPassage = null;
-  let shuffledOptions = [];
-  let timerId = null;
-  let timeLeft = 0;
-  let totalReadSec = 30;
-  let attemptsLeft = MAX_ATTEMPTS;
-  let phase = 'reading'; // 'reading' | 'question' | 'result'
-
-  const arena = document.getElementById('arena');
-  const dock = document.getElementById('dock');
-  const timerFill = document.getElementById('timerFill');
-  const statsModal = document.getElementById('statsModal');
-
-  function stopCountdown() {
-    if (timerId) {
-      clearInterval(timerId);
-      timerId = null;
-    }
-  }
-
-  function renderAuthUI() {
-    const label = document.getElementById('authUserLabel');
-    const sub = document.getElementById('authSubLabel');
-    const btn = document.getElementById('googleAuthBtn');
-    if (AuthService.user) {
-      label.textContent = AuthService.user.email || 'Signed In';
-      sub.textContent = 'Google account connected';
-      btn.textContent = 'Sign Out';
-    } else {
-      label.textContent = 'Guest Challenger';
-      sub.textContent = 'Local progress only';
-      btn.textContent = 'Sign in with Google';
-    }
-  }
-
-  function renderHud() {
-    const tier = TIERS[profile.tierIndex];
-    document.getElementById('hudTier').textContent = `${tier.prize} • ${tier.level.toUpperCase()}`;
-    document.getElementById('hudStreak').textContent = `🔥 ${profile.streak}`;
-
-    document.getElementById('ladderBar').innerHTML = TIERS.map((t, idx) => {
-      const cls = idx < profile.tierIndex ? 'passed' : idx === profile.tierIndex ? 'active' : '';
-      return `<div class="ladder-step ${cls}">${t.short}</div>`;
-    }).join('');
-  }
-
-  async function loadNextChallenge() {
-    stopCountdown();
-    clearVignette();
-
-    const targetTier = TIERS[profile.tierIndex];
-    let pool = await DataService.loadLevel(targetTier.level);
-
-    if (pool.length === 0) {
-      for (const t of TIERS) {
-        const alt = await DataService.loadLevel(t.level);
-        if (alt.length > 0) {
-          pool = alt;
-          break;
-        }
-      }
-    }
-
-    if (pool.length === 0) {
-      renderHud();
-      timerFill.style.width = '0%';
-      arena.innerHTML = `
-        <div class="empty-state">
-          No challenges found.<br/>
-          Add passages to <code>db/a1/a1_batch001.jsonl</code> and register it in <code>db/manifest.json</code>.
-        </div>`;
-      dock.innerHTML = '';
-      return;
-    }
-
-    const clearedSet = new Set(profile.clearedKeys);
-    const fresh = pool.filter(p => !clearedSet.has(p.key));
-    const candidates = fresh.length > 0 ? fresh : pool;
-    const filtered = candidates.length > 1 && currentPassage
-      ? candidates.filter(p => p.key !== currentPassage.key)
-      : candidates;
-
-    startReadingSprint(filtered[0]);
-  }
-
-  function startReadingSprint(passage) {
-    stopCountdown();
-    clearVignette();
-
-    currentPassage = passage;
-    shuffledOptions = shuffleArray(passage.options);
-    attemptsLeft = MAX_ATTEMPTS;
-    phase = 'reading';
-
-    const tierObj = TIERS.find(t => t.level === passage.level) || TIERS[0];
-    totalReadSec = tierObj.readSec;
-    timeLeft = totalReadSec;
-
-    renderHud();
-    renderReadingPhase();
-
-    timerId = setInterval(() => {
-      timeLeft--;
-      updateCountdownUI();
-      if (timeLeft <= 0) {
-        triggerBlackout();
-      }
-    }, 1000);
-  }
-
-  function updateCountdownUI() {
-    const pct = Math.max(0, (timeLeft / totalReadSec) * 100);
-    const isCritical = timeLeft <= CRITICAL_SEC && timeLeft > 0;
-
-    timerFill.style.width = `${pct}%`;
-    timerFill.classList.toggle('critical', isCritical);
-
-    const numEl = document.getElementById('countdownNum');
-    if (numEl) {
-      numEl.textContent = `${timeLeft}s`;
-      numEl.classList.toggle('critical', isCritical);
-    }
-
-    vignette.classList.toggle('cod-critical', isCritical);
-  }
-
-  function renderReadingPhase() {
-    arena.innerHTML = `
-      <div class="sprint-header">
-        <div class="passage-title">${escapeHtml(currentPassage.title)}</div>
-        <div class="countdown-num" id="countdownNum">${timeLeft}s</div>
-      </div>
-      <div class="passage-card">${escapeHtml(currentPassage.text)}</div>
-    `;
-
-    dock.innerHTML = `
-      <button class="btn-primary ready-btn" id="btnReady">I'M READY</button>
-    `;
-
-    updateCountdownUI();
-    document.getElementById('btnReady').addEventListener('click', triggerBlackout);
-  }
-
-  function triggerBlackout() {
-    if (phase !== 'reading') return;
-    stopCountdown();
-    clearVignette();
-    phase = 'question';
-    timerFill.style.width = '0%';
-    timerFill.classList.remove('critical');
-
-    renderQuestionPhase();
-  }
-
-  function renderQuestionPhase() {
-    arena.innerHTML = `
-      <div class="blackout-badge">TEXT LOCKED • ANSWER FROM MEMORY</div>
-      <div class="attempts-row" id="attemptsRow">
-        <span class="life-dot" id="life1">ATTEMPT 1</span>
-        <span class="life-dot" id="life2">ATTEMPT 2</span>
-      </div>
-      <div class="question-card">${escapeHtml(currentPassage.question)}</div>
-      <div class="options-list" id="optionsList">
-        ${shuffledOptions
-          .map(
-            (opt, i) => `
-          <button type="button" class="opt-btn" data-index="${i}" data-opt="${escapeHtml(opt)}">
-            ${escapeHtml(opt)}
-          </button>`
-          )
-          .join('')}
-      </div>
-    `;
-
-    dock.innerHTML = '';
-
-    arena.querySelectorAll('.opt-btn').forEach(btn => {
-      btn.addEventListener('click', () => handleAnswer(btn));
-    });
-  }
-
-  function handleAnswer(btn) {
-    if (phase !== 'question' || btn.disabled) return;
-
-    const chosen = btn.dataset.opt;
-    const isCorrect = chosen === currentPassage.answer;
-
-    if (isCorrect) {
-      phase = 'result';
-      const outcome = attemptsLeft === MAX_ATTEMPTS ? 'first_try' : 'second_try';
-      btn.classList.add('correct');
-      arena.querySelectorAll('.opt-btn').forEach(b => {
-        b.disabled = true;
-        if (b !== btn) b.classList.add('dim');
-      });
-
-      profile.totalPlayed++;
-      if (!profile.clearedKeys.includes(currentPassage.key)) {
-        profile.clearedKeys.push(currentPassage.key);
-      }
-
-      const msg = evaluateAdaptive(profile, outcome);
-      DataService.saveProfile(profile);
-
-      triggerRimFlash('correct');
-      launchBurst('win');
-      renderHud();
-      showResultBanner('win', outcome === 'first_try' ? 'CHALLENGE CLEARED!' : 'SURVIVED!', msg);
-    } else {
-      attemptsLeft--;
-      btn.disabled = true;
-      btn.classList.add('wrong');
-      triggerRimFlash('wrong');
-      triggerShake();
-
-      if (attemptsLeft > 0) {
-        const life1 = document.getElementById('life1');
-        if (life1) life1.classList.add('lost');
-        const badge = arena.querySelector('.blackout-badge');
-        if (badge) badge.textContent = 'FINAL CHANCE • 1 ATTEMPT LEFT';
-      } else {
-        phase = 'result';
-        const life2 = document.getElementById('life2');
-        if (life2) life2.classList.add('lost');
-
-        arena.querySelectorAll('.opt-btn').forEach(b => {
-          b.disabled = true;
-          if (b.dataset.opt === currentPassage.answer) b.classList.add('correct');
-          else if (b !== btn) b.classList.add('dim');
-        });
-
-        profile.totalPlayed++;
-        const msg = evaluateAdaptive(profile, 'eliminated');
-        DataService.saveProfile(profile);
-
-        launchBurst('wrong');
-        renderHud();
-        showResultBanner('eliminated', 'ELIMINATED', msg);
-      }
-    }
-  }
-
-  function showResultBanner(type, headline, subtext) {
-    const banner = document.createElement('div');
-    banner.className = `result-banner ${type}`;
-    banner.innerHTML = `<h3>${escapeHtml(headline)}</h3><p>${escapeHtml(subtext)}</p>`;
-    arena.prepend(banner);
-    arena.scrollTop = 0;
-
-    dock.innerHTML = `
-      <button class="btn-primary" id="btnNextChallenge">Next Challenge</button>
-    `;
-    document.getElementById('btnNextChallenge').addEventListener('click', loadNextChallenge);
-  }
-
-  // =========================================================================
-  // 5. PROFILE MODAL & BOOT
-  // =========================================================================
-  document.getElementById('statsBtn').addEventListener('click', () => {
-    const acc = profile.totalPlayed ? Math.round((profile.firstTryWins / profile.totalPlayed) * 100) : 0;
-    document.getElementById('statTier').textContent = TIERS[profile.tierIndex].prize;
-    document.getElementById('statCleared').textContent = profile.clearedKeys.length;
-    document.getElementById('statAcc').textContent = `${acc}%`;
-    document.getElementById('statBestStreak').textContent = `🔥 ${profile.bestStreak}`;
-    statsModal.classList.add('open');
-  });
-
-  document.getElementById('closeStatsBtn').addEventListener('click', () => statsModal.classList.remove('open'));
-  statsModal.addEventListener('click', e => {
-    if (e.target === statsModal) statsModal.classList.remove('open');
-  });
-
-  document.getElementById('googleAuthBtn').addEventListener('click', () => AuthService.toggleGoogleAuth());
-
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    if (confirm('Reset all challenge progress?')) {
-      stopCountdown();
-      localStorage.removeItem(STORAGE_KEY);
-      profile = DataService.loadProfile();
-      statsModal.classList.remove('open');
-      loadNextChallenge();
-    }
-  });
-
-  async function init() {
-    initAntiCopy();
-    resizeFx();
-    window.addEventListener('resize', resizeFx);
-    await AuthService.init();
-    await DataService.loadManifest();
-    await loadNextChallenge();
-  }
-
-  init();
-})();
+init();
