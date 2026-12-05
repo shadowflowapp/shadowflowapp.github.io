@@ -1,40 +1,43 @@
 /**
- * MATH DOOM: 60s Slayer MVP
- * Core Engine: Adaptive Learning (ZPD Elo), 60s Countdown, WebAudio SFX,
- * Supabase Auth Template, and Free/Paid Tier Gating.
+ * MATH DOOM // 60 วิ พิชิตคณิต
+ * ระบบปรับระดับความยากอัตโนมัติ (ZPD + ความรู้สะสม) นับถอยหลัง 60 วินาที
+ * รองรับ Supabase Auth Template และแพ็กเกจแบบตลอดชีพ (ติดต่อชำระผ่าน QR พร้อมเพย์)
  */
 
-// ============================================================================
-// 1. SUPABASE CONFIGURATION TEMPLATE
-// ============================================================================
 const SUPABASE_CONFIG = {
   URL: 'https://YOUR_PROJECT_ID.supabase.co',
   ANON_KEY: 'YOUR_PUBLIC_ANON_KEY',
-  USE_LIVE_SUPABASE: false // Flip to true after adding real credentials & uncommenting SDK in index.html
+  USE_LIVE_SUPABASE: false
+};
+
+const DEV_PAYMENT_CONTACT = {
+  lineId: '@mathdoom.dev',
+  promptPayId: '08X-XXX-XXXX',
+  lifetimePriceThb: 299
 };
 
 class AuthAndTierService {
   constructor() {
     this.supabase = null;
     this.user = null;
-    this.isPro = false;
+    this.isLifetime = false;
     this.dailySolved = 0;
     this.FREE_DAILY_LIMIT = 10;
 
     if (SUPABASE_CONFIG.USE_LIVE_SUPABASE && window.supabase) {
       this.supabase = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
     }
-    this.loadLocalSession();
+    this.loadSession();
   }
 
-  loadLocalSession() {
-    const saved = localStorage.getItem('math_doom_user');
-    const savedPro = localStorage.getItem('math_doom_is_pro');
+  loadSession() {
+    const savedUser = localStorage.getItem('math_doom_user');
+    const savedLifetime = localStorage.getItem('math_doom_lifetime');
     const savedQuota = localStorage.getItem('math_doom_daily_quota');
     const today = new Date().toDateString();
 
-    if (saved) this.user = JSON.parse(saved);
-    if (savedPro === 'true') this.isPro = true;
+    if (savedUser) this.user = JSON.parse(savedUser);
+    if (savedLifetime === 'true') this.isLifetime = true;
 
     if (savedQuota) {
       const parsed = JSON.parse(savedQuota);
@@ -50,7 +53,6 @@ class AuthAndTierService {
   }
 
   async signInWithGoogle() {
-    // LIVE SUPABASE OAUTH FLOW:
     if (this.supabase) {
       const { data, error } = await this.supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -60,12 +62,11 @@ class AuthAndTierService {
       return data;
     }
 
-    // MOCK OAUTH FLOW FOR GITHUB STATIC MVP:
     this.user = {
-      id: 'usr_thai_slayer_01',
-      email: 'slayer.bkk@gmail.com',
-      name: 'Slayer นักล่าคณิต',
-      avatar: 'SL'
+      id: 'usr_thai_01',
+      name: 'ผู้เล่นคณิตศาสตร์',
+      email: 'student.th@gmail.com',
+      avatar: 'มธ'
     };
     localStorage.setItem('math_doom_user', JSON.stringify(this.user));
     return this.user;
@@ -79,14 +80,14 @@ class AuthAndTierService {
     localStorage.removeItem('math_doom_user');
   }
 
-  toggleProTier() {
-    this.isPro = !this.isPro;
-    localStorage.setItem('math_doom_is_pro', String(this.isPro));
-    return this.isPro;
+  toggleLifetimeTier() {
+    this.isLifetime = !this.isLifetime;
+    localStorage.setItem('math_doom_lifetime', String(this.isLifetime));
+    return this.isLifetime;
   }
 
   canPlayNextQuestion() {
-    if (this.isPro) return true;
+    if (this.isLifetime) return true;
     return this.dailySolved < this.FREE_DAILY_LIMIT;
   }
 
@@ -95,27 +96,19 @@ class AuthAndTierService {
     this.saveQuota();
   }
 
-  // Template method to sync user progress to Supabase `profiles` table
   async syncProgressToCloud(stats) {
     if (!this.supabase || !this.user) return;
-    /*
-      Expected Supabase Table: `profiles`
-      Columns: id (uuid), elo (int), xp (int), is_pro (bool), topic_mastery (jsonb)
-    */
     await this.supabase.from('profiles').upsert({
       id: this.user.id,
       elo: stats.elo,
       xp: stats.xp,
-      is_pro: this.isPro,
+      is_lifetime: this.isLifetime,
       topic_mastery: stats.topicMastery,
       updated_at: new Date().toISOString()
     });
   }
 }
 
-// ============================================================================
-// 2. RETRO DOOM WEB AUDIO SYNTHESIZER (No external MP3 files needed)
-// ============================================================================
 class DoomAudioEngine {
   constructor() {
     this.enabled = true;
@@ -132,7 +125,7 @@ class DoomAudioEngine {
     }
   }
 
-  playTone(freq, type, duration, gainVal = 0.15, slideTo = null) {
+  playTone(freq, type, duration, gainVal = 0.14, slideTo = null) {
     if (!this.enabled) return;
     this.init();
     const now = this.ctx.currentTime;
@@ -154,24 +147,20 @@ class DoomAudioEngine {
     osc.stop(now + duration);
   }
 
-  playShotgunHit() {
-    this.playTone(180, 'sawtooth', 0.18, 0.25, 45);
-    setTimeout(() => this.playTone(523.25, 'square', 0.12, 0.15), 70);
-    setTimeout(() => this.playTone(659.25, 'square', 0.2, 0.15), 150);
+  playCorrect() {
+    this.playTone(190, 'sawtooth', 0.14, 0.2, 50);
+    setTimeout(() => this.playTone(587.33, 'square', 0.14, 0.12), 65);
   }
 
-  playDamage() {
-    this.playTone(110, 'sawtooth', 0.35, 0.28, 38);
+  playWrong() {
+    this.playTone(115, 'sawtooth', 0.3, 0.22, 42);
   }
 
   playHeartbeat(critical = false) {
-    this.playTone(critical ? 75 : 58, 'sine', 0.12, critical ? 0.28 : 0.18, 32);
+    this.playTone(critical ? 76 : 58, 'sine', 0.11, critical ? 0.25 : 0.16, 34);
   }
 }
 
-// ============================================================================
-// 3. ADAPTIVE LEARNING ALGORITHM (ZPD + CUMULATIVE PREREQUISITE ENGINE)
-// ============================================================================
 class AdaptiveMathEngine {
   constructor(questions) {
     this.questions = questions;
@@ -180,7 +169,7 @@ class AdaptiveMathEngine {
   }
 
   loadState() {
-    const raw = localStorage.getItem('math_doom_adaptive_state');
+    const raw = localStorage.getItem('math_doom_state_th');
     if (raw) return JSON.parse(raw);
     return {
       elo: 250,
@@ -190,65 +179,49 @@ class AdaptiveMathEngine {
       totalAnswered: 0,
       totalCorrect: 0,
       topicMastery: {
-        Arithmetic: 250,
-        Algebra: 250,
-        Geometry: 250,
-        Probability: 250,
-        Functions: 250,
-        Calculus: 250
+        'เลขคณิต': 250,
+        'พีชคณิต': 250,
+        'เรขาคณิต': 250,
+        'ความน่าจะเป็น': 250,
+        'ฟังก์ชัน': 250,
+        'แคลคูลัส': 250
       }
     };
   }
 
   saveState() {
-    localStorage.setItem('math_doom_adaptive_state', JSON.stringify(this.state));
+    localStorage.setItem('math_doom_state_th', JSON.stringify(this.state));
   }
 
   getRankTitle() {
     const e = this.state.elo;
-    if (e < 250) return 'RECRUIT (พลทหาร)';
-    if (e < 400) return 'MARINE (นาวิกโยธิน)';
-    if (e < 580) return 'SERGEANT (จ่าสิบเอก)';
-    if (e < 780) return 'COMMANDO (หน่วยรบพิเศษ)';
-    return 'DOOM SLAYER (เทพคณิต)';
+    if (e < 250) return 'พลทหาร';
+    if (e < 400) return 'จ่าสิบตรี';
+    if (e < 580) return 'จ่าสิบเอก';
+    if (e < 780) return 'ผู้กอง';
+    return 'จอมยุทธ์เลข';
   }
 
-  /**
-   * Selects the next question in the user's Zone of Proximal Development (ZPD):
-   * - Targets slightly harder than user's current Elo (+20 to +65 Elo)
-   * - Respects Free Tier difficulty ceiling (Elo <= 600) unless Pro
-   * - Avoids repeating recently solved questions
-   */
-  selectNextQuestion(isPro, mode = 'adaptive') {
-    let pool = this.questions.filter(q => isPro || !q.pro_only);
-
-    if (mode === 'hell' && isPro) {
-      pool = pool.filter(q => q.difficulty >= 600);
-    }
-
+  selectNextQuestion(isLifetime) {
+    const pool = this.questions.filter(q => isLifetime || !q.pro_only);
     let unseen = pool.filter(q => !this.seenIds.has(q.id));
     if (unseen.length === 0) {
       this.seenIds.clear();
       unseen = pool;
     }
 
-    // Target slightly harder than current user Elo (+35 sweet spot)
-    const targetElo = mode === 'hell'
-      ? Math.max(this.state.elo + 80, 650)
-      : this.state.elo + 35;
+    // คัดโจทย์ที่ยากกว่าระดับปัจจุบันเล็กน้อย (+35) เพื่อผลักดันทักษะแบบต่อเนื่อง
+    const targetElo = this.state.elo + 35;
 
-    // Score each candidate by closeness to ZPD target + cumulative prerequisite check
     const scored = unseen.map(q => {
       const dist = Math.abs(q.difficulty - targetElo);
-      // Slight bonus if question is harder than user rather than easier
-      const zpdBias = q.difficulty >= this.state.elo ? -15 : 25;
-      // Check if user has mastered prerequisite topic
+      const harderBonus = q.difficulty >= this.state.elo ? -15 : 20;
       const prereqSkill = q.prereq ? (this.state.topicMastery[q.prereq] || 250) : 999;
       const prereqPenalty = prereqSkill < (q.difficulty - 120) ? 120 : 0;
 
       return {
         question: q,
-        score: dist + zpdBias + prereqPenalty + (Math.random() * 25)
+        score: dist + harderBonus + prereqPenalty + (Math.random() * 25)
       };
     });
 
@@ -258,13 +231,8 @@ class AdaptiveMathEngine {
     return chosen;
   }
 
-  /**
-   * Updates Elo, Topic Mastery, XP, Streak, and Health after an answer
-   */
-  recordOutcome(question, isCorrect, timeLeftSec, mode = 'adaptive') {
+  recordOutcome(question, isCorrect, timeLeftSec) {
     this.state.totalAnswered++;
-
-    // Expected probability of success (Elo formula)
     const expected = 1 / (1 + Math.pow(10, (question.difficulty - this.state.elo) / 400));
     const kFactor = 36;
 
@@ -272,15 +240,13 @@ class AdaptiveMathEngine {
       this.state.totalCorrect++;
       this.state.streak++;
 
-      // Speed bonus: faster solve within 60s yields higher Elo & XP
-      const speedMultiplier = 1 + (timeLeftSec / 60) * 0.4;
-      const eloGain = Math.max(12, Math.round(kFactor * (1 - expected) * speedMultiplier));
-      const modeMult = mode === 'hell' ? 2 : 1;
-      const xpGain = Math.round((50 + timeLeftSec * 2 + this.state.streak * 10) * modeMult);
+      const speedMult = 1 + (timeLeftSec / 60) * 0.4;
+      const eloGain = Math.max(12, Math.round(kFactor * (1 - expected) * speedMult));
+      const xpGain = Math.round(50 + timeLeftSec * 2 + this.state.streak * 10);
 
       this.state.elo = Math.min(1200, this.state.elo + eloGain);
       this.state.xp += xpGain;
-      this.state.hp = Math.min(100, this.state.hp + 5); // Small siphon heal on kill
+      this.state.hp = Math.min(100, this.state.hp + 5);
 
       const currTopic = this.state.topicMastery[question.topic] || 250;
       this.state.topicMastery[question.topic] = Math.min(1200, currTopic + eloGain);
@@ -288,7 +254,6 @@ class AdaptiveMathEngine {
       this.saveState();
       return { eloDelta: eloGain, xpDelta: xpGain };
     } else {
-      // Wrong or Timeout: drop Elo slightly so adaptive engine steps back to reinforce basics
       this.state.streak = 0;
       const eloLoss = Math.max(10, Math.round(kFactor * expected * 0.85));
       this.state.elo = Math.max(100, this.state.elo - eloLoss);
@@ -309,16 +274,12 @@ class AdaptiveMathEngine {
   }
 }
 
-// ============================================================================
-// 4. UI CONTROLLER & 60-SECOND TIMER LOOP
-// ============================================================================
 class MathDoomApp {
   constructor() {
     this.auth = new AuthAndTierService();
     this.audio = new DoomAudioEngine();
     this.engine = null;
 
-    this.mode = 'adaptive';
     this.currentQuestion = null;
     this.timerInterval = null;
     this.timeLeft = 60.0;
@@ -329,9 +290,12 @@ class MathDoomApp {
   }
 
   async init() {
+    document.getElementById('dev-contact-line').textContent = DEV_PAYMENT_CONTACT.lineId;
+    document.getElementById('dev-promptpay-id').textContent = DEV_PAYMENT_CONTACT.promptPayId;
+
     const questions = await this.loadDatabase();
     this.engine = new AdaptiveMathEngine(questions);
-    document.getElementById('db-count-badge').textContent = `DB: ${questions.length} TARGETS`;
+    document.getElementById('db-count-badge').textContent = `${questions.length} ข้อ`;
 
     this.bindEvents();
     this.renderHUD();
@@ -340,9 +304,8 @@ class MathDoomApp {
 
   async loadDatabase() {
     try {
-      // Fetch JSONL file from GitHub / static host
       const res = await fetch('db.jsonl');
-      if (!res.ok) throw new Error('Failed to load db.jsonl');
+      if (!res.ok) throw new Error('โหลด db.jsonl ไม่สำเร็จ');
       const text = await res.text();
       return text
         .split('\n')
@@ -350,37 +313,28 @@ class MathDoomApp {
         .filter(Boolean)
         .map(line => JSON.parse(line));
     } catch (err) {
-      console.warn('Fallback inline DB active:', err);
+      console.warn('ใช้ข้อมูลสำรอง:', err);
       return [
         {
           id: 'Q001',
-          topic: 'Arithmetic',
+          topic: 'เลขคณิต',
           prereq: null,
           difficulty: 120,
           pro_only: false,
-          question_th: 'ถ้าซื้อน้ำดื่ม 3 ขวด ราคาขวดละ 14 บาท จ่ายธนบัตร 100 บาท จะได้รับเงินทอนกี่บาท?',
-          question_en: 'If you buy 3 bottles of water at 14 THB each and pay with a 100 THB bill, how much change do you get?',
+          question_th: 'ซื้อน้ำดื่ม 3 ขวด ราคาขวดละ 14 บาท จ่ายธนบัตร 100 บาท จะได้รับเงินทอนกี่บาท?',
           choices: ['42 บาท', '58 บาท', '62 บาท', '68 บาท'],
-          answer_index: 1,
-          explanation_th: '3 × 14 = 42 บาท ดังนั้นเงินทอนคือ 100 - 42 = 58 บาท'
+          answer_index: 1
         }
       ];
     }
   }
 
   bindEvents() {
-    // Start Battle
     document.getElementById('btn-start-battle').addEventListener('click', () => {
       this.audio.init();
       this.startRound();
     });
 
-    // Next Question
-    document.getElementById('btn-next-question').addEventListener('click', () => {
-      this.startRound();
-    });
-
-    // Quit Battle
     document.getElementById('btn-quit-battle').addEventListener('click', () => {
       this.stopTimer();
       this.clearDangerEffects();
@@ -388,38 +342,20 @@ class MathDoomApp {
       this.renderLobby();
     });
 
-    // Respawn
     document.getElementById('btn-respawn').addEventListener('click', () => {
       this.engine.respawn();
       this.renderHUD();
       this.startRound();
     });
 
-    // Mode Selection
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const chosen = btn.dataset.mode;
-        if (chosen === 'hell' && !this.auth.isPro) {
-          this.openModal('modal-tier');
-          return;
-        }
-        this.mode = chosen;
-        document.querySelectorAll('.mode-btn').forEach(b => {
-          b.classList.remove('border-amber-500', 'bg-red-950/30');
-        });
-        btn.classList.add('border-amber-500', 'bg-red-950/30');
-      });
-    });
-
-    // Sound Toggle
     document.getElementById('btn-sound-toggle').addEventListener('click', (e) => {
       this.audio.enabled = !this.audio.enabled;
-      e.target.textContent = `SFX: ${this.audio.enabled ? 'ON' : 'OFF'}`;
+      e.target.textContent = `เสียง: ${this.audio.enabled ? 'เปิด' : 'ปิด'}`;
     });
 
-    // Modals: Auth & Tier
     document.getElementById('btn-auth-modal').addEventListener('click', () => this.openModal('modal-auth'));
     document.getElementById('btn-tier-modal').addEventListener('click', () => this.openModal('modal-tier'));
+
     document.querySelectorAll('.close-modal').forEach(btn => {
       btn.addEventListener('click', () => {
         document.getElementById('modal-auth').classList.add('hidden');
@@ -427,7 +363,6 @@ class MathDoomApp {
       });
     });
 
-    // Google Sign In / Sign Out
     document.getElementById('btn-google-signin').addEventListener('click', async () => {
       await this.auth.signInWithGoogle();
       this.renderHUD();
@@ -440,12 +375,8 @@ class MathDoomApp {
       document.getElementById('modal-auth').classList.add('hidden');
     });
 
-    // Pro Tier Demo Toggle
     document.getElementById('btn-toggle-pro').addEventListener('click', () => {
-      const isPro = this.auth.toggleProTier();
-      document.getElementById('btn-toggle-pro').textContent = isPro
-        ? 'PRO ACTIVE (คลิกเพื่อกลับเป็น FREE)'
-        : 'ACTIVATE PRO DEMO (ทดลองใช้ PRO ฟรี)';
+      this.auth.toggleLifetimeTier();
       this.renderHUD();
       this.renderLobby();
       document.getElementById('modal-tier').classList.add('hidden');
@@ -466,39 +397,35 @@ class MathDoomApp {
 
   renderHUD() {
     const st = this.engine.state;
-    document.getElementById('hud-streak').textContent = `${st.streak}x`;
+    document.getElementById('hud-streak').textContent = `${st.streak}`;
     document.getElementById('hud-hp').textContent = `${st.hp}%`;
     document.getElementById('hud-elo').textContent = st.elo;
     document.getElementById('hud-xp').textContent = st.xp;
 
-    // Health color
     const hpEl = document.getElementById('hud-hp');
     hpEl.className = st.hp > 50
-      ? 'font-doom text-xs text-emerald-400'
+      ? 'font-doom text-[11px] text-emerald-400'
       : st.hp > 25
-        ? 'font-doom text-xs text-amber-400'
-        : 'font-doom text-xs text-red-500';
+        ? 'font-doom text-[11px] text-amber-400'
+        : 'font-doom text-[11px] text-red-500';
 
-    // Doomguy SVG expression based on HP & streak
     this.renderDoomguyAvatar(st.hp, st.streak);
 
-    // Tier Badge
     const tierBadge = document.getElementById('tier-badge-text');
     const tierBtn = document.getElementById('btn-tier-modal');
-    if (this.auth.isPro) {
-      tierBadge.textContent = '🔥 PRO';
-      tierBtn.className = 'px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded border border-amber-400 bg-amber-950/70 text-amber-300';
+    if (this.auth.isLifetime) {
+      tierBadge.textContent = 'ตลอดชีพ';
+      tierBtn.className = 'px-2.5 py-1 text-[11px] font-semibold rounded border border-amber-400 bg-amber-950/60 text-amber-300 cursor-pointer';
     } else {
-      tierBadge.textContent = 'FREE TIER';
-      tierBtn.className = 'px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded border border-zinc-600 bg-zinc-800 text-zinc-200';
+      tierBadge.textContent = 'ฟรี';
+      tierBtn.className = 'px-2.5 py-1 text-[11px] font-semibold rounded border border-zinc-700 bg-zinc-800/90 text-zinc-200 cursor-pointer';
     }
 
-    // Auth Header Button & Modal State
     const authDot = document.getElementById('auth-status-dot');
     const authLabel = document.getElementById('auth-btn-label');
     if (this.auth.user) {
       authDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-      authLabel.textContent = 'SYNCED';
+      authLabel.textContent = this.auth.user.name;
       document.getElementById('auth-logged-out-view').classList.add('hidden');
       document.getElementById('auth-logged-in-view').classList.remove('hidden');
       document.getElementById('user-display-name').textContent = this.auth.user.name;
@@ -506,7 +433,7 @@ class MathDoomApp {
       document.getElementById('user-avatar-initials').textContent = this.auth.user.avatar;
     } else {
       authDot.className = 'w-2 h-2 rounded-full bg-zinc-500';
-      authLabel.textContent = 'SIGN IN';
+      authLabel.textContent = 'เข้าสู่ระบบ';
       document.getElementById('auth-logged-out-view').classList.remove('hidden');
       document.getElementById('auth-logged-in-view').classList.add('hidden');
     }
@@ -522,22 +449,15 @@ class MathDoomApp {
         : 'M 15 30 L 29 30';
 
     document.getElementById('doomguy-frame').innerHTML = `
-      <svg viewBox="0 0 44 44" class="w-10 h-10">
-        <!-- Hair -->
+      <svg viewBox="0 0 44 44" class="w-9 h-9">
         <rect x="10" y="4" width="24" height="8" fill="#5c3a21"/>
-        <!-- Face -->
         <rect x="11" y="10" width="22" height="26" rx="2" fill="#e0a986"/>
-        <!-- Brow -->
         <path d="M 13 16 L 20 18 M 31 16 L 24 18" stroke="#3b2314" stroke-width="2.2"/>
-        <!-- Eyes -->
         <rect x="14" y="19" width="5" height="3" fill="${eyeColor}"/>
         <rect x="25" y="19" width="5" height="3" fill="${eyeColor}"/>
-        <!-- Nose -->
         <rect x="20" y="21" width="4" height="5" fill="#c48864"/>
-        <!-- Blood splatter when hurt -->
         <circle cx="15" cy="27" r="2.2" fill="#dc2626" opacity="${bloodOpacity}"/>
         <rect x="27" y="25" width="2.5" height="5" fill="#dc2626" opacity="${bloodOpacity}"/>
-        <!-- Mouth -->
         <path d="${mouthPath}" stroke="#27150c" stroke-width="2" fill="${streak >= 2 ? '#ffffff' : 'none'}"/>
       </svg>
     `;
@@ -546,26 +466,26 @@ class MathDoomApp {
   renderLobby() {
     const st = this.engine.state;
     document.getElementById('lobby-elo').textContent = st.elo;
-    document.getElementById('lobby-rank').textContent = this.engine.getRankTitle().split(' ')[0];
+    document.getElementById('lobby-rank').textContent = this.engine.getRankTitle();
 
-    const quotaText = this.auth.isPro
-      ? '∞ UNLIMITED'
+    const quotaText = this.auth.isLifetime
+      ? 'ไม่จำกัด'
       : `${Math.max(0, this.auth.FREE_DAILY_LIMIT - this.auth.dailySolved)}/${this.auth.FREE_DAILY_LIMIT}`;
     document.getElementById('lobby-quota').textContent = quotaText;
 
     const acc = st.totalAnswered > 0
       ? Math.round((st.totalCorrect / st.totalAnswered) * 100)
       : 0;
-    document.getElementById('lobby-accuracy').textContent = `ACC: ${acc}%`;
+    document.getElementById('lobby-accuracy').textContent = `แม่นยำ ${acc}%`;
 
     const topicsEl = document.getElementById('topic-bars');
     topicsEl.innerHTML = Object.entries(st.topicMastery).map(([topic, val]) => {
-      const pct = Math.min(100, Math.round(((val - 100) / 900) * 100));
+      const pct = Math.min(100, Math.max(5, Math.round(((val - 100) / 900) * 100)));
       return `
         <div>
-          <div class="flex justify-between text-[10px] mb-0.5">
-            <span class="text-zinc-300 font-semibold">${topic}</span>
-            <span class="font-mono-tech text-amber-400">Elo ${val}</span>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-zinc-300">${topic}</span>
+            <span class="font-num text-amber-400">${val}</span>
           </div>
           <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
             <div class="h-full bg-gradient-to-r from-red-600 to-amber-500" style="width: ${pct}%"></div>
@@ -576,7 +496,6 @@ class MathDoomApp {
   }
 
   startRound() {
-    // Check Free Tier Daily Limit
     if (!this.auth.canPlayNextQuestion()) {
       this.openModal('modal-tier');
       return;
@@ -592,32 +511,27 @@ class MathDoomApp {
     document.getElementById('feedback-box').classList.add('hidden');
     this.switchScreen('battle');
 
-    this.currentQuestion = this.engine.selectNextQuestion(this.auth.isPro, this.mode);
+    this.currentQuestion = this.engine.selectNextQuestion(this.auth.isLifetime);
     const q = this.currentQuestion;
 
-    // Populate Question Card
     document.getElementById('q-topic-badge').textContent = q.topic;
-    document.getElementById('q-diff-badge').textContent = `LVL ${q.difficulty}`;
-    document.getElementById('q-id-label').textContent = `TARGET #${q.id}`;
+    document.getElementById('q-diff-badge').textContent = `ระดับ ${q.difficulty}`;
+    document.getElementById('q-id-label').textContent = `#${q.id}`;
 
     const delta = q.difficulty - this.engine.state.elo;
-    document.getElementById('q-target-delta').textContent = delta >= 0
-      ? `ZPD +${delta} ELO`
-      : `REVIEW ${delta} ELO`;
+    document.getElementById('q-target-delta').textContent = delta >= 0 ? `+${delta}` : `${delta}`;
 
     document.getElementById('q-text-th').textContent = q.question_th;
-    document.getElementById('q-text-en').textContent = q.question_en || '';
-    document.getElementById('battle-streak-badge').textContent = `STREAK: ${this.engine.state.streak}x`;
+    document.getElementById('battle-streak-badge').textContent = `ต่อเนื่อง ${this.engine.state.streak}`;
 
-    // Render 4 Multiple Choice Buttons
-    const labels = ['A', 'B', 'C', 'D'];
+    const labels = ['ก', 'ข', 'ค', 'ง'];
     const choicesEl = document.getElementById('choices-container');
     choicesEl.innerHTML = q.choices.map((choiceText, idx) => `
-      <button data-idx="${idx}" class="choice-btn doom-btn w-full p-3 rounded text-left flex items-center gap-3 cursor-pointer">
-        <span class="w-6 h-6 rounded-sm bg-zinc-900 border border-zinc-600 flex items-center justify-center font-doom text-[10px] text-amber-400 shrink-0">
+      <button data-idx="${idx}" class="choice-btn w-full p-3 rounded-lg text-left flex items-center gap-3 cursor-pointer">
+        <span class="w-6 h-6 rounded bg-zinc-900 border border-zinc-700 flex items-center justify-center text-xs font-bold text-amber-400 shrink-0">
           ${labels[idx]}
         </span>
-        <span class="text-sm font-bold text-zinc-100">${choiceText}</span>
+        <span class="text-sm font-medium text-zinc-100">${choiceText}</span>
       </button>
     `).join('');
 
@@ -643,7 +557,6 @@ class MathDoomApp {
       this.timeLeft = Math.max(0, 60.0 - elapsed);
       this.updateTimerUI();
 
-      // Visual & Audio Low-Time Escalation (< 15s warning, < 5s critical)
       const chassis = document.getElementById('mobile-chassis');
       const vignette = document.getElementById('danger-vignette');
       const wholeSec = Math.ceil(this.timeLeft);
@@ -667,7 +580,7 @@ class MathDoomApp {
 
       if (this.timeLeft <= 0) {
         this.stopTimer();
-        this.handleAnswer(-1); // Timeout
+        this.handleAnswer(-1);
       }
     }, 50);
   }
@@ -693,14 +606,14 @@ class MathDoomApp {
     digits.textContent = this.timeLeft.toFixed(1);
 
     if (this.timeLeft > 25) {
-      bar.className = 'h-full bg-gradient-to-r from-emerald-500 to-lime-400';
-      digits.className = 'font-doom text-sm text-emerald-400';
+      bar.className = 'h-full bg-emerald-500';
+      digits.className = 'font-doom text-xs text-emerald-400';
     } else if (this.timeLeft > 15) {
-      bar.className = 'h-full bg-gradient-to-r from-amber-500 to-yellow-400';
-      digits.className = 'font-doom text-sm text-amber-400';
+      bar.className = 'h-full bg-amber-400';
+      digits.className = 'font-doom text-xs text-amber-400';
     } else {
-      bar.className = 'h-full bg-gradient-to-r from-red-600 to-orange-500';
-      digits.className = 'font-doom text-sm text-red-500';
+      bar.className = 'h-full bg-red-500';
+      digits.className = 'font-doom text-xs text-red-500';
     }
   }
 
@@ -712,60 +625,54 @@ class MathDoomApp {
 
     const q = this.currentQuestion;
     const isCorrect = selectedIndex === q.answer_index;
-    const result = this.engine.recordOutcome(q, isCorrect, this.timeLeft, this.mode);
+    const result = this.engine.recordOutcome(q, isCorrect, this.timeLeft);
 
-    // Highlight buttons
     document.querySelectorAll('.choice-btn').forEach(btn => {
       btn.disabled = true;
       const idx = Number(btn.dataset.idx);
       if (idx === q.answer_index) {
-        btn.classList.add('!border-emerald-400', '!bg-emerald-950/80');
+        btn.classList.add('!border-emerald-400', '!bg-emerald-950/60');
       } else if (idx === selectedIndex && !isCorrect) {
-        btn.classList.add('!border-red-500', '!bg-red-950/80');
+        btn.classList.add('!border-red-500', '!bg-red-950/60');
       }
     });
 
-    // Audio & Screen Shake
     if (isCorrect) {
-      this.audio.playShotgunHit();
+      this.audio.playCorrect();
     } else {
-      this.audio.playDamage();
+      this.audio.playWrong();
       const chassis = document.getElementById('mobile-chassis');
       chassis.classList.add('shake-hit');
-      setTimeout(() => chassis.classList.remove('shake-hit'), 400);
+      setTimeout(() => chassis.classList.remove('shake-hit'), 350);
     }
 
     this.renderHUD();
     this.auth.syncProgressToCloud(this.engine.state);
 
-    // Show Feedback Drawer
     const fbBox = document.getElementById('feedback-box');
     const fbTitle = document.getElementById('feedback-title');
     const fbDelta = document.getElementById('feedback-delta');
-    const fbExp = document.getElementById('feedback-explanation');
+    const nextBtn = document.getElementById('btn-next-question');
 
     fbBox.classList.remove('hidden');
     if (isCorrect) {
-      fbBox.className = 'doom-panel p-3 rounded-md border-l-4 border-emerald-400';
-      fbTitle.textContent = this.timeLeft > 40 ? 'GODLIKE SPEED KILL!' : 'TARGET ELIMINATED!';
-      fbTitle.className = 'font-doom text-[11px] text-emerald-400';
-      fbDelta.textContent = `+${result.eloDelta} ELO | +${result.xpDelta} XP`;
+      fbBox.className = 'surface-card p-3 rounded-lg border-l-4 border-emerald-400';
+      fbTitle.textContent = 'ถูกต้อง';
+      fbTitle.className = 'text-xs font-bold text-emerald-400';
+      fbDelta.textContent = `+${result.eloDelta} | +${result.xpDelta} XP`;
     } else {
-      fbBox.className = 'doom-panel p-3 rounded-md border-l-4 border-red-500';
-      fbTitle.textContent = selectedIndex === -1 ? 'TIME EXPIRED! (-25 HP)' : 'DIRECT HIT TAKEN! (-25 HP)';
-      fbTitle.className = 'font-doom text-[11px] text-red-500';
-      fbDelta.textContent = `${result.eloDelta} ELO | 0 XP`;
+      fbBox.className = 'surface-card p-3 rounded-lg border-l-4 border-red-500';
+      fbTitle.textContent = selectedIndex === -1 ? 'หมดเวลา (-25 HP)' : 'ผิดพลาด (-25 HP)';
+      fbTitle.className = 'text-xs font-bold text-red-500';
+      fbDelta.textContent = `${result.eloDelta} | +0 XP`;
     }
 
-    fbExp.textContent = `เฉลย: ${q.explanation_th}`;
-
-    // Check if player died
     if (this.engine.state.hp <= 0) {
-      document.getElementById('btn-next-question').textContent = 'VIEW DAMAGE REPORT ▶';
-      document.getElementById('btn-next-question').onclick = () => this.showGameOver();
+      nextBtn.textContent = 'ดูสรุปผล';
+      nextBtn.onclick = () => this.showGameOver();
     } else {
-      document.getElementById('btn-next-question').textContent = 'NEXT TARGET (ลุยข้อต่อไป) ▶';
-      document.getElementById('btn-next-question').onclick = () => this.startRound();
+      nextBtn.textContent = 'ข้อถัดไป';
+      nextBtn.onclick = () => this.startRound();
     }
   }
 
