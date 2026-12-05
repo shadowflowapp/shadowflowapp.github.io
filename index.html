@@ -3,25 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MATH DOOM // 60s Slayer MVP</title>
+  <title>MATH DOOM // 60วิ พิชิตคณิต</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS SDK (Uncomment when deploying with live credentials) -->
+  <!-- Supabase JS SDK (เปิดใช้งานเมื่อตั้งค่า URL และ ANON_KEY ใน app.js) -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
   <style>
-    :root {
-      --blood-red: #990000;
-      --hell-red: #ff1e1e;
-      --lava-orange: #ff5500;
-      --armor-green: #22c55e;
-      --steel-dark: #16161a;
-      --steel-mid: #27272e;
-      --steel-border: #3f3f4a;
-      --amber-gold: #f59e0b;
-    }
-
     * {
       box-sizing: border-box;
       user-select: none;
@@ -33,33 +22,28 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: #050507;
-      background-image:
-        radial-gradient(circle at 50% 25%, rgba(153, 0, 0, 0.22) 0%, transparent 55%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
+      background-color: #070709;
+      background-image: radial-gradient(circle at 50% 20%, rgba(153, 27, 27, 0.16) 0%, transparent 60%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Chakra Petch', sans-serif;
+      font-family: 'IBM Plex Sans Thai', sans-serif;
       color: #f4f4f5;
       overflow: hidden;
     }
 
-    /* Locked Vertical Mobile Viewport Container */
+    /* กรอบแนวตั้งขนาดมือถือ */
     #mobile-chassis {
       position: relative;
       width: 100%;
       max-width: 420px;
       height: 100dvh;
       max-height: 860px;
-      background: linear-gradient(180deg, #111114 0%, #09090b 100%);
-      border: 4px solid #383842;
+      background: #0e0e12;
+      border: 3px solid #2e2e36;
       box-shadow:
         0 0 0 2px #000,
-        0 0 55px rgba(185, 28, 28, 0.35),
-        inset 0 0 30px rgba(0, 0, 0, 0.9);
+        0 0 45px rgba(185, 28, 28, 0.25);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -68,426 +52,380 @@
     @media (min-width: 460px) {
       #mobile-chassis {
         height: 92vh;
-        border-radius: 18px;
+        border-radius: 16px;
       }
     }
 
-    /* Subtle CRT Scanline Effect */
-    .scanlines {
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0) 2px,
-        rgba(0, 0, 0, 0.22) 3px,
-        rgba(0, 0, 0, 0.22) 4px
-      );
-      z-index: 40;
-    }
-
-    /* Low Time Vignette Overlay */
+    /* เอฟเฟกต์เตือนเมื่อเวลาใกล้หมด */
     #danger-vignette {
       pointer-events: none;
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.25s ease;
-      box-shadow: inset 0 0 65px 22px rgba(239, 68, 68, 0.85);
-      z-index: 35;
+      transition: opacity 0.2s ease;
+      box-shadow: inset 0 0 60px 20px rgba(239, 68, 68, 0.85);
+      z-index: 30;
     }
 
     .vignette-warn {
-      opacity: 0.75 !important;
-      animation: pulseVignette 1s infinite alternate;
+      opacity: 0.7 !important;
+      animation: pulseWarn 0.95s infinite alternate;
     }
 
     .vignette-critical {
       opacity: 1 !important;
-      animation: pulseVignette 0.35s infinite alternate;
+      animation: pulseCritical 0.32s infinite alternate;
     }
 
-    @keyframes pulseVignette {
-      from { box-shadow: inset 0 0 45px 12px rgba(220, 38, 38, 0.65); }
-      to   { box-shadow: inset 0 0 90px 32px rgba(255, 30, 30, 0.98); }
+    @keyframes pulseWarn {
+      from { box-shadow: inset 0 0 40px 10px rgba(220, 38, 38, 0.55); }
+      to   { box-shadow: inset 0 0 80px 26px rgba(239, 68, 68, 0.92); }
     }
 
-    /* Screen Shake Animations */
-    @keyframes shakeHard {
+    @keyframes pulseCritical {
+      from { box-shadow: inset 0 0 55px 18px rgba(220, 38, 38, 0.75); }
+      to   { box-shadow: inset 0 0 95px 34px rgba(255, 25, 25, 1); }
+    }
+
+    @keyframes shakeHit {
       0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-6px, 4px); }
-      40% { transform: translate(6px, -4px); }
-      60% { transform: translate(-4px, -3px); }
-      80% { transform: translate(4px, 3px); }
+      20% { transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -3px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 2px); }
     }
 
-    @keyframes shakeMicro {
+    @keyframes shakePanic {
       0%, 100% { transform: translate(0, 0); }
       25% { transform: translate(-2px, 1px); }
       75% { transform: translate(2px, -1px); }
     }
 
     .shake-hit {
-      animation: shakeHard 0.35s cubic-bezier(.36,.07,.19,.97) both;
+      animation: shakeHit 0.32s ease both;
     }
 
     .shake-panic {
-      animation: shakeMicro 0.16s infinite;
+      animation: shakePanic 0.15s infinite;
     }
 
-    /* Fonts & DOOM Bevel Styling */
     .font-doom {
       font-family: 'Press Start 2P', monospace;
-      letter-spacing: 0.04em;
     }
 
-    .font-mono-tech {
+    .font-num {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .doom-panel {
-      background: linear-gradient(180deg, #27272f 0%, #18181d 100%);
-      border: 2px solid #484854;
-      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.12), inset -2px -2px 0 rgba(0,0,0,0.65);
+    .surface-card {
+      background: #16161c;
+      border: 1px solid #2b2b35;
     }
 
-    .doom-btn {
-      background: linear-gradient(180deg, #32323c 0%, #1c1c22 100%);
-      border: 2px solid #525260;
-      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.15), 0 3px 0 #09090b;
-      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+    .choice-btn {
+      background: #17171e;
+      border: 1.5px solid #2f2f3a;
+      transition: transform 0.07s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
-    .doom-btn:hover:not(:disabled) {
-      border-color: #f97316;
-      background: linear-gradient(180deg, #3f2826 0%, #241414 100%);
+    .choice-btn:hover:not(:disabled) {
+      border-color: #ef4444;
+      background: #221618;
     }
 
-    .doom-btn:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: inset 1px 1px 0 rgba(0,0,0,0.4), 0 1px 0 #09090b;
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(1px);
     }
 
-    .doom-btn-primary {
-      background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
-      border: 2px solid #f87171;
-      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), 0 4px 0 #450a0a;
+    .btn-primary {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      border: 1px solid #f87171;
+      transition: filter 0.12s ease, transform 0.07s ease;
     }
 
-    .doom-btn-primary:hover:not(:disabled) {
-      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
-      border-color: #fca5a5;
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
     }
 
-    /* Custom Scrollbar inside modal */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #121215; }
-    ::-webkit-scrollbar-thumb { background: #4b4b57; border-radius: 3px; }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0e0e12; }
+    ::-webkit-scrollbar-thumb { background: #343440; border-radius: 2px; }
   </style>
 </head>
 <body>
 
-  <!-- VERTICAL MOBILE FRAME -->
   <div id="mobile-chassis">
-    <div class="scanlines"></div>
     <div id="danger-vignette"></div>
 
-    <!-- TOP BAR: BRANDING, TIER BADGE, AUTH -->
-    <header class="relative z-20 flex items-center justify-between px-3 py-2.5 bg-[#121216] border-b-2 border-[#353540]">
+    <!-- แถบบน -->
+    <header class="relative z-20 flex items-center justify-between px-3.5 py-2.5 bg-[#121217] border-b border-[#262630]">
       <div class="flex items-center gap-2">
-        <div class="w-2.5 h-6 bg-red-600 shadow-[0_0_10px_#dc2626]"></div>
-        <div>
-          <h1 class="font-doom text-[11px] text-red-500 leading-none tracking-wider">MATH DOOM</h1>
-          <p class="text-[10px] text-zinc-400 font-semibold tracking-wide mt-0.5">60s SLAYER // THAI EDITION</p>
-        </div>
+        <span class="w-2.5 h-5 bg-red-600 rounded-xs"></span>
+        <span class="font-doom text-[11px] text-red-500 tracking-wide">MATH DOOM</span>
+        <span class="text-[11px] text-zinc-400">60 วิ</span>
       </div>
 
       <div class="flex items-center gap-1.5">
-        <!-- Tier Pill -->
-        <button id="btn-tier-modal" class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded border border-zinc-600 bg-zinc-800 text-zinc-200 hover:border-amber-400 transition">
-          <span id="tier-badge-text">FREE TIER</span>
+        <button id="btn-tier-modal" class="px-2.5 py-1 text-[11px] font-semibold rounded border border-zinc-700 bg-zinc-800/90 text-zinc-200 hover:border-amber-400 transition cursor-pointer">
+          <span id="tier-badge-text">ฟรี</span>
         </button>
 
-        <!-- Supabase Auth Button -->
-        <button id="btn-auth-modal" class="flex items-center gap-1.5 px-2 py-1 text-[10px] font-bold rounded border border-red-800/80 bg-red-950/60 text-red-200 hover:bg-red-900/70 transition">
+        <button id="btn-auth-modal" class="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-red-500 transition cursor-pointer">
           <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-          <span id="auth-btn-label">SIGN IN</span>
+          <span id="auth-btn-label">เข้าสู่ระบบ</span>
         </button>
       </div>
     </header>
 
-    <!-- MAIN VIEWPORT AREA -->
-    <main class="relative z-10 flex-1 flex flex-col overflow-y-auto px-3.5 py-3">
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="relative z-10 flex-1 flex flex-col overflow-y-auto px-3.5 py-3.5">
 
-      <!-- SCREEN 1: LOBBY / MISSION BRIEFING -->
+      <!-- หน้า 1: หน้าหลัก -->
       <section id="screen-lobby" class="flex-1 flex flex-col justify-between gap-3">
-        <!-- Hero Banner -->
-        <div class="doom-panel p-4 rounded-md relative overflow-hidden">
-          <div class="flex items-center justify-between mb-2">
-            <span class="px-2 py-0.5 text-[10px] font-bold bg-red-950 text-red-400 border border-red-800 rounded">ADAPTIVE ENGINE v1.0</span>
-            <span id="db-count-badge" class="text-[10px] font-mono-tech text-zinc-400">DB: LOADING...</span>
+        <div class="surface-card p-4 rounded-lg">
+          <div class="flex items-center justify-between text-xs text-zinc-400 mb-1.5">
+            <span>ยกระดับทักษะคณิตศาสตร์</span>
+            <span id="db-count-badge" class="font-num text-zinc-400">กำลังโหลด...</span>
           </div>
-          <h2 class="text-xl font-bold text-white leading-tight">
-            ล่าปีศาจคณิตศาสตร์ <span class="text-red-500">ภายใน 60 วินาที</span>
-          </h2>
-          <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">
-            ระบบปรับความยากอัตโนมัติ (Adaptive Learning) คัดโจทย์ที่ท้าทายกว่าระดับปัจจุบันของคุณเล็กน้อย ตอบถูกเพิ่ม Elo &amp; XP ตอบผิดเสียพลังชีวิต!
+          <h1 class="text-lg font-bold text-white leading-snug">
+            ตอบให้ทัน 60 วินาที <span class="text-red-500">ไต่ระดับตามฝีมือจริง</span>
+          </h1>
+          <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+            ระบบปรับระดับความยากอัตโนมัติ คัดโจทย์ที่ท้าทายกว่าระดับปัจจุบันของคุณเล็กน้อย เพื่อต่อยอดพื้นฐานแบบขั้นบันได
           </p>
 
-          <!-- User Adaptive Telemetry -->
-          <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-zinc-700/80 text-center">
-            <div class="bg-black/40 p-2 rounded border border-zinc-800">
-              <div class="text-[10px] text-zinc-400 uppercase">Current Elo</div>
-              <div id="lobby-elo" class="font-doom text-xs text-amber-400 mt-1">300</div>
+          <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-zinc-800 text-center">
+            <div class="bg-black/35 p-2 rounded border border-zinc-800/80">
+              <div class="text-[11px] text-zinc-400">ระดับฝีมือ</div>
+              <div id="lobby-elo" class="font-num text-sm font-bold text-amber-400 mt-0.5">250</div>
             </div>
-            <div class="bg-black/40 p-2 rounded border border-zinc-800">
-              <div class="text-[10px] text-zinc-400 uppercase">Rank Tier</div>
-              <div id="lobby-rank" class="text-xs font-bold text-emerald-400 mt-0.5">MARINE</div>
+            <div class="bg-black/35 p-2 rounded border border-zinc-800/80">
+              <div class="text-[11px] text-zinc-400">ยศ</div>
+              <div id="lobby-rank" class="text-xs font-bold text-emerald-400 mt-1 truncate">พลทหาร</div>
             </div>
-            <div class="bg-black/40 p-2 rounded border border-zinc-800">
-              <div class="text-[10px] text-zinc-400 uppercase">Daily Quota</div>
-              <div id="lobby-quota" class="font-mono-tech text-xs font-bold text-zinc-200 mt-0.5">10/10</div>
+            <div class="bg-black/35 p-2 rounded border border-zinc-800/80">
+              <div class="text-[11px] text-zinc-400">โควต้าวันนี้</div>
+              <div id="lobby-quota" class="font-num text-xs font-bold text-zinc-200 mt-1">10/10</div>
             </div>
           </div>
         </div>
 
-        <!-- Difficulty / Mode Selector -->
-        <div class="doom-panel p-3 rounded-md">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase text-zinc-300 tracking-wider">เลือกโหมดการรบ (Combat Mode)</span>
-            <button id="btn-sound-toggle" class="text-[11px] font-mono-tech text-amber-400 hover:underline">SFX: ON</button>
+        <!-- ความเชี่ยวชาญแยกหมวด -->
+        <div class="surface-card p-3.5 rounded-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-semibold text-zinc-300">ความเชี่ยวชาญแยกหมวด</span>
+            <div class="flex items-center gap-3">
+              <span id="lobby-accuracy" class="font-num text-[11px] text-zinc-400">แม่นยำ 0%</span>
+              <button id="btn-sound-toggle" class="font-num text-[11px] text-amber-400 hover:underline cursor-pointer">เสียง: เปิด</button>
+            </div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button data-mode="adaptive" class="mode-btn doom-btn p-2.5 rounded text-left border-amber-500 bg-red-950/30">
-              <div class="text-xs font-bold text-amber-400">⚡ ADAPTIVE ZPD</div>
-              <div class="text-[10px] text-zinc-300 mt-0.5">ไต่ระดับตามฝีมือจริง (แนะนำ)</div>
-            </button>
-            <button data-mode="hell" class="mode-btn doom-btn p-2.5 rounded text-left">
-              <div class="text-xs font-bold text-red-400">🔥 NIGHTMARE (PRO)</div>
-              <div class="text-[10px] text-zinc-400 mt-0.5">โจทย์โหด A-Level + 2x XP</div>
-            </button>
-          </div>
+          <div id="topic-bars" class="space-y-2 text-xs"></div>
         </div>
 
-        <!-- Skill Mastery Breakdown -->
-        <div class="doom-panel p-3 rounded-md">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase text-zinc-300">ความเชี่ยวชาญแยกบท (Cumulative Map)</span>
-            <span id="lobby-accuracy" class="text-[10px] font-mono-tech text-zinc-400">ACC: 0%</span>
-          </div>
-          <div id="topic-bars" class="space-y-2 text-[11px]">
-            <!-- Populated by app.js -->
-          </div>
-        </div>
-
-        <!-- Start Button -->
-        <button id="btn-start-battle" class="doom-btn-primary w-full py-3.5 rounded-md font-doom text-xs text-white tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
-          <span>ENTER THE ARENA</span>
-          <span class="text-amber-300">▶</span>
+        <button id="btn-start-battle" class="btn-primary w-full py-3.5 rounded-lg text-sm font-bold text-white tracking-wide cursor-pointer">
+          เริ่มลุย
         </button>
       </section>
 
-      <!-- SCREEN 2: ACTIVE 60-SECOND COMBAT ARENA -->
+      <!-- หน้า 2: หน้าตอบคำถาม 60 วินาที -->
       <section id="screen-battle" class="hidden flex-1 flex flex-col justify-between gap-2.5">
-        <!-- Top Combat Telemetry: Timer & Question Rating -->
         <div>
-          <div class="flex items-center justify-between text-xs mb-1">
-            <div class="flex items-center gap-1.5">
-              <span id="q-topic-badge" class="px-2 py-0.5 text-[10px] font-bold bg-zinc-800 border border-zinc-600 rounded text-amber-300 uppercase">ALGEBRA</span>
-              <span id="q-diff-badge" class="text-[10px] font-mono-tech text-zinc-400">LVL 350</span>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <div class="flex items-center gap-2">
+              <span id="q-topic-badge" class="px-2 py-0.5 text-[11px] font-semibold bg-zinc-800 border border-zinc-700 rounded text-amber-300">พีชคณิต</span>
+              <span id="q-diff-badge" class="font-num text-[11px] text-zinc-400">ระดับ 250</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="text-[10px] text-zinc-400 uppercase">TIME LEFT</span>
-              <span id="timer-digits" class="font-doom text-sm text-emerald-400">60.0</span>
+              <span class="text-[11px] text-zinc-400">เวลา</span>
+              <span id="timer-digits" class="font-doom text-xs text-emerald-400">60.0</span>
             </div>
           </div>
 
-          <!-- 60s Countdown Progress Bar -->
-          <div class="w-full h-3 bg-zinc-900 border border-zinc-700 rounded-sm overflow-hidden p-0.5">
-            <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-100" style="width: 100%;"></div>
+          <div class="w-full h-2.5 bg-zinc-900 border border-zinc-800 rounded-xs overflow-hidden">
+            <div id="timer-bar" class="h-full bg-emerald-500 transition-all duration-100" style="width: 100%;"></div>
           </div>
         </div>
 
-        <!-- Question Display Box -->
-        <div class="doom-panel p-3.5 rounded-md flex-1 flex flex-col justify-center relative min-h-[155px]">
-          <div class="flex items-center justify-between text-[10px] font-mono-tech text-zinc-400 mb-2">
-            <span id="q-id-label">TARGET #Q001</span>
-            <span id="q-target-delta" class="text-amber-400">ZPD +35 ELO</span>
+        <!-- กล่องโจทย์ -->
+        <div class="surface-card p-4 rounded-lg flex-1 flex flex-col justify-center min-h-[140px]">
+          <div class="flex items-center justify-between text-[11px] font-num text-zinc-400 mb-2">
+            <span id="q-id-label">#Q001</span>
+            <span id="q-target-delta" class="text-amber-400">+35</span>
           </div>
-          <div id="q-text-th" class="text-base font-bold text-white leading-snug">
-            กำลังโหลดข้อมูลศัตรู...
-          </div>
-          <div id="q-text-en" class="text-xs text-zinc-400 mt-1.5 italic">
-            Loading target data...
+          <div id="q-text-th" class="text-base font-semibold text-white leading-relaxed">
+            กำลังโหลดโจทย์...
           </div>
         </div>
 
-        <!-- 4 Multiple Choice Weapon Slots -->
-        <div id="choices-container" class="grid grid-cols-1 gap-2">
-          <!-- 4 buttons injected dynamically by app.js -->
-        </div>
+        <!-- ตัวเลือก 4 ข้อ -->
+        <div id="choices-container" class="grid grid-cols-1 gap-2"></div>
 
-        <!-- Post-Answer Feedback Drawer -->
-        <div id="feedback-box" class="hidden doom-panel p-3 rounded-md border-l-4 border-amber-500">
+        <!-- แถบแจ้งผลสั้นๆ หลังตอบ -->
+        <div id="feedback-box" class="hidden surface-card p-3 rounded-lg border-l-4 border-amber-500">
           <div class="flex items-center justify-between">
-            <span id="feedback-title" class="font-doom text-[11px] text-emerald-400">CRITICAL HIT!</span>
-            <span id="feedback-delta" class="font-mono-tech text-xs font-bold text-amber-300">+24 ELO | +120 XP</span>
+            <span id="feedback-title" class="text-xs font-bold text-emerald-400">ถูกต้อง</span>
+            <span id="feedback-delta" class="font-num text-xs font-bold text-amber-300">+15 | +80 XP</span>
           </div>
-          <p id="feedback-explanation" class="text-xs text-zinc-200 mt-1.5 leading-relaxed"></p>
-          <button id="btn-next-question" class="doom-btn-primary w-full mt-2.5 py-2.5 rounded text-xs font-bold uppercase tracking-wider text-white">
-            NEXT TARGET (ลุยข้อต่อไป) ▶
+          <button id="btn-next-question" class="btn-primary w-full mt-2.5 py-2.5 rounded text-xs font-bold text-white cursor-pointer">
+            ข้อถัดไป
           </button>
         </div>
 
-        <!-- Abort / Back to Base -->
         <div class="flex justify-between items-center pt-0.5">
-          <button id="btn-quit-battle" class="text-[11px] text-zinc-400 hover:text-red-400 underline">
-            ← ถอยทัพ (Exit Arena)
+          <button id="btn-quit-battle" class="text-xs text-zinc-400 hover:text-red-400 cursor-pointer">
+            ← กลับหน้าหลัก
           </button>
-          <span id="battle-streak-badge" class="text-[11px] font-mono-tech text-amber-400">STREAK: 0x</span>
+          <span id="battle-streak-badge" class="font-num text-xs text-amber-400">ต่อเนื่อง 0</span>
         </div>
       </section>
 
-      <!-- SCREEN 3: GAME OVER / PAYWALL / VICTORY -->
-      <section id="screen-gameover" class="hidden flex-1 flex flex-col justify-center items-center text-center gap-4 px-2">
-        <div class="doom-panel p-5 rounded-md w-full border-red-700">
-          <div id="gameover-tag" class="font-doom text-sm text-red-500 mb-2">YOU WERE SLAIN</div>
-          <p id="gameover-desc" class="text-xs text-zinc-300 leading-relaxed">
-            พลังชีวิตหมดลงแล้ว! คณิตศาสตร์เป็นวิชาที่ต้องอาศัยพื้นฐานสะสม ลองทบทวนแล้วลุยใหม่
+      <!-- หน้า 3: พลังชีวิตหมด -->
+      <section id="screen-gameover" class="hidden flex-1 flex flex-col justify-center items-center text-center px-2">
+        <div class="surface-card p-5 rounded-lg w-full border-red-900/70">
+          <div class="font-doom text-xs text-red-500 mb-2">GAME OVER</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            พลังชีวิตหมดแล้ว พื้นฐานคณิตศาสตร์ค่อยๆ สะสมกันได้ ตั้งหลักแล้วลุยต่อได้เลย
           </p>
 
           <div class="grid grid-cols-2 gap-2.5 my-4 text-left">
-            <div class="bg-black/50 p-2.5 rounded border border-zinc-800">
-              <div class="text-[10px] text-zinc-400">FINAL ELO</div>
-              <div id="go-elo" class="font-doom text-sm text-amber-400 mt-1">300</div>
+            <div class="bg-black/40 p-2.5 rounded border border-zinc-800">
+              <div class="text-[11px] text-zinc-400">ระดับฝีมือ</div>
+              <div id="go-elo" class="font-num text-sm font-bold text-amber-400 mt-0.5">250</div>
             </div>
-            <div class="bg-black/50 p-2.5 rounded border border-zinc-800">
-              <div class="text-[10px] text-zinc-400">TOTAL XP</div>
-              <div id="go-xp" class="font-doom text-sm text-emerald-400 mt-1">0</div>
+            <div class="bg-black/40 p-2.5 rounded border border-zinc-800">
+              <div class="text-[11px] text-zinc-400">ค่าประสบการณ์</div>
+              <div id="go-xp" class="font-num text-sm font-bold text-emerald-400 mt-0.5">0</div>
             </div>
           </div>
 
-          <button id="btn-respawn" class="doom-btn-primary w-full py-3 rounded font-doom text-xs text-white uppercase">
-            RESPAWN (เกิดใหม่ลุยต่อ)
+          <button id="btn-respawn" class="btn-primary w-full py-3 rounded text-xs font-bold text-white cursor-pointer">
+            เริ่มรอบใหม่
           </button>
         </div>
       </section>
 
     </main>
 
-    <!-- CLASSIC DOOM BOTTOM STATUS BAR (HUD) -->
-    <footer class="relative z-20 bg-[#1b1b21] border-t-2 border-[#4a4a57] px-2 py-2 grid grid-cols-12 items-center gap-1">
-      <!-- ARMOR / STREAK -->
-      <div class="col-span-3 bg-[#101014] border border-zinc-700 py-1.5 px-1 text-center rounded-sm">
-        <div id="hud-streak" class="font-doom text-xs text-amber-400">0x</div>
-        <div class="text-[9px] font-bold text-zinc-400 tracking-wider mt-0.5">STREAK</div>
+    <!-- แถบสถานะด้านล่างสไตล์ DOOM -->
+    <footer class="relative z-20 bg-[#141419] border-t border-[#282832] px-2 py-2 grid grid-cols-12 items-center gap-1">
+      <div class="col-span-3 bg-[#0c0c10] border border-zinc-800 py-1.5 px-1 text-center rounded-xs">
+        <div id="hud-streak" class="font-doom text-[11px] text-amber-400">0</div>
+        <div class="text-[10px] text-zinc-400 mt-0.5">ต่อเนื่อง</div>
       </div>
 
-      <!-- HEALTH -->
-      <div class="col-span-3 bg-[#101014] border border-zinc-700 py-1.5 px-1 text-center rounded-sm">
-        <div id="hud-hp" class="font-doom text-xs text-red-500">100%</div>
-        <div class="text-[9px] font-bold text-zinc-400 tracking-wider mt-0.5">HEALTH</div>
+      <div class="col-span-3 bg-[#0c0c10] border border-zinc-800 py-1.5 px-1 text-center rounded-xs">
+        <div id="hud-hp" class="font-doom text-[11px] text-emerald-400">100%</div>
+        <div class="text-[10px] text-zinc-400 mt-0.5">พลังชีวิต</div>
       </div>
 
-      <!-- DOOMGUY SLAYER FACE PORTRAIT -->
       <div class="col-span-2 flex justify-center">
-        <div id="doomguy-frame" class="w-11 h-11 bg-[#0c0c0f] border-2 border-zinc-600 rounded-sm flex items-center justify-center overflow-hidden shadow-inner">
-          <!-- Dynamic Pixel SVG Face injected by app.js -->
-        </div>
+        <div id="doomguy-frame" class="w-10 h-10 bg-[#0b0b0e] border border-zinc-700 rounded-xs flex items-center justify-center overflow-hidden"></div>
       </div>
 
-      <!-- ELO RATING -->
-      <div class="col-span-2 bg-[#101014] border border-zinc-700 py-1.5 px-1 text-center rounded-sm">
-        <div id="hud-elo" class="font-doom text-[10px] text-emerald-400">300</div>
-        <div class="text-[9px] font-bold text-zinc-400 tracking-wider mt-0.5">ELO</div>
+      <div class="col-span-2 bg-[#0c0c10] border border-zinc-800 py-1.5 px-1 text-center rounded-xs">
+        <div id="hud-elo" class="font-num text-xs font-bold text-amber-400">250</div>
+        <div class="text-[10px] text-zinc-400 mt-0.5">ระดับ</div>
       </div>
 
-      <!-- XP SCORE -->
-      <div class="col-span-2 bg-[#101014] border border-zinc-700 py-1.5 px-1 text-center rounded-sm">
-        <div id="hud-xp" class="font-doom text-[10px] text-sky-400">0</div>
-        <div class="text-[9px] font-bold text-zinc-400 tracking-wider mt-0.5">XP</div>
+      <div class="col-span-2 bg-[#0c0c10] border border-zinc-800 py-1.5 px-1 text-center rounded-xs">
+        <div id="hud-xp" class="font-num text-xs font-bold text-sky-400">0</div>
+        <div class="text-[10px] text-zinc-400 mt-0.5">XP</div>
       </div>
     </footer>
 
-    <!-- MODAL 1: SUPABASE GOOGLE AUTH TEMPLATE -->
-    <div id="modal-auth" class="hidden absolute inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
-      <div class="doom-panel w-full p-4 rounded-md border-red-700">
-        <div class="flex items-center justify-between border-b border-zinc-700 pb-2 mb-3">
-          <h3 class="font-doom text-xs text-red-400">SUPABASE AUTH</h3>
-          <button class="close-modal text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+    <!-- หน้าต่าง 1: เข้าสู่ระบบด้วย Google (Supabase Template) -->
+    <div id="modal-auth" class="hidden absolute inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="surface-card w-full p-4 rounded-lg border-zinc-700">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5 mb-3">
+          <h2 class="text-sm font-bold text-white">เข้าสู่ระบบ</h2>
+          <button class="close-modal text-zinc-400 hover:text-white text-sm px-1 cursor-pointer">✕</button>
         </div>
 
         <div id="auth-logged-out-view">
-          <p class="text-xs text-zinc-300 leading-relaxed mb-3">
-            เข้าสู่ระบบด้วยบัญชี Google เพื่อบันทึกค่า <span class="text-amber-400 font-bold">Adaptive Elo, XP</span> และประวัติการฝึกฝนขึ้น Cloud (Supabase PostgreSQL)
+          <p class="text-xs text-zinc-300 leading-relaxed mb-3.5">
+            เข้าสู่ระบบด้วย Google เพื่อบันทึกความคืบหน้า ระดับฝีมือ และ XP ของคุณ
           </p>
 
-          <button id="btn-google-signin" class="w-full py-2.5 px-3 bg-white hover:bg-zinc-200 text-zinc-900 font-bold text-xs rounded flex items-center justify-center gap-2 transition cursor-pointer">
+          <button id="btn-google-signin" class="w-full py-2.5 px-3 bg-white hover:bg-zinc-200 text-zinc-900 font-semibold text-xs rounded flex items-center justify-center gap-2 transition cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24">
               <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
               <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
               <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
               <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z"/>
             </svg>
-            <span>Continue with Google (Supabase)</span>
+            <span>ดำเนินการต่อด้วย Google</span>
           </button>
 
-          <div class="mt-3 p-2 bg-black/60 rounded border border-zinc-800 text-[10px] font-mono-tech text-zinc-400">
-            // Dev Note: พร้อมใช้งานเมื่อใส่ SUPABASE_URL และ SUPABASE_ANON_KEY ในไฟล์ app.js (ตอนนี้ทำงานในโหมด Mock OAuth)
-          </div>
+          <p class="mt-3 text-[11px] text-zinc-500 leading-relaxed">
+            พร้อมเชื่อม Supabase Auth เมื่อใส่ URL และ Key ในไฟล์ app.js
+          </p>
         </div>
 
         <div id="auth-logged-in-view" class="hidden">
-          <div class="flex items-center gap-3 bg-black/50 p-3 rounded border border-zinc-700 mb-3">
-            <div class="w-10 h-10 rounded-full bg-red-700 flex items-center justify-center font-doom text-xs text-white" id="user-avatar-initials">SL</div>
+          <div class="flex items-center gap-3 bg-black/40 p-3 rounded border border-zinc-800 mb-3">
+            <div id="user-avatar-initials" class="w-9 h-9 rounded-full bg-red-700 flex items-center justify-center text-xs font-bold text-white">SL</div>
             <div class="overflow-hidden">
-              <div id="user-display-name" class="text-xs font-bold text-white truncate">Slayer Student</div>
-              <div id="user-display-email" class="text-[10px] font-mono-tech text-zinc-400 truncate">student@example.com</div>
+              <div id="user-display-name" class="text-xs font-bold text-white truncate">ผู้เล่น</div>
+              <div id="user-display-email" class="font-num text-[11px] text-zinc-400 truncate">user@example.com</div>
             </div>
           </div>
-          <button id="btn-signout" class="doom-btn w-full py-2 rounded text-xs font-bold text-red-400">
-            SIGN OUT (ออกจากระบบ)
+          <button id="btn-signout" class="choice-btn w-full py-2 rounded text-xs font-semibold text-red-400 cursor-pointer">
+            ออกจากระบบ
           </button>
         </div>
       </div>
     </div>
 
-    <!-- MODAL 2: FREE VS PAID TIER UPGRADE -->
-    <div id="modal-tier" class="hidden absolute inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
-      <div class="doom-panel w-full p-4 rounded-md border-amber-500">
-        <div class="flex items-center justify-between border-b border-zinc-700 pb-2 mb-3">
-          <h3 class="font-doom text-xs text-amber-400">SLAYER PASS (TIERS)</h3>
-          <button class="close-modal text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+    <!-- หน้าต่าง 2: แพ็กเกจตลอดชีพ และช่องทางติดต่อชำระเงินพร้อมเพย์ -->
+    <div id="modal-tier" class="hidden absolute inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="surface-card w-full p-4 rounded-lg border-zinc-700 max-h-[88vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5 mb-3">
+          <h2 class="text-sm font-bold text-white">แพ็กเกจใช้งาน</h2>
+          <button class="close-modal text-zinc-400 hover:text-white text-sm px-1 cursor-pointer">✕</button>
         </div>
 
         <div class="space-y-2.5 text-xs">
-          <!-- Free Plan -->
-          <div class="p-3 rounded bg-black/50 border border-zinc-700">
+          <div class="p-3 rounded bg-black/35 border border-zinc-800">
             <div class="flex justify-between items-center font-bold text-zinc-200">
-              <span>RECRUIT (FREE TIER)</span>
-              <span>฿0 / เดือน</span>
+              <span>แบบฟรี</span>
+              <span class="font-num">฿0</span>
             </div>
-            <ul class="text-[11px] text-zinc-400 mt-1.5 space-y-1">
-              <li>• เล่นได้สูงสุด 10 ข้อต่อวัน (Daily Quota)</li>
-              <li>• ระบบ Adaptive คัดโจทย์พื้นฐาน (Elo 100 - 600)</li>
-              <li>• เฉลยสั้นหลังจบข้อ</li>
-            </ul>
+            <p class="text-[11px] text-zinc-400 mt-1">
+              เล่นได้วันละ 10 ข้อ ระดับเริ่มต้นถึงกลาง
+            </p>
           </div>
 
-          <!-- Paid Plan -->
-          <div class="p-3 rounded bg-gradient-to-b from-red-950/70 to-black border-2 border-amber-500">
+          <div class="p-3 rounded bg-red-950/25 border border-amber-500/80">
             <div class="flex justify-between items-center font-bold text-amber-400">
-              <span>🔥 SLAYER PRO (PAID TIER)</span>
-              <span>฿149 / เดือน</span>
+              <span>แบบตลอดชีพ (จ่ายครั้งเดียว)</span>
+              <span class="font-num">฿299</span>
             </div>
-            <ul class="text-[11px] text-zinc-200 mt-1.5 space-y-1">
-              <li>• ตะลุยโจทย์ไม่จำกัดจำนวนข้อ (Unlimited)</li>
-              <li>• ปลดล็อกคลังข้อสอบ A-Level &amp; PAT1 (Elo 600 - 1200+)</li>
-              <li>• โหมด Nightmare + เทคนิคลัดพิชิตโจทย์ใน 60 วิ</li>
-            </ul>
-            <button id="btn-toggle-pro" class="doom-btn-primary w-full mt-3 py-2 rounded font-bold text-xs text-white uppercase">
-              ACTIVATE PRO DEMO (ทดลองใช้ PRO ฟรี)
+            <p class="text-[11px] text-zinc-200 mt-1 leading-relaxed">
+              ปลดล็อกไม่จำกัดจำนวนข้อต่อวัน เข้าถึงโจทย์ครบทุกระดับความยากตลอดชีพ
+            </p>
+
+            <!-- จุดติดต่อผู้พัฒนาเพื่อสแกนจ่าย QR พร้อมเพย์ -->
+            <div class="mt-3 p-2.5 rounded bg-black/55 border border-zinc-800 space-y-1.5">
+              <div class="text-[11px] font-semibold text-amber-300">
+                ติดต่อผู้พัฒนาเพื่อรับ QR พร้อมเพย์และเปิดใช้งาน
+              </div>
+              <div class="text-[11px] text-zinc-300 font-num">
+                LINE: <span id="dev-contact-line" class="text-white font-semibold">@mathdoom.dev</span>
+              </div>
+              <div class="text-[11px] text-zinc-300 font-num">
+                พร้อมเพย์: <span id="dev-promptpay-id" class="text-white font-semibold">08X-XXX-XXXX</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">
+                ทักแชตผู้พัฒนาเพื่อรับ QR พร้อมเพย์ ชำระเงินแล้วส่งสลิปเพื่อเปิดสิทธิ์ใช้งานตลอดชีพ
+              </p>
+            </div>
+
+            <button id="btn-toggle-pro" class="btn-primary w-full mt-3 py-2 rounded font-bold text-xs text-white cursor-pointer">
+              สลับโหมดทดสอบสิทธิ์ตลอดชีพ
             </button>
           </div>
         </div>
