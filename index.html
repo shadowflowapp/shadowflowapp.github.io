@@ -3,489 +3,497 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>WordBubble ESL — ฝึกพูดอังกฤษแบบลึกทีละคำ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>MATH DOOM // 60s Slayer MVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Press+Start+2P&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS SDK (Uncomment when deploying with live credentials) -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
   <style>
     :root {
-      --bg-desktop: #0f172a;
-      --bg-app: #f8fafc;
-      --surface: #ffffff;
-      --primary: #4f46e5;
-      --primary-soft: #eef2ff;
-      --success: #10b981;
-      --success-soft: #ecfdf5;
-      --warning: #f59e0b;
-      --warning-soft: #fffbeb;
-      --text-main: #0f172a;
-      --text-sub: #64748b;
-      --border: #e2e8f0;
+      --blood-red: #990000;
+      --hell-red: #ff1e1e;
+      --lava-orange: #ff5500;
+      --armor-green: #22c55e;
+      --steel-dark: #16161a;
+      --steel-mid: #27272e;
+      --steel-border: #3f3f4a;
+      --amber-gold: #f59e0b;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
-      background: var(--bg-desktop);
-      color: var(--text-main);
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #050507;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(153, 0, 0, 0.22) 0%, transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      min-height: 100dvh;
+      justify-content: center;
+      font-family: 'Chakra Petch', sans-serif;
+      color: #f4f4f5;
+      overflow: hidden;
     }
 
-    /* Mobile Vertical Viewport Frame (enforced on PC & Tablet) */
-    .mobile-shell {
+    /* Locked Vertical Mobile Viewport Container */
+    #mobile-chassis {
+      position: relative;
       width: 100%;
-      max-width: 412px;
+      max-width: 420px;
       height: 100dvh;
       max-height: 860px;
-      background: var(--bg-app);
-      border-radius: 36px;
-      border: 8px solid #1e293b;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #111114 0%, #09090b 100%);
+      border: 4px solid #383842;
+      box-shadow:
+        0 0 0 2px #000,
+        0 0 55px rgba(185, 28, 28, 0.35),
+        inset 0 0 30px rgba(0, 0, 0, 0.9);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      position: relative;
     }
 
-    @media (max-width: 480px) {
-      body { background: var(--bg-app); }
-      .mobile-shell {
-        max-width: 100%;
-        max-height: 100dvh;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
+    @media (min-width: 460px) {
+      #mobile-chassis {
+        height: 92vh;
+        border-radius: 18px;
       }
     }
 
-    /* Header & Gamification Bar */
-    .app-header {
-      background: var(--surface);
-      padding: 14px 18px 12px;
-      border-bottom: 1px solid var(--border);
-      z-index: 10;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stats-pill-group {
-      display: flex;
-      gap: 8px;
-    }
-
-    .pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .pill-xp { background: var(--warning-soft); color: #b45309; }
-    .pill-lvl { background: var(--primary-soft); color: var(--primary); }
-
-    .progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--success));
-      width: 0%;
-      transition: width 0.4s ease;
-    }
-
-    .progress-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      min-width: 48px;
-      text-align: right;
-    }
-
-    /* Main Scrollable Content */
-    .main-view {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Home: Bubble Cards */
-    .section-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin: 4px 0;
-    }
-
-    .bubble-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .bubble-card:active { transform: scale(0.98); }
-    .bubble-card:hover { border-color: var(--primary); }
-
-    .bubble-emoji {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: var(--primary-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      flex-shrink: 0;
-    }
-
-    .bubble-info { flex: 1; min-width: 0; }
-    .bubble-word { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .bubble-level { font-size: 0.68rem; font-weight: 700; background: #f1f5f9; color: var(--text-sub); padding: 2px 7px; border-radius: 6px; }
-    .bubble-thai { font-size: 0.85rem; color: var(--text-sub); margin: 2px 0 8px; }
-
-    .mini-progress {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--success);
-    }
-
-    .mini-bar {
-      flex: 1;
-      height: 6px;
-      background: #e2e8f0;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .mini-bar-fill {
-      height: 100%;
-      background: var(--success);
-      transition: width 0.3s ease;
-    }
-
-    /* Bubble Detail View */
-    .sub-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .btn-back {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary);
-      cursor: pointer;
-      padding: 6px 0;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .toggle-blind {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .layer-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 14px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-
-    /* Chunk Learning Card */
-    .chunk-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
-    }
-
-    .chunk-card.mastered { border-color: var(--success); }
-
-    .chunk-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .badge-sit { background: var(--primary-soft); color: var(--primary); padding: 4px 10px; border-radius: 8px; }
-    .badge-reg { color: var(--text-sub); }
-
-    .audio-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn-audio {
-      flex: 1;
-      border: none;
-      border-radius: 14px;
-      padding: 12px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s;
-    }
-
-    .btn-audio:active { transform: scale(0.97); }
-    .btn-play { background: var(--primary); color: #fff; }
-    .btn-slow { background: var(--primary-soft); color: var(--primary); flex: 0.65; }
-
-    .phrase-box {
-      background: #f8fafc;
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      cursor: pointer;
-      border: 1px dashed #cbd5e1;
-    }
-
-    .phrase-en {
-      font-size: 1.22rem;
-      font-weight: 800;
-      line-height: 1.4;
-      color: var(--text-main);
-      transition: filter 0.25s;
-    }
-
-    .phrase-en.blurred { filter: blur(8px); user-select: none; }
-
-    .tap-hint {
-      font-size: 0.72rem;
-      color: var(--text-sub);
-      margin-top: 6px;
-    }
-
-    .thai-box {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-
-    .phrase-th { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
-    .nuance-th {
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: #475569;
-      background: var(--warning-soft);
-      padding: 10px 12px;
-      border-radius: 12px;
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .btn-action {
-      border: none;
-      border-radius: 14px;
-      padding: 13px 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .btn-practice { background: #f1f5f9; color: var(--text-sub); }
-    .btn-master { background: var(--success); color: #fff; }
-    .btn-master.done { background: var(--success-soft); color: #047857; border: 1.5px solid var(--success); }
-
-    .card-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 4px;
-    }
-
-    .btn-nav {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 16px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      color: var(--text-main);
-    }
-
-    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    /* Speaking Challenge Tab */
-    .challenge-box {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .btn-mic {
-      background: linear-gradient(135deg, #ef4444, #f97316);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 16px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-mic.listening { animation: pulse 1.2s infinite; }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
-      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
-
-    .transcript-box {
-      background: #f1f5f9;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      min-height: 46px;
-      color: var(--text-main);
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      opacity: 0;
-      transition: all 0.3s ease;
+    /* Subtle CRT Scanline Effect */
+    .scanlines {
       pointer-events: none;
-      white-space: nowrap;
-      z-index: 50;
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+      z-index: 40;
     }
 
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    /* Low Time Vignette Overlay */
+    #danger-vignette {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      box-shadow: inset 0 0 65px 22px rgba(239, 68, 68, 0.85);
+      z-index: 35;
+    }
+
+    .vignette-warn {
+      opacity: 0.75 !important;
+      animation: pulseVignette 1s infinite alternate;
+    }
+
+    .vignette-critical {
+      opacity: 1 !important;
+      animation: pulseVignette 0.35s infinite alternate;
+    }
+
+    @keyframes pulseVignette {
+      from { box-shadow: inset 0 0 45px 12px rgba(220, 38, 38, 0.65); }
+      to   { box-shadow: inset 0 0 90px 32px rgba(255, 30, 30, 0.98); }
+    }
+
+    /* Screen Shake Animations */
+    @keyframes shakeHard {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 4px); }
+      40% { transform: translate(6px, -4px); }
+      60% { transform: translate(-4px, -3px); }
+      80% { transform: translate(4px, 3px); }
+    }
+
+    @keyframes shakeMicro {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      75% { transform: translate(2px, -1px); }
+    }
+
+    .shake-hit {
+      animation: shakeHard 0.35s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    .shake-panic {
+      animation: shakeMicro 0.16s infinite;
+    }
+
+    /* Fonts & DOOM Bevel Styling */
+    .font-doom {
+      font-family: 'Press Start 2P', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .doom-panel {
+      background: linear-gradient(180deg, #27272f 0%, #18181d 100%);
+      border: 2px solid #484854;
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.12), inset -2px -2px 0 rgba(0,0,0,0.65);
+    }
+
+    .doom-btn {
+      background: linear-gradient(180deg, #32323c 0%, #1c1c22 100%);
+      border: 2px solid #525260;
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.15), 0 3px 0 #09090b;
+      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .doom-btn:hover:not(:disabled) {
+      border-color: #f97316;
+      background: linear-gradient(180deg, #3f2826 0%, #241414 100%);
+    }
+
+    .doom-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: inset 1px 1px 0 rgba(0,0,0,0.4), 0 1px 0 #09090b;
+    }
+
+    .doom-btn-primary {
+      background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
+      border: 2px solid #f87171;
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.28), 0 4px 0 #450a0a;
+    }
+
+    .doom-btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+      border-color: #fca5a5;
+    }
+
+    /* Custom Scrollbar inside modal */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #121215; }
+    ::-webkit-scrollbar-thumb { background: #4b4b57; border-radius: 3px; }
   </style>
 </head>
 <body>
-  <div class="mobile-shell">
-    <header class="app-header">
-      <div class="header-top">
-        <div class="brand">🫧 WordBubble</div>
-        <div class="stats-pill-group">
-          <div class="pill pill-xp">⚡ <span id="xp-count">0</span> XP</div>
-          <div class="pill pill-lvl">Lv.<span id="lvl-count">1</span></div>
+
+  <!-- VERTICAL MOBILE FRAME -->
+  <div id="mobile-chassis">
+    <div class="scanlines"></div>
+    <div id="danger-vignette"></div>
+
+    <!-- TOP BAR: BRANDING, TIER BADGE, AUTH -->
+    <header class="relative z-20 flex items-center justify-between px-3 py-2.5 bg-[#121216] border-b-2 border-[#353540]">
+      <div class="flex items-center gap-2">
+        <div class="w-2.5 h-6 bg-red-600 shadow-[0_0_10px_#dc2626]"></div>
+        <div>
+          <h1 class="font-doom text-[11px] text-red-500 leading-none tracking-wider">MATH DOOM</h1>
+          <p class="text-[10px] text-zinc-400 font-semibold tracking-wide mt-0.5">60s SLAYER // THAI EDITION</p>
         </div>
       </div>
-      <div class="progress-wrap">
-        <div class="progress-track">
-          <div class="progress-fill" id="global-progress-bar"></div>
-        </div>
-        <div class="progress-label" id="global-progress-text">0%</div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- Tier Pill -->
+        <button id="btn-tier-modal" class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded border border-zinc-600 bg-zinc-800 text-zinc-200 hover:border-amber-400 transition">
+          <span id="tier-badge-text">FREE TIER</span>
+        </button>
+
+        <!-- Supabase Auth Button -->
+        <button id="btn-auth-modal" class="flex items-center gap-1.5 px-2 py-1 text-[10px] font-bold rounded border border-red-800/80 bg-red-950/60 text-red-200 hover:bg-red-900/70 transition">
+          <span id="auth-status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+          <span id="auth-btn-label">SIGN IN</span>
+        </button>
       </div>
     </header>
 
-    <main class="main-view" id="app-root">
-      <p style="text-align:center; color:#64748b; margin-top:40px;">กำลังโหลดคลังคำศัพท์...</p>
+    <!-- MAIN VIEWPORT AREA -->
+    <main class="relative z-10 flex-1 flex flex-col overflow-y-auto px-3.5 py-3">
+
+      <!-- SCREEN 1: LOBBY / MISSION BRIEFING -->
+      <section id="screen-lobby" class="flex-1 flex flex-col justify-between gap-3">
+        <!-- Hero Banner -->
+        <div class="doom-panel p-4 rounded-md relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 text-[10px] font-bold bg-red-950 text-red-400 border border-red-800 rounded">ADAPTIVE ENGINE v1.0</span>
+            <span id="db-count-badge" class="text-[10px] font-mono-tech text-zinc-400">DB: LOADING...</span>
+          </div>
+          <h2 class="text-xl font-bold text-white leading-tight">
+            ล่าปีศาจคณิตศาสตร์ <span class="text-red-500">ภายใน 60 วินาที</span>
+          </h2>
+          <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">
+            ระบบปรับความยากอัตโนมัติ (Adaptive Learning) คัดโจทย์ที่ท้าทายกว่าระดับปัจจุบันของคุณเล็กน้อย ตอบถูกเพิ่ม Elo &amp; XP ตอบผิดเสียพลังชีวิต!
+          </p>
+
+          <!-- User Adaptive Telemetry -->
+          <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-zinc-700/80 text-center">
+            <div class="bg-black/40 p-2 rounded border border-zinc-800">
+              <div class="text-[10px] text-zinc-400 uppercase">Current Elo</div>
+              <div id="lobby-elo" class="font-doom text-xs text-amber-400 mt-1">300</div>
+            </div>
+            <div class="bg-black/40 p-2 rounded border border-zinc-800">
+              <div class="text-[10px] text-zinc-400 uppercase">Rank Tier</div>
+              <div id="lobby-rank" class="text-xs font-bold text-emerald-400 mt-0.5">MARINE</div>
+            </div>
+            <div class="bg-black/40 p-2 rounded border border-zinc-800">
+              <div class="text-[10px] text-zinc-400 uppercase">Daily Quota</div>
+              <div id="lobby-quota" class="font-mono-tech text-xs font-bold text-zinc-200 mt-0.5">10/10</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Difficulty / Mode Selector -->
+        <div class="doom-panel p-3 rounded-md">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase text-zinc-300 tracking-wider">เลือกโหมดการรบ (Combat Mode)</span>
+            <button id="btn-sound-toggle" class="text-[11px] font-mono-tech text-amber-400 hover:underline">SFX: ON</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-mode="adaptive" class="mode-btn doom-btn p-2.5 rounded text-left border-amber-500 bg-red-950/30">
+              <div class="text-xs font-bold text-amber-400">⚡ ADAPTIVE ZPD</div>
+              <div class="text-[10px] text-zinc-300 mt-0.5">ไต่ระดับตามฝีมือจริง (แนะนำ)</div>
+            </button>
+            <button data-mode="hell" class="mode-btn doom-btn p-2.5 rounded text-left">
+              <div class="text-xs font-bold text-red-400">🔥 NIGHTMARE (PRO)</div>
+              <div class="text-[10px] text-zinc-400 mt-0.5">โจทย์โหด A-Level + 2x XP</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Skill Mastery Breakdown -->
+        <div class="doom-panel p-3 rounded-md">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase text-zinc-300">ความเชี่ยวชาญแยกบท (Cumulative Map)</span>
+            <span id="lobby-accuracy" class="text-[10px] font-mono-tech text-zinc-400">ACC: 0%</span>
+          </div>
+          <div id="topic-bars" class="space-y-2 text-[11px]">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="btn-start-battle" class="doom-btn-primary w-full py-3.5 rounded-md font-doom text-xs text-white tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
+          <span>ENTER THE ARENA</span>
+          <span class="text-amber-300">▶</span>
+        </button>
+      </section>
+
+      <!-- SCREEN 2: ACTIVE 60-SECOND COMBAT ARENA -->
+      <section id="screen-battle" class="hidden flex-1 flex flex-col justify-between gap-2.5">
+        <!-- Top Combat Telemetry: Timer & Question Rating -->
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1">
+            <div class="flex items-center gap-1.5">
+              <span id="q-topic-badge" class="px-2 py-0.5 text-[10px] font-bold bg-zinc-800 border border-zinc-600 rounded text-amber-300 uppercase">ALGEBRA</span>
+              <span id="q-diff-badge" class="text-[10px] font-mono-tech text-zinc-400">LVL 350</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] text-zinc-400 uppercase">TIME LEFT</span>
+              <span id="timer-digits" class="font-doom text-sm text-emerald-400">60.0</span>
+            </div>
+          </div>
+
+          <!-- 60s Countdown Progress Bar -->
+          <div class="w-full h-3 bg-zinc-900 border border-zinc-700 rounded-sm overflow-hidden p-0.5">
+            <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-100" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Question Display Box -->
+        <div class="doom-panel p-3.5 rounded-md flex-1 flex flex-col justify-center relative min-h-[155px]">
+          <div class="flex items-center justify-between text-[10px] font-mono-tech text-zinc-400 mb-2">
+            <span id="q-id-label">TARGET #Q001</span>
+            <span id="q-target-delta" class="text-amber-400">ZPD +35 ELO</span>
+          </div>
+          <div id="q-text-th" class="text-base font-bold text-white leading-snug">
+            กำลังโหลดข้อมูลศัตรู...
+          </div>
+          <div id="q-text-en" class="text-xs text-zinc-400 mt-1.5 italic">
+            Loading target data...
+          </div>
+        </div>
+
+        <!-- 4 Multiple Choice Weapon Slots -->
+        <div id="choices-container" class="grid grid-cols-1 gap-2">
+          <!-- 4 buttons injected dynamically by app.js -->
+        </div>
+
+        <!-- Post-Answer Feedback Drawer -->
+        <div id="feedback-box" class="hidden doom-panel p-3 rounded-md border-l-4 border-amber-500">
+          <div class="flex items-center justify-between">
+            <span id="feedback-title" class="font-doom text-[11px] text-emerald-400">CRITICAL HIT!</span>
+            <span id="feedback-delta" class="font-mono-tech text-xs font-bold text-amber-300">+24 ELO | +120 XP</span>
+          </div>
+          <p id="feedback-explanation" class="text-xs text-zinc-200 mt-1.5 leading-relaxed"></p>
+          <button id="btn-next-question" class="doom-btn-primary w-full mt-2.5 py-2.5 rounded text-xs font-bold uppercase tracking-wider text-white">
+            NEXT TARGET (ลุยข้อต่อไป) ▶
+          </button>
+        </div>
+
+        <!-- Abort / Back to Base -->
+        <div class="flex justify-between items-center pt-0.5">
+          <button id="btn-quit-battle" class="text-[11px] text-zinc-400 hover:text-red-400 underline">
+            ← ถอยทัพ (Exit Arena)
+          </button>
+          <span id="battle-streak-badge" class="text-[11px] font-mono-tech text-amber-400">STREAK: 0x</span>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: GAME OVER / PAYWALL / VICTORY -->
+      <section id="screen-gameover" class="hidden flex-1 flex flex-col justify-center items-center text-center gap-4 px-2">
+        <div class="doom-panel p-5 rounded-md w-full border-red-700">
+          <div id="gameover-tag" class="font-doom text-sm text-red-500 mb-2">YOU WERE SLAIN</div>
+          <p id="gameover-desc" class="text-xs text-zinc-300 leading-relaxed">
+            พลังชีวิตหมดลงแล้ว! คณิตศาสตร์เป็นวิชาที่ต้องอาศัยพื้นฐานสะสม ลองทบทวนแล้วลุยใหม่
+          </p>
+
+          <div class="grid grid-cols-2 gap-2.5 my-4 text-left">
+            <div class="bg-black/50 p-2.5 rounded border border-zinc-800">
+              <div class="text-[10px] text-zinc-400">FINAL ELO</div>
+              <div id="go-elo" class="font-doom text-sm text-amber-400 mt-1">300</div>
+            </div>
+            <div class="bg-black/50 p-2.5 rounded border border-zinc-800">
+              <div class="text-[10px] text-zinc-400">TOTAL XP</div>
+              <div id="go-xp" class="font-doom text-sm text-emerald-400 mt-1">0</div>
+            </div>
+          </div>
+
+          <button id="btn-respawn" class="doom-btn-primary w-full py-3 rounded font-doom text-xs text-white uppercase">
+            RESPAWN (เกิดใหม่ลุยต่อ)
+          </button>
+        </div>
+      </section>
+
     </main>
 
-    <div class="toast" id="toast"></div>
+    <!-- CLASSIC DOOM BOTTOM STATUS BAR (HUD) -->
+    <footer class="relative z-20 bg-[#1b1b21] border-t-2 border-[#4a4a57] px-2 py-2 grid grid-cols-12 items-center gap-1">
+      <!-- ARMOR / STREAK -->
+      <div class="col-span-3 bg-[#101014] border border-zinc-700 py-1.5 px-1 text-center rounded-sm">
+        <div id="hud-streak" class="font-doom text-xs text-amber-400">0x</div>
+        <div class="text-[9px] font-bold text-zinc-400 tracking-wider mt-0.5">STREAK</div>
+      </div>
+
+      <!-- HEALTH -->
+      <div class="col-span-3 bg-[#101014] border border-zinc-700 py-1.5 px-1 text-center rounded-sm">
+        <div id="hud-hp" class="font-doom text-xs text-red-500">100%</div>
+        <div class="text-[9px] font-bold text-zinc-400 tracking-wider mt-0.5">HEALTH</div>
+      </div>
+
+      <!-- DOOMGUY SLAYER FACE PORTRAIT -->
+      <div class="col-span-2 flex justify-center">
+        <div id="doomguy-frame" class="w-11 h-11 bg-[#0c0c0f] border-2 border-zinc-600 rounded-sm flex items-center justify-center overflow-hidden shadow-inner">
+          <!-- Dynamic Pixel SVG Face injected by app.js -->
+        </div>
+      </div>
+
+      <!-- ELO RATING -->
+      <div class="col-span-2 bg-[#101014] border border-zinc-700 py-1.5 px-1 text-center rounded-sm">
+        <div id="hud-elo" class="font-doom text-[10px] text-emerald-400">300</div>
+        <div class="text-[9px] font-bold text-zinc-400 tracking-wider mt-0.5">ELO</div>
+      </div>
+
+      <!-- XP SCORE -->
+      <div class="col-span-2 bg-[#101014] border border-zinc-700 py-1.5 px-1 text-center rounded-sm">
+        <div id="hud-xp" class="font-doom text-[10px] text-sky-400">0</div>
+        <div class="text-[9px] font-bold text-zinc-400 tracking-wider mt-0.5">XP</div>
+      </div>
+    </footer>
+
+    <!-- MODAL 1: SUPABASE GOOGLE AUTH TEMPLATE -->
+    <div id="modal-auth" class="hidden absolute inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+      <div class="doom-panel w-full p-4 rounded-md border-red-700">
+        <div class="flex items-center justify-between border-b border-zinc-700 pb-2 mb-3">
+          <h3 class="font-doom text-xs text-red-400">SUPABASE AUTH</h3>
+          <button class="close-modal text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+
+        <div id="auth-logged-out-view">
+          <p class="text-xs text-zinc-300 leading-relaxed mb-3">
+            เข้าสู่ระบบด้วยบัญชี Google เพื่อบันทึกค่า <span class="text-amber-400 font-bold">Adaptive Elo, XP</span> และประวัติการฝึกฝนขึ้น Cloud (Supabase PostgreSQL)
+          </p>
+
+          <button id="btn-google-signin" class="w-full py-2.5 px-3 bg-white hover:bg-zinc-200 text-zinc-900 font-bold text-xs rounded flex items-center justify-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+              <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
+              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z"/>
+            </svg>
+            <span>Continue with Google (Supabase)</span>
+          </button>
+
+          <div class="mt-3 p-2 bg-black/60 rounded border border-zinc-800 text-[10px] font-mono-tech text-zinc-400">
+            // Dev Note: พร้อมใช้งานเมื่อใส่ SUPABASE_URL และ SUPABASE_ANON_KEY ในไฟล์ app.js (ตอนนี้ทำงานในโหมด Mock OAuth)
+          </div>
+        </div>
+
+        <div id="auth-logged-in-view" class="hidden">
+          <div class="flex items-center gap-3 bg-black/50 p-3 rounded border border-zinc-700 mb-3">
+            <div class="w-10 h-10 rounded-full bg-red-700 flex items-center justify-center font-doom text-xs text-white" id="user-avatar-initials">SL</div>
+            <div class="overflow-hidden">
+              <div id="user-display-name" class="text-xs font-bold text-white truncate">Slayer Student</div>
+              <div id="user-display-email" class="text-[10px] font-mono-tech text-zinc-400 truncate">student@example.com</div>
+            </div>
+          </div>
+          <button id="btn-signout" class="doom-btn w-full py-2 rounded text-xs font-bold text-red-400">
+            SIGN OUT (ออกจากระบบ)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: FREE VS PAID TIER UPGRADE -->
+    <div id="modal-tier" class="hidden absolute inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+      <div class="doom-panel w-full p-4 rounded-md border-amber-500">
+        <div class="flex items-center justify-between border-b border-zinc-700 pb-2 mb-3">
+          <h3 class="font-doom text-xs text-amber-400">SLAYER PASS (TIERS)</h3>
+          <button class="close-modal text-zinc-400 hover:text-white text-sm font-bold">✕</button>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <!-- Free Plan -->
+          <div class="p-3 rounded bg-black/50 border border-zinc-700">
+            <div class="flex justify-between items-center font-bold text-zinc-200">
+              <span>RECRUIT (FREE TIER)</span>
+              <span>฿0 / เดือน</span>
+            </div>
+            <ul class="text-[11px] text-zinc-400 mt-1.5 space-y-1">
+              <li>• เล่นได้สูงสุด 10 ข้อต่อวัน (Daily Quota)</li>
+              <li>• ระบบ Adaptive คัดโจทย์พื้นฐาน (Elo 100 - 600)</li>
+              <li>• เฉลยสั้นหลังจบข้อ</li>
+            </ul>
+          </div>
+
+          <!-- Paid Plan -->
+          <div class="p-3 rounded bg-gradient-to-b from-red-950/70 to-black border-2 border-amber-500">
+            <div class="flex justify-between items-center font-bold text-amber-400">
+              <span>🔥 SLAYER PRO (PAID TIER)</span>
+              <span>฿149 / เดือน</span>
+            </div>
+            <ul class="text-[11px] text-zinc-200 mt-1.5 space-y-1">
+              <li>• ตะลุยโจทย์ไม่จำกัดจำนวนข้อ (Unlimited)</li>
+              <li>• ปลดล็อกคลังข้อสอบ A-Level &amp; PAT1 (Elo 600 - 1200+)</li>
+              <li>• โหมด Nightmare + เทคนิคลัดพิชิตโจทย์ใน 60 วิ</li>
+            </ul>
+            <button id="btn-toggle-pro" class="doom-btn-primary w-full mt-3 py-2 rounded font-bold text-xs text-white uppercase">
+              ACTIVATE PRO DEMO (ทดลองใช้ PRO ฟรี)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script src="app.js"></script>
