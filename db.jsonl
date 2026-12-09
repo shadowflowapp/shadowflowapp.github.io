@@ -1,6 +1,6 @@
-{"id": "itm_001", "en": "cat", "th": "แมว", "distractors": ["หมา", "นก", "ปลา"], "word_count": 1, "elo": 800, "pos": "noun"}
-{"id": "itm_002", "en": "hungry", "th": "หิว", "distractors": ["ง่วง", "โกรธ", "หนาว"], "word_count": 1, "elo": 850, "pos": "adj"}
-{"id": "itm_003", "en": "catch up", "th": "ตามให้ทัน / คุยอัปเดตชีวิต", "distractors": ["ยอมแพ้", "ตื่นนอน", "มองหา"], "word_count": 2, "elo": 1050, "pos": "phrase"}
-{"id": "itm_004", "en": "on the fence", "th": "ยังตัดสินใจไม่ได้", "distractors": ["อยู่บนรั้ว", "มั่นใจมาก", "รีบเร่ง"], "word_count": 3, "elo": 1200, "pos": "idiom"}
-{"id": "itm_005", "en": "Could you speak a bit slower?", "th": "คุณช่วยพูดช้าลงหน่อยได้ไหม", "distractors": ["คุณช่วยพูดดังขึ้นหน่อยได้ไหม", "คุณกำลังจะไปที่ไหน", "ฉันไม่เข้าใจที่คุณเขียน"], "word_count": 6, "elo": 1100, "pos": "sentence"}
-{"id": "itm_006", "en": "I'll take a rain check.", "th": "ไว้โอกาสหน้าแล้วกันนะ", "distractors": ["ฉันจะออกไปเช็กฝน", "ฉันลืมพกร่มมา", "วันนี้ฝนตกหนักมาก"], "word_count": 5, "elo": 1350, "pos": "sentence"}
+{"en": "cat", "th": "แมว", "distractor": "หมา"}
+{"en": "hungry", "th": "หิว", "distractor": "ง่วง"}
+{"en": "catch up", "th": "ตามให้ทัน / คุยอัปเดตชีวิต", "distractor": "ยอมแพ้"}
+{"en": "on the fence", "th": "ยังตัดสินใจไม่ได้", "distractor": "อยู่บนรั้ว"}
+{"en": "Could you speak a bit slower?", "th": "คุณช่วยพูดช้าลงหน่อยได้ไหม", "distractor": "คุณช่วยพูดดังขึ้นหน่อยได้ไหม"}
+{"en": "I'll take a rain check.", "th": "ไว้โอกาสหน้าแล้วกันนะ", "distractor": "ฉันจะออกไปเช็กฝน"}
