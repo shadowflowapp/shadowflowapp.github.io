@@ -3,14 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LexiFlow TH — Adaptive English</title>
+  <title>LexiFlow TH — Dark Mode</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS SDK (Ready for Auth & DB sync) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    /* Enforce Mobile Viewport Frame on Desktop */
+    :root {
+      --bg-outer: #0b0d10;
+      --bg-surface: #12151a;
+      --bg-card: #191d24;
+      --bg-btn: #1e232c;
+      --border-subtle: #282e3a;
+      --text-primary: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
     body {
-      background-color: #0f172a;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -24,7 +33,7 @@
       max-width: 430px;
       height: 100dvh;
       max-height: 932px;
-      background-color: #ffffff;
+      background-color: var(--bg-surface);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -34,9 +43,9 @@
     @media (min-width: 450px) {
       #mobile-shell {
         height: 92dvh;
-        border: 8px solid #1e293b;
-        border-radius: 36px;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        border: 6px solid #232833;
+        border-radius: 34px;
+        box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75);
       }
     }
 
@@ -55,68 +64,67 @@
 <body>
 
   <main id="mobile-shell">
-    <!-- Top Bar: User Elo, Tier Badge & Google Auth -->
-    <header class="px-5 pt-5 pb-3 border-b border-slate-100 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span id="user-tier-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+    <!-- Header: Learned Count, Tier & Google Auth -->
+    <header class="px-5 pt-5 pb-3 border-b border-[#232833] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span id="user-tier-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1e2430] text-slate-300 border border-[#2d3546]">
           Free
         </span>
-        <span class="text-xs font-semibold text-slate-500">
-          Rating: <strong id="user-elo" class="text-indigo-600">1000</strong>
+        <span class="text-xs font-medium text-slate-400">
+          Learned: <strong id="learned-count" class="text-emerald-400 text-sm">0</strong>
         </span>
       </div>
 
-      <button id="auth-btn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1.5 transition">
+      <button id="auth-btn" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#191d24] border border-[#282e3a] text-slate-200 hover:bg-[#222832] flex items-center gap-1.5 transition">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
         <span id="auth-label">Sign in</span>
       </button>
     </header>
 
-    <!-- Daily Limit / Freemium Progress Bar -->
-    <div class="px-5 py-2 bg-slate-50 flex items-center justify-between text-[11px] text-slate-500">
-      <span id="length-category-label">Category: Word</span>
+    <!-- Status Strip: Review Queue & Daily Limit -->
+    <div class="px-5 py-2 bg-[#161920] border-b border-[#202530] flex items-center justify-between text-[11px] text-slate-400">
+      <span id="queue-status">Mode: Random</span>
       <span id="daily-quota-label">Daily: 0 / 20</span>
     </div>
 
-    <!-- Main Learning Card Area -->
+    <!-- Center English Card & Audio Button -->
     <section class="flex-1 flex flex-col justify-center items-center px-6 text-center">
-      <div id="card-container" class="w-full py-8 px-4 rounded-2xl bg-slate-50 border border-slate-100 shadow-sm flex flex-col items-center">
-        
-        <button id="audio-btn" aria-label="Listen to pronunciation" class="mb-4 w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-md hover:bg-indigo-700 active:scale-95 transition">
+      <div class="w-full py-8 px-5 rounded-2xl bg-[#191d24] border border-[#282e3a] flex flex-col items-center">
+        <button id="audio-btn" aria-label="Listen to American English pronunciation" class="mb-5 w-12 h-12 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center hover:bg-indigo-500/30 active:scale-95 transition">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
           </svg>
         </button>
 
-        <h1 id="english-prompt" class="text-2xl font-bold text-slate-800 leading-snug break-words">
+        <h1 id="english-prompt" class="text-2xl font-bold text-slate-100 leading-snug break-words">
           Loading...
         </h1>
-        
-        <p id="item-meta" class="mt-2 text-xs text-slate-400">
-          Tap speaker to listen (US Male)
+
+        <p class="mt-2.5 text-xs text-slate-400">
+          Tap speaker for US male voice
         </p>
       </div>
     </section>
 
-    <!-- Two-Option Thai Answer Buttons -->
+    <!-- Two Thai Options -->
     <footer class="p-6 pb-8 flex flex-col gap-3">
-      <button id="option-0" class="option-btn w-full py-4 px-5 rounded-xl border-2 border-slate-200 text-slate-800 font-semibold text-lg hover:border-indigo-400 active:scale-[0.99] transition">
+      <button id="option-0" class="option-btn w-full py-4 px-5 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-lg hover:border-indigo-400/60 active:scale-[0.99] transition">
         ...
       </button>
-      <button id="option-1" class="option-btn w-full py-4 px-5 rounded-xl border-2 border-slate-200 text-slate-800 font-semibold text-lg hover:border-indigo-400 active:scale-[0.99] transition">
+      <button id="option-1" class="option-btn w-full py-4 px-5 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-lg hover:border-indigo-400/60 active:scale-[0.99] transition">
         ...
       </button>
     </footer>
 
-    <!-- Paywall / Daily Limit Modal -->
-    <div id="upgrade-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-6 z-50">
-      <div class="bg-white rounded-2xl p-6 text-center max-w-xs w-full shadow-xl">
-        <h2 class="text-lg font-bold text-slate-800">Daily Free Limit Reached</h2>
-        <p class="text-sm text-slate-500 mt-2">Upgrade to Pro for unlimited adaptive sessions and full sentence mastery.</p>
-        <button id="upgrade-btn" class="mt-5 w-full py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700">
+    <!-- Freemium Limit Modal -->
+    <div id="upgrade-modal" class="hidden absolute inset-0 bg-black/75 backdrop-blur-xs flex items-center justify-center p-6 z-50">
+      <div class="bg-[#191d24] border border-[#2e3544] rounded-2xl p-6 text-center max-w-xs w-full">
+        <h2 class="text-lg font-bold text-slate-100">Daily Free Limit Reached</h2>
+        <p class="text-sm text-slate-400 mt-2">Upgrade to Pro for unlimited daily practice.</p>
+        <button id="upgrade-btn" class="mt-5 w-full py-3 rounded-xl bg-indigo-500 text-white font-semibold text-sm hover:bg-indigo-600 transition">
           Unlock Pro (Demo)
         </button>
-        <button id="close-modal-btn" class="mt-2 w-full py-2 text-xs text-slate-400 hover:text-slate-600">
+        <button id="close-modal-btn" class="mt-2 w-full py-2 text-xs text-slate-400 hover:text-slate-200">
           Close
         </button>
       </div>
