@@ -1,6 +1,100 @@
-{"en": "cat", "th": "แมว", "distractor": "หมา"}
-{"en": "hungry", "th": "หิว", "distractor": "ง่วง"}
-{"en": "catch up", "th": "ตามให้ทัน / คุยอัปเดตชีวิต", "distractor": "ยอมแพ้"}
-{"en": "on the fence", "th": "ยังตัดสินใจไม่ได้", "distractor": "อยู่บนรั้ว"}
-{"en": "Could you speak a bit slower?", "th": "คุณช่วยพูดช้าลงหน่อยได้ไหม", "distractor": "คุณช่วยพูดดังขึ้นหน่อยได้ไหม"}
-{"en": "I'll take a rain check.", "th": "ไว้โอกาสหน้าแล้วกันนะ", "distractor": "ฉันจะออกไปเช็กฝน"}
+{"en": "I need a cup of coffee first.", "th": "ฉันขอกาแฟสักแก้วก่อนนะ", "distractor": "ฉันขอชาเย็นสักแก้วก่อนนะ"}
+{"en": "Do you take sugar in your coffee?", "th": "คุณใส่น้ำตาลในกาแฟไหม", "distractor": "คุณใส่นมในชาไหม"}
+{"en": "This coffee is too hot to drink.", "th": "กาแฟนี้ร้อนเกินไปจนดื่มไม่ได้", "distractor": "กาแฟนี้เย็นเกินไปจนดื่มไม่ได้"}
+{"en": "Let's grab coffee after work.", "th": "ไปดื่มกาแฟกันหลังเลิกงาน", "distractor": "ไปกินข้าวกันหลังเลิกงาน"}
+{"en": "I drink black coffee every morning.", "th": "ฉันดื่มกาแฟดำทุกเช้า", "distractor": "ฉันดื่มนมร้อนทุกเช้า"}
+{"en": "Where is the nearest coffee shop?", "th": "ร้านกาแฟที่ใกล้ที่สุดอยู่ที่ไหน", "distractor": "ร้านขายยาที่ใกล้ที่สุดอยู่ที่ไหน"}
+{"en": "She ordered an iced coffee.", "th": "เธอสั่งกาแฟเย็น", "distractor": "เธอสั่งน้ำส้มปั่น"}
+{"en": "Can I get a refill of coffee?", "th": "ฉันขอเติมกาแฟเพิ่มได้ไหม", "distractor": "ฉันขอเช็กบิลหน่อยได้ไหม"}
+{"en": "I can't function without my morning coffee.", "th": "ฉันทำงานไม่รู้เรื่องถ้าไม่ได้กาแฟยามเช้า", "distractor": "ฉันนอนไม่หลับถ้าไม่ได้ดื่มนมอุ่น"}
+{"en": "The coffee smells amazing this morning.", "th": "เช้านี้กาแฟหอมมาก", "distractor": "เช้านี้ขนมปังไหม้มาก"}
+{"en": "Would you like some more coffee?", "th": "รับกาแฟเพิ่มอีกไหม", "distractor": "รับน้ำเปล่าเพิ่มอีกไหม"}
+{"en": "My coffee has gone cold.", "th": "กาแฟของฉันเย็นชืดไปแล้ว", "distractor": "ซุปของฉันเค็มเกินไปแล้ว"}
+{"en": "He spilled coffee on his shirt.", "th": "เขาทำกาแฟหกใส่เสื้อเชิ้ต", "distractor": "เขาทำซอสหกใส่กางเกง"}
+{"en": "I prefer tea over coffee.", "th": "ฉันชอบชามากกว่ากาแฟ", "distractor": "ฉันชอบน้ำอัดลมมากกว่ากาแฟ"}
+{"en": "We met for coffee at nine.", "th": "พวกเรานัดดื่มกาแฟกันตอนเก้าโมง", "distractor": "พวกเรานัดประชุมกันตอนเก้าโมง"}
+{"en": "This coffee tastes a bit bitter.", "th": "กาแฟนี้รสขมนิดหน่อย", "distractor": "กาแฟนี้รสเปรี้ยวนิดหน่อย"}
+{"en": "Do you have decaf coffee?", "th": "มีกาแฟไม่มีคาเฟอีนไหม", "distractor": "มีกาแฟปั่นวิปครีมไหม"}
+{"en": "I brewed a fresh pot of coffee.", "th": "ฉันชงกาแฟหม้อใหม่เสร็จแล้ว", "distractor": "ฉันต้มน้ำร้อนเสร็จแล้ว"}
+{"en": "Coffee keeps me awake at night.", "th": "กาแฟทำให้ฉันตื่นตอนกลางคืน", "distractor": "กาแฟทำให้ฉันง่วงตอนกลางวัน"}
+{"en": "They sell great coffee here.", "th": "ที่นี่ขายกาแฟอร่อยมาก", "distractor": "ที่นี่ขายผลไม้สดมาก"}
+{"en": "I'm making coffee right now.", "th": "ฉันกำลังชงกาแฟอยู่ตอนนี้", "distractor": "ฉันกำลังล้างแก้วอยู่ตอนนี้"}
+{"en": "How do you like your coffee?", "th": "คุณชอบดื่มกาแฟแบบไหน", "distractor": "คุณชอบกินไข่แบบไหน"}
+{"en": "She stopped by for a quick coffee.", "th": "เธอแวะมาดื่มกาแฟแป๊บหนึ่ง", "distractor": "เธอแวะมาคืนหนังสือแป๊บหนึ่ง"}
+{"en": "A warm cup of coffee sounds good.", "th": "กาแฟอุ่น ๆ สักแก้วฟังดูดีนะ", "distractor": "น้ำแข็งใสสักถ้วยฟังดูดีนะ"}
+{"en": "Don't drink coffee too late.", "th": "อย่าดื่มกาแฟดึกเกินไป", "distractor": "อย่ากินขนมดึกเกินไป"}
+{"en": "The coffee machine is broken again.", "th": "เครื่องชงกาแฟเสียอีกแล้ว", "distractor": "เครื่องปรับอากาศเสียอีกแล้ว"}
+{"en": "I bought a bag of coffee beans.", "th": "ฉันซื้อเมล็ดกาแฟมาหนึ่งถุง", "distractor": "ฉันซื้อข้าวสารมาหนึ่งถุง"}
+{"en": "Is there any coffee left?", "th": "ยังมีกาแฟเหลืออยู่ไหม", "distractor": "ยังมีน้ำแข็งเหลืออยู่ไหม"}
+{"en": "We talked over coffee for hours.", "th": "พวกเราคุยกันไปจิบกาแฟไปหลายชั่วโมง", "distractor": "พวกเราเดินเล่นกันหลายชั่วโมง"}
+{"en": "He drinks too much coffee.", "th": "เขาดื่มกาแฟมากเกินไป", "distractor": "เขานอนหลับมากเกินไป"}
+{"en": "I'll have a medium coffee, please.", "th": "ขอกาแฟขนาดกลางแก้วหนึ่งครับ/ค่ะ", "distractor": "ขอน้ำเปล่าขวดใหญ่ขวดหนึ่งครับ/ค่ะ"}
+{"en": "That coffee shop is always crowded.", "th": "ร้านกาแฟนั้นคนแน่นตลอดเลย", "distractor": "ร้านซักรีดนั้นคนแน่นตลอดเลย"}
+{"en": "She added oat milk to her coffee.", "th": "เธอเติมนมโอ๊ตลงในกาแฟของเธอ", "distractor": "เธอเติมมะนาวลงในน้ำชาของเธอ"}
+{"en": "Nothing beats coffee on a rainy day.", "th": "ไม่มีอะไรสู้กาแฟในวันที่ฝนตกได้แล้ว", "distractor": "ไม่มีอะไรสู้ร่มคันใหญ่ในวันที่ฝนตกได้แล้ว"}
+{"en": "I forgot to drink my coffee.", "th": "ฉันลืมดื่มกาแฟของตัวเอง", "distractor": "ฉันลืมเอากุญแจบ้านมา"}
+{"en": "Let's sit outside with our coffee.", "th": "ออกไปนั่งข้างนอกพร้อมกาแฟของเรากัน", "distractor": "ออกไปวิ่งข้างนอกตอนเช้ากัน"}
+{"en": "This coffee is strong enough to wake the dead.", "th": "กาแฟนี้เข้มข้นมากจนปลุกคนตายได้เลย", "distractor": "กาแฟนี้จืดชืดมากจนเหมือนน้ำเปล่า"}
+{"en": "Do you want cream in your coffee?", "th": "คุณใส่ครีมในกาแฟไหม", "distractor": "คุณใส่พริกในก๋วยเตี๋ยวไหม"}
+{"en": "I usually get coffee on my way to work.", "th": "ฉันมักจะซื้อกาแฟระหว่างทางไปทำงาน", "distractor": "ฉันมักจะซื้อหนังสือพิมพ์ระหว่างทางไปทำงาน"}
+{"en": "He invited me out for coffee.", "th": "เขาชวนฉันออกไปดื่มกาแฟ", "distractor": "เขาชวนฉันออกไปดูหนัง"}
+{"en": "The coffee shop opens at seven.", "th": "ร้านกาแฟเปิดเจ็ดโมงเช้า", "distractor": "ร้านกาแฟปิดเจ็ดโมงเย็น"}
+{"en": "I need coffee before I talk to anyone.", "th": "ฉันขอกาแฟก่อนค่อยคุยกับใคร", "distractor": "ฉันขออาบน้ำก่อนค่อยคุยกับใคร"}
+{"en": "She sipped her coffee slowly.", "th": "เธอค่อย ๆ จิบกาแฟช้า ๆ", "distractor": "เธอรีบกินข้าวเร็ว ๆ"}
+{"en": "We ran out of coffee this morning.", "th": "เช้านี้กาแฟของพวกเราหมดพอดี", "distractor": "เช้านี้ไฟฟ้าของพวกเราดับพอดี"}
+{"en": "Can you make me a cup of coffee?", "th": "ช่วยชงกาแฟให้ฉันสักแก้วได้ไหม", "distractor": "ช่วยปิดหน้าต่างให้ฉันหน่อยได้ไหม"}
+{"en": "I'm cutting back on coffee.", "th": "ฉันกำลังลดปริมาณการดื่มกาแฟลง", "distractor": "ฉันกำลังเพิ่มปริมาณการดื่มกาแฟ"}
+{"en": "The coffee tastes burnt.", "th": "กาแฟมีรสไหม้", "distractor": "กาแฟมีรสหวานหอม"}
+{"en": "I like my coffee sweet.", "th": "ฉันชอบดื่มกาแฟรสหวาน", "distractor": "ฉันชอบดื่มกาแฟรสขมจัด"}
+{"en": "Let's grab a coffee and catch up.", "th": "ไปดื่มกาแฟแล้วคุยอัปเดตชีวิตกัน", "distractor": "ไปออกกำลังกายแล้วพักผ่อนกัน"}
+{"en": "They roasted the coffee beans locally.", "th": "พวกเขาคั่วเมล็ดกาแฟในท้องถิ่น", "distractor": "พวกเขาปลูกข้าวโพดในท้องถิ่น"}
+{"en": "I spilled hot coffee on my desk.", "th": "ฉันทำกาแฟร้อนหกใส่โต๊ะทำงาน", "distractor": "ฉันทำน้ำหมึกหกใส่สมุดบันทึก"}
+{"en": "Is this coffee freshly brewed?", "th": "กาแฟนี้เพิ่งชงสดใหม่ใช่ไหม", "distractor": "กาแฟนี้ค้างคืนมาจากเมื่อวานใช่ไหม"}
+{"en": "She had two cups of coffee today.", "th": "วันนี้เธอ飲むกาแฟไปแล้วสองแก้ว", "distractor": "วันนี้เธอทานแอปเปิลไปแล้วสองลูก"}
+{"en": "A good coffee makes the morning better.", "th": "กาแฟดี ๆ สักแก้วทำให้เช้าวันนั้นดีขึ้น", "distractor": "ฝนตกหนักทำให้เช้าวันนั้นรถติด"}
+{"en": "I can smell coffee from the kitchen.", "th": "ฉันได้กลิ่นกาแฟมาจากในครัว", "distractor": "ฉันได้ยินเสียงเพลงมาจากห้องนอน"}
+{"en": "We don't have any coffee at home.", "th": "ที่บ้านพวกเราไม่มีกาแฟเลย", "distractor": "ที่บ้านพวกเราไม่มีน้ำตาลเลย"}
+{"en": "He ordered a large iced coffee.", "th": "เขาสั่งกาแฟเย็นแก้วใหญ่", "distractor": "เขาสั่งชาเขียวมะลิแก้วเล็ก"}
+{"en": "Coffee is popular all around the world.", "th": "กาแฟเป็นที่นิยมไปทั่วโลก", "distractor": "กาแฟปลูกได้เฉพาะบนภูเขาสูงเท่านั้น"}
+{"en": "I need a coffee break.", "th": "ฉันขอพักดื่มกาแฟแป๊บหนึ่ง", "distractor": "ฉันขอเลื่อนการประชุมออกไปก่อน"}
+{"en": "She loves the smell of coffee.", "th": "เธอชอบกลิ่นของกาแฟ", "distractor": "เธอแพ้กลิ่นของกาแฟ"}
+{"en": "This coffee is surprisingly smooth.", "th": "กาแฟนี้นุ่มละมุนเกินคาด", "distractor": "กาแฟนี้เปรี้ยวโดดเกินคาด"}
+{"en": "Did you order coffee or tea?", "th": "คุณสั่งกาแฟหรือชา", "distractor": "คุณสั่งข้าวผัดหรือผัดไทย"}
+{"en": "I always have coffee with breakfast.", "th": "ฉันดื่มกาแฟคู่กับมื้อเช้าเสมอ", "distractor": "ฉันดื่มนมเย็นคู่กับมื้อเย็นเสมอ"}
+{"en": "The coffee mug is too heavy.", "th": "แก้วกาแฟใบนี้หนักเกินไป", "distractor": "แก้วกาแฟใบนี้แตกไปแล้ว"}
+{"en": "Let's stop for coffee on the way.", "th": "แวะซื้อกาแฟระหว่างทางกันเถอะ", "distractor": "แวะเติมน้ำมันระหว่างทางกันเถอะ"}
+{"en": "He gave me a free coffee.", "th": "เขาให้กาแฟฉันฟรีแก้วหนึ่ง", "distractor": "เขาคิดเงินค่ากาแฟฉันสองเท่า"}
+{"en": "I can't sleep after drinking coffee.", "th": "ฉันนอนไม่หลับหลังจากดื่มกาแฟ", "distractor": "ฉันหิวข้าวหลังจากดื่มกาแฟ"}
+{"en": "The coffee shop has free Wi-Fi.", "th": "ร้านกาแฟมีไวไฟฟรี", "distractor": "ร้านกาแฟปิดปรับปรุงชั่วคราว"}
+{"en": "She made coffee for everyone.", "th": "เธอชงกาแฟเผื่อทุกคน", "distractor": "เธอซื้อขนมปังเผื่อทุกคน"}
+{"en": "This coffee is way too sweet.", "th": "กาแฟนี้หวานเกินไปมาก", "distractor": "กาแฟนี้ขมเกินไปมาก"}
+{"en": "I'm craving a cold coffee.", "th": "ฉันอยากดื่มกาแฟเย็น ๆ สักแก้ว", "distractor": "ฉันอยากกินไอศกรีมช็อกโกแลต"}
+{"en": "We shared a pot of coffee.", "th": "พวกเราแบ่งกาแฟกันดื่มคนละนิดจากเหยือกเดียวกัน", "distractor": "พวกเราแบ่งพิซซากันกินคนละชิ้น"}
+{"en": "The coffee smells like caramel.", "th": "กาแฟมีกลิ่นหอมเหมือนคาราเมล", "distractor": "กาแฟมีกลิ่นไหม้เหมือนควันไฟ"}
+{"en": "Do you grind your own coffee?", "th": "คุณบดเมล็ดกาแฟเองไหม", "distractor": "คุณคั่วเมล็ดกาแฟเองไหม"}
+{"en": "I had coffee with my friend yesterday.", "th": "เมื่อวานฉันไปดื่มกาแฟกับเพื่อน", "distractor": "เมื่อวานฉันไปหาหมอฟันคนเดียว"}
+{"en": "She dropped her cup of coffee.", "th": "เธอทำแก้วกาแฟตก", "distractor": "เธอทำโทรศัพท์มือถือตก"}
+{"en": "That coffee was expensive.", "th": "กาแฟแก้วนั้นราคาแพง", "distractor": "กาแฟแก้วนั้นลดราคาครึ่งหนึ่ง"}
+{"en": "I'll get you a coffee too.", "th": "เดี๋ยวฉันซื้อกาแฟเผื่อคุณด้วยนะ", "distractor": "เดี๋ยวฉันจ่ายเงินให้คุณก่อนนะ"}
+{"en": "The coffee is still warm.", "th": "กาแฟยังอุ่นอยู่", "distractor": "กาแฟหกเลอะโต๊ะไปแล้ว"}
+{"en": "We waited at a coffee shop.", "th": "พวกเรารอกันอยู่ที่ร้านกาแฟ", "distractor": "พวกเรารอกันอยู่ที่ป้ายรถเมล์"}
+{"en": "He likes black coffee with no sugar.", "th": "เขาชอบกาแฟดำไม่ใส่น้ำตาล", "distractor": "เขาชอบกาแฟใส่นมข้นหวานเยอะ ๆ"}
+{"en": "I finished my coffee in five minutes.", "th": "ฉันดื่มกาแฟหมดภายในห้านาที", "distractor": "ฉันรอกาแฟนานถึงห้านาที"}
+{"en": "She brought coffee to the meeting.", "th": "เธอถือน้ำกาแฟเข้ามาในที่ประชุม", "distractor": "เธอถือแฟ้มเอกสารเข้ามาในที่ประชุม"}
+{"en": "This coffee shop has cozy seating.", "th": "ร้านกาแฟนี้มีที่นั่งน่านั่งสบาย", "distractor": "ร้านกาแฟนี้มีที่นั่งแคบมาก"}
+{"en": "I don't drink coffee in the afternoon.", "th": "ฉันไม่ดื่มกาแฟช่วงบ่าย", "distractor": "ฉันไม่ดื่มน้ำเย็นช่วงบ่าย"}
+{"en": "Let's order coffee before we leave.", "th": "สั่งกาแฟก่อนพวกเราจะออกเดินทางกัน", "distractor": "เช็กกระเป๋าก่อนพวกเราจะออกเดินทางกัน"}
+{"en": "The coffee tastes rich and bold.", "th": "กาแฟรสชาติเข้มข้นและชัดเจน", "distractor": "กาแฟรสชาติจางและเหมือนน้ำชา"}
+{"en": "I need to buy more coffee.", "th": "ฉันต้องซื้อกาแฟเพิ่ม", "distractor": "ฉันต้องทิ้งกาแฟเก่าทิ้ง"}
+{"en": "He poured coffee into my cup.", "th": "เขารินกาแฟลงในแก้วของฉัน", "distractor": "เขายกแก้วกาแฟออกไปจากโต๊ะ"}
+{"en": "She asked for a cup of coffee.", "th": "เธอขอกาแฟหนึ่งแก้ว", "distractor": "เธอขอใบเสร็จหนึ่งใบ"}
+{"en": "This coffee is cold brew.", "th": "กาแฟนี้เป็นกาแฟสกัดเย็น", "distractor": "กาแฟนี้เป็นกาแฟสำเร็จรูป"}
+{"en": "I found a great coffee place nearby.", "th": "ฉันเจอร้านกาแฟดี ๆ ใกล้ ๆ แถวนี้", "distractor": "ฉันเจอร้านซ่อมรองเท้าใกล้ ๆ แถวนี้"}
+{"en": "We had coffee after dinner.", "th": "พวกเราดื่มกาแฟหลังมื้อเย็น", "distractor": "พวกเราเดินย่อยหลังมื้อเย็น"}
+{"en": "The coffee shop was closed early.", "th": "ร้านกาแฟปิดเร็วกว่าปกติ", "distractor": "ร้านกาแฟเปิดสายกว่าปกติ"}
+{"en": "I like iced coffee when it's hot.", "th": "ฉันชอบกาแฟเย็นเวลาอากาศร้อน", "distractor": "ฉันชอบกาแฟร้อนเวลาอากาศร้อน"}
+{"en": "She smiled and took a sip of coffee.", "th": "เธอยิ้มแล้วจิบกาแฟไปหนึ่งอึก", "distractor": "เธอขมวดคิ้วแล้ววางแก้วกาแฟลง"}
+{"en": "Do we have coffee filters?", "th": "พวกเรามีกระดาษกรองกาแฟไหม", "distractor": "พวกเรามีทิชชู่เปียกไหม"}
+{"en": "I spilled coffee on my notes.", "th": "ฉันทำกาแฟหกใส่สมุดจด", "distractor": "ฉันทำสมุดจดหายไป"}
+{"en": "That coffee shop has a nice view.", "th": "ร้านกาแฟนั้นมีวิวที่สวยงาม", "distractor": "ร้านกาแฟนั้นไม่มีหน้าต่างเลย"}
+{"en": "I'm ready for another coffee.", "th": "ฉันพร้อมรับกาแฟอีกแก้วแล้ว", "distractor": "ฉันอิ่มกาแฟจนจุกแล้ว"}
