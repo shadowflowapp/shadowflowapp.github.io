@@ -10,31 +10,31 @@ const supabaseClient = isSupabaseConfigured
   : null;
 
 // ==========================================
-// 2. APPLICATION STATE & FREEMIUM RULES
+// 2. STATE & STORAGE
 // ==========================================
 const FREE_DAILY_LIMIT = 20;
 
 const state = {
-  items: [],
+  items: [], // Array of { en, th, distractor }
   currentItem: null,
+  isReviewItem: false,
   correctIndex: 0,
-  questionStartTime: 0,
   isLocked: false,
   user: null,
-  profile: {
-    elo: 1000,
-    tier: 'free', // 'free' | 'pro'
+  progress: {
+    learned: [],      // Array of `en` strings answered correctly
+    reviewQueue: [],  // Array of `en` strings missed and waiting for reinforcement
+    tier: 'free',     // 'free' | 'pro'
     dailyCount: 0,
-    lastActiveDate: new Date().toISOString().split('T')[0],
-    seenHistory: {} // { itemId: { streak: number, nextReview: timestamp } }
+    lastActiveDate: new Date().toISOString().split('T')[0]
   }
 };
 
 // ==========================================
-// 3. INITIALIZATION & JSONL LOADER
+// 3. INIT & JSONL PARSER
 // ==========================================
 async function init() {
-  loadLocalProfile();
+  loadLocalProgress();
   await loadDatabase('db.jsonl');
   initSpeechSynthesis();
   bindEvents();
@@ -45,195 +45,193 @@ async function init() {
 
 async function loadDatabase(url) {
   try {
-    const response = await fetch(url);
-    const text = await response.text();
-    state.items = text
+    const res = await fetch(url);
+    const rawText = await res.text();
+    state.items = rawText
       .split('\n')
       .map(line => line.trim())
       .filter(Boolean)
-      .map(line => JSON.parse(line));
+      .map(line => JSON.parse(line))
+      .filter(entry => entry && entry.en && entry.th && entry.distractor);
   } catch (err) {
-    console.error('Failed to load JSONL database:', err);
+    console.error('Error loading db.jsonl:', err);
   }
 }
 
 // ==========================================
-// 4. ADAPTIVE LEARNING ENGINE (ELO + SRS)
+// 4. RANDOM + REINFORCEMENT SELECTION
 // ==========================================
+function pickRandomFrom(list, excludeEn = null) {
+  const pool = excludeEn ? list.filter(item => item.en !== excludeEn) : list;
+  const targetPool = pool.length > 0 ? pool : list;
+  const idx = Math.floor(Math.random() * targetPool.length);
+  return targetPool[idx];
+}
+
 function selectNextItem() {
-  const now = Date.now();
-  const userElo = state.profile.elo;
+  if (state.items.length === 0) return null;
 
-  // 1. Filter out items not yet due for Spaced Repetition review
-  let candidates = state.items.filter(item => {
-    const record = state.profile.seenHistory[item.id];
-    if (!record) return true;
-    return record.nextReview <= now;
-  });
+  const currentEn = state.currentItem ? state.currentItem.en : null;
 
-  // Fallback if all items are in cooldown
-  if (candidates.length === 0) {
-    candidates = [...state.items];
+  // Reinforce missed words: ~40% chance to pull from reviewQueue when items are queued
+  if (state.progress.reviewQueue.length > 0 && (Math.random() < 0.4 || state.progress.learned.length >= state.items.length)) {
+    const queueSet = new Set(state.progress.reviewQueue);
+    const reviewCandidates = state.items.filter(item => queueSet.has(item.en));
+    if (reviewCandidates.length > 0) {
+      state.isReviewItem = true;
+      return pickRandomFrom(reviewCandidates, currentEn);
+    }
   }
 
-  // 2. Score candidates by Elo proximity + slight randomness for variety
-  candidates.sort((a, b) => {
-    const diffA = Math.abs(a.elo - userElo) + (Math.random() * 80 - 40);
-    const diffB = Math.abs(b.elo - userElo) + (Math.random() * 80 - 40);
-    return diffA - diffB;
-  });
+  // Otherwise pick randomly from unlearned items first
+  const learnedSet = new Set(state.progress.learned);
+  const unlearned = state.items.filter(item => !learnedSet.has(item.en));
 
-  // Avoid repeating the exact same item twice in a row
-  if (candidates.length > 1 && state.currentItem && candidates[0].id === state.currentItem.id) {
-    return candidates[1];
+  state.isReviewItem = false;
+  if (unlearned.length > 0) {
+    return pickRandomFrom(unlearned, currentEn);
   }
-  return candidates[0];
+
+  // All items learned: replay randomly across full database
+  return pickRandomFrom(state.items, currentEn);
 }
 
-function updateAdaptiveStats(item, isCorrect, responseTimeMs) {
-  const K = 32; // Elo sensitivity factor
-  const expectedScore = 1 / (1 + Math.pow(10, (item.elo - state.profile.elo) / 400));
-  
-  // Speed bonus: answering under 3.5 seconds boosts confidence
-  const speedMultiplier = isCorrect && responseTimeMs < 3500 ? 1.2 : 1.0;
-  const actualScore = isCorrect ? 1 : 0;
+function recordResult(item, isCorrect) {
+  const enKey = item.en;
+  const learnedSet = new Set(state.progress.learned);
 
-  const eloDelta = Math.round(K * speedMultiplier * (actualScore - expectedScore));
-  state.profile.elo = Math.max(400, state.profile.elo + eloDelta);
+  if (isCorrect) {
+    if (!learnedSet.has(enKey)) {
+      state.progress.learned.push(enKey);
+    }
+    // Remove from reviewQueue once answered correctly
+    state.progress.reviewQueue = state.progress.reviewQueue.filter(w => w !== enKey);
+  } else {
+    // Add to reviewQueue to reinforce later
+    if (!state.progress.reviewQueue.includes(enKey)) {
+      state.progress.reviewQueue.push(enKey);
+    }
+  }
 
-  // Update Spaced Repetition schedule
-  const prev = state.profile.seenHistory[item.id] || { streak: 0 };
-  const newStreak = isCorrect ? prev.streak + 1 : 0;
-  // Cooldown: 10s if wrong, otherwise exponential minutes (1m, 4m, 16m...)
-  const cooldownMs = isCorrect ? Math.pow(4, newStreak) * 60 * 1000 : 10 * 1000;
-
-  state.profile.seenHistory[item.id] = {
-    streak: newStreak,
-    nextReview: Date.now() + cooldownMs
-  };
-
-  state.profile.dailyCount += 1;
-  saveProfile();
+  state.progress.dailyCount += 1;
+  saveProgress();
 }
 
 // ==========================================
-// 5. AMERICAN MALE VOICE TTS
+// 5. AMERICAN ENGLISH MALE VOICE
 // ==========================================
-let preferredVoice = null;
+let preferredMaleVoice = null;
 
 function initSpeechSynthesis() {
   if (!('speechSynthesis' in window)) return;
 
-  const pickVoice = () => {
+  const chooseVoice = () => {
     const voices = window.speechSynthesis.getVoices();
-    const usVoices = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+    const enUsVoices = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+    const maleNames = ['Guy', 'Andrew', 'Christopher', 'David', 'Matthew', 'Alex', 'Fred', 'Aaron', 'Male'];
 
-    // Prioritize known US English male voices across Windows, macOS, iOS, and Android
-    const maleKeywords = ['Guy', 'Andrew', 'Christopher', 'David', 'Matthew', 'Alex', 'Fred', 'Male'];
-    preferredVoice =
-      usVoices.find(v => maleKeywords.some(kw => v.name.includes(kw))) ||
-      usVoices[0] ||
+    preferredMaleVoice =
+      enUsVoices.find(v => maleNames.some(name => v.name.toLowerCase().includes(name.toLowerCase()))) ||
+      enUsVoices[0] ||
       null;
   };
 
-  pickVoice();
-  window.speechSynthesis.onvoiceschanged = pickVoice;
+  chooseVoice();
+  window.speechSynthesis.onvoiceschanged = chooseVoice;
 }
 
 function speakEnglish(text) {
-  if (!('speechSynthesis' in window)) return;
+  if (!('speechSynthesis' in window) || !text) return;
   window.speechSynthesis.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  if (preferredVoice) utterance.voice = preferredVoice;
-  utterance.rate = 0.95; // Slightly clearer pacing for ESL learners
-  utterance.pitch = 0.95;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  if (preferredMaleVoice) utter.voice = preferredMaleVoice;
+  utter.rate = 0.95;
+  utter.pitch = 0.92;
 
-  window.speechSynthesis.speak(utterance);
+  window.speechSynthesis.speak(utter);
 }
 
 // ==========================================
-// 6. UI RENDERING & INTERACTION
+// 6. UI RENDERING
 // ==========================================
 function nextQuestion() {
-  if (state.profile.tier === 'free' && state.profile.dailyCount >= FREE_DAILY_LIMIT) {
+  if (state.progress.tier === 'free' && state.progress.dailyCount >= FREE_DAILY_LIMIT) {
     document.getElementById('upgrade-modal').classList.remove('hidden');
     return;
   }
 
-  state.isLocked = false;
   const item = selectNextItem();
+  if (!item) {
+    document.getElementById('english-prompt').textContent = 'No entries found in db.jsonl';
+    return;
+  }
+
+  state.isLocked = false;
   state.currentItem = item;
-  state.questionStartTime = Date.now();
-
-  // Classify length category
-  const category = item.word_count === 1 ? 'Single Word' : item.word_count <= 4 ? 'Phrase' : 'Sentence';
-  document.getElementById('length-category-label').textContent = `Type: ${category} (${item.word_count}w)`;
-  document.getElementById('english-prompt').textContent = item.en;
-
-  // Pick 1 random distractor and randomize button placement
-  const distractor = item.distractors[Math.floor(Math.random() * item.distractors.length)];
   state.correctIndex = Math.random() < 0.5 ? 0 : 1;
 
-  const options = state.correctIndex === 0 ? [item.th, distractor] : [distractor, item.th];
+  const choices = state.correctIndex === 0
+    ? [item.th, item.distractor]
+    : [item.distractor, item.th];
+
+  document.getElementById('english-prompt').textContent = item.en;
+  document.getElementById('queue-status').textContent = state.isReviewItem
+    ? `Mode: Reinforcement (${state.progress.reviewQueue.length} due)`
+    : `Mode: Random (${state.progress.reviewQueue.length} in review)`;
 
   [0, 1].forEach(idx => {
     const btn = document.getElementById(`option-${idx}`);
-    btn.textContent = options[idx];
-    btn.className = 'option-btn w-full py-4 px-5 rounded-xl border-2 border-slate-200 text-slate-800 font-semibold text-lg hover:border-indigo-400 active:scale-[0.99] transition';
+    btn.textContent = choices[idx];
+    btn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-lg hover:border-indigo-400/60 active:scale-[0.99] transition';
   });
 
   renderHeader();
 }
 
-function handleAnswer(selectedIndex) {
-  if (state.isLocked) return;
+function handleAnswer(selectedIdx) {
+  if (state.isLocked || !state.currentItem) return;
   state.isLocked = true;
 
-  const responseTimeMs = Date.now() - state.questionStartTime;
-  const isCorrect = selectedIndex === state.correctIndex;
-
-  const selectedBtn = document.getElementById(`option-${selectedIndex}`);
+  const isCorrect = selectedIdx === state.correctIndex;
+  const selectedBtn = document.getElementById(`option-${selectedIdx}`);
   const correctBtn = document.getElementById(`option-${state.correctIndex}`);
 
   if (isCorrect) {
-    selectedBtn.classList.replace('border-slate-200', 'border-emerald-500');
-    selectedBtn.classList.add('bg-emerald-50', 'text-emerald-800');
+    selectedBtn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-emerald-950/70 border border-emerald-500/70 text-emerald-200 font-semibold text-lg transition';
   } else {
-    selectedBtn.classList.replace('border-slate-200', 'border-rose-500');
-    selectedBtn.classList.add('bg-rose-50', 'text-rose-800', 'shake');
-    correctBtn.classList.replace('border-slate-200', 'border-emerald-500');
-    correctBtn.classList.add('bg-emerald-50', 'text-emerald-800');
+    selectedBtn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-rose-950/70 border border-rose-500/70 text-rose-200 font-semibold text-lg shake transition';
+    correctBtn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-emerald-950/70 border border-emerald-500/70 text-emerald-200 font-semibold text-lg transition';
   }
 
   speakEnglish(state.currentItem.en);
-  updateAdaptiveStats(state.currentItem, isCorrect, responseTimeMs);
+  recordResult(state.currentItem, isCorrect);
   renderHeader();
 
-  setTimeout(nextQuestion, isCorrect ? 900 : 1600);
+  setTimeout(nextQuestion, isCorrect ? 850 : 1500);
 }
 
 function renderHeader() {
-  document.getElementById('user-elo').textContent = state.profile.elo;
-  
+  document.getElementById('learned-count').textContent = state.progress.learned.length;
+
   const badge = document.getElementById('user-tier-badge');
-  badge.textContent = state.profile.tier.toUpperCase();
-  if (state.profile.tier === 'pro') {
-    badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
+  badge.textContent = state.progress.tier.toUpperCase();
+  if (state.progress.tier === 'pro') {
+    badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30';
   }
 
-  const quotaText = state.profile.tier === 'pro'
-    ? `Daily: ${state.profile.dailyCount} (Unlimited)`
-    : `Daily: ${state.profile.dailyCount} / ${FREE_DAILY_LIMIT}`;
-  document.getElementById('daily-quota-label').textContent = quotaText;
+  const quotaEl = document.getElementById('daily-quota-label');
+  quotaEl.textContent = state.progress.tier === 'pro'
+    ? `Daily: ${state.progress.dailyCount} (Unlimited)`
+    : `Daily: ${state.progress.dailyCount} / ${FREE_DAILY_LIMIT}`;
 }
 
 // ==========================================
-// 7. PERSISTENCE & SUPABASE GOOGLE AUTH HOOKS
+// 7. LOCAL STORAGE & SUPABASE GOOGLE AUTH
 // ==========================================
-function loadLocalProfile() {
-  const saved = localStorage.getItem('lexiflow_profile');
+function loadLocalProgress() {
+  const saved = localStorage.getItem('lexiflow_th_progress');
   const today = new Date().toISOString().split('T')[0];
 
   if (saved) {
@@ -242,29 +240,28 @@ function loadLocalProfile() {
       parsed.dailyCount = 0;
       parsed.lastActiveDate = today;
     }
-    state.profile = { ...state.profile, ...parsed };
+    state.progress = { ...state.progress, ...parsed };
   }
 }
 
-async function saveProfile() {
-  localStorage.setItem('lexiflow_profile', JSON.stringify(state.profile));
+async function saveProgress() {
+  localStorage.setItem('lexiflow_th_progress', JSON.stringify(state.progress));
 
-  // Sync to Supabase if authenticated
   if (supabaseClient && state.user) {
-    await supabaseClient.from('profiles').upsert({
-      id: state.user.id,
-      elo: state.profile.elo,
-      tier: state.profile.tier,
-      daily_count: state.profile.dailyCount,
-      last_active_date: state.profile.lastActiveDate,
-      seen_history: state.profile.seenHistory
+    await supabaseClient.from('user_progress').upsert({
+      user_id: state.user.id,
+      learned: state.progress.learned,
+      review_queue: state.progress.reviewQueue,
+      tier: state.progress.tier,
+      daily_count: state.progress.dailyCount,
+      last_active_date: state.progress.lastActiveDate
     });
   }
 }
 
 async function signInWithGoogle() {
   if (!supabaseClient) {
-    alert('Supabase keys not configured yet. Add SUPABASE_URL and SUPABASE_ANON_KEY in app.js to enable Google Sign-In.');
+    alert('Add your SUPABASE_URL and SUPABASE_ANON_KEY in app.js first to enable Google Sign-In.');
     return;
   }
   await supabaseClient.auth.signInWithOAuth({
@@ -292,8 +289,8 @@ function bindEvents() {
   document.getElementById('auth-btn').addEventListener('click', signInWithGoogle);
 
   document.getElementById('upgrade-btn').addEventListener('click', () => {
-    state.profile.tier = 'pro';
-    saveProfile();
+    state.progress.tier = 'pro';
+    saveProgress();
     renderHeader();
     document.getElementById('upgrade-modal').classList.add('hidden');
     nextQuestion();
