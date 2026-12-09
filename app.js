@@ -13,56 +13,121 @@ const supabaseClient = isSupabaseConfigured
 // 2. STATE & STORAGE
 // ==========================================
 const FREE_DAILY_LIMIT = 20;
+const DB_FOLDER = 'db';
+const MAX_BATCH_SCAN = 200; // Stops automatically on first missing batch (404)
 
 const state = {
-  items: [], // Array of { en, th, distractor }
+  items: [], // Deduplicated array of { key, en, th, distractor, batch }
+  loadedBatches: [],
   currentItem: null,
   isReviewItem: false,
   correctIndex: 0,
   isLocked: false,
   user: null,
   progress: {
-    learned: [],      // Array of `en` strings answered correctly
-    reviewQueue: [],  // Array of `en` strings missed and waiting for reinforcement
+    learned: [],      // Normalized keys (`en.trim().toLowerCase()`)
+    reviewQueue: [],  // Normalized keys queued for reinforcement
     tier: 'free',     // 'free' | 'pro'
     dailyCount: 0,
     lastActiveDate: new Date().toISOString().split('T')[0]
   }
 };
 
+function normalizeKey(en) {
+  return String(en || '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function formatBatchName(num) {
+  return `batch_${String(num).padStart(4, '0')}.jsonl`;
+}
+
 // ==========================================
-// 3. INIT & JSONL PARSER
+// 3. INIT & BATCHED JSONL LOADER + DEDUPE
 // ==========================================
 async function init() {
   loadLocalProgress();
-  await loadDatabase('db.jsonl');
-  initSpeechSynthesis();
+  await loadBatchFolder();
   bindEvents();
   await checkAuthSession();
   renderHeader();
   nextQuestion();
 }
 
-async function loadDatabase(url) {
-  try {
-    const res = await fetch(url);
-    const rawText = await res.text();
-    state.items = rawText
-      .split('\n')
-      .map(line => line.trim())
-      .filter(Boolean)
-      .map(line => JSON.parse(line))
-      .filter(entry => entry && entry.en && entry.th && entry.distractor);
-  } catch (err) {
-    console.error('Error loading db.jsonl:', err);
+async function loadBatchFolder() {
+  const seenKeys = new Set();
+  const collected = [];
+  const batches = [];
+
+  for (let i = 1; i <= MAX_BATCH_SCAN; i++) {
+    const batchFile = formatBatchName(i);
+    const url = `${DB_FOLDER}/${batchFile}`;
+
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) {
+        if (res.status === 404) break;
+        continue;
+      }
+
+      const rawText = await res.text();
+      batches.push(batchFile);
+
+      const lines = rawText.split('\n');
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        let entry;
+        try {
+          entry = JSON.parse(line);
+        } catch {
+          continue; // Skip malformed lines safely
+        }
+
+        if (!entry || !entry.en || !entry.th || !entry.distractor) continue;
+
+        const cleanEn = String(entry.en).trim().replace(/\s+/g, ' ');
+        const cleanTh = String(entry.th).trim();
+        const cleanDistractor = String(entry.distractor).trim();
+        const key = normalizeKey(cleanEn);
+
+        // Deduplicate: first valid occurrence wins
+        if (!key || seenKeys.has(key)) continue;
+        seenKeys.add(key);
+
+        collected.push({
+          key,
+          en: cleanEn,
+          th: cleanTh,
+          distractor: cleanDistractor,
+          batch: batchFile
+        });
+      }
+    } catch {
+      break;
+    }
   }
+
+  state.items = collected;
+  state.loadedBatches = batches;
+  sanitizeProgressAgainstDb();
+}
+
+function sanitizeProgressAgainstDb() {
+  const validKeys = new Set(state.items.map(item => item.key));
+  state.progress.learned = Array.from(
+    new Set(state.progress.learned.map(normalizeKey).filter(k => validKeys.has(k)))
+  );
+  state.progress.reviewQueue = Array.from(
+    new Set(state.progress.reviewQueue.map(normalizeKey).filter(k => validKeys.has(k)))
+  );
 }
 
 // ==========================================
 // 4. RANDOM + REINFORCEMENT SELECTION
 // ==========================================
-function pickRandomFrom(list, excludeEn = null) {
-  const pool = excludeEn ? list.filter(item => item.en !== excludeEn) : list;
+function pickRandomFrom(list, excludeKey = null) {
+  const pool = excludeKey ? list.filter(item => item.key !== excludeKey) : list;
   const targetPool = pool.length > 0 ? pool : list;
   const idx = Math.floor(Math.random() * targetPool.length);
   return targetPool[idx];
@@ -71,45 +136,42 @@ function pickRandomFrom(list, excludeEn = null) {
 function selectNextItem() {
   if (state.items.length === 0) return null;
 
-  const currentEn = state.currentItem ? state.currentItem.en : null;
+  const currentKey = state.currentItem ? state.currentItem.key : null;
+  const learnedSet = new Set(state.progress.learned);
 
-  // Reinforce missed words: ~40% chance to pull from reviewQueue when items are queued
-  if (state.progress.reviewQueue.length > 0 && (Math.random() < 0.4 || state.progress.learned.length >= state.items.length)) {
+  // Reinforce missed items: pull from reviewQueue when items are queued
+  if (state.progress.reviewQueue.length > 0 && (Math.random() < 0.4 || learnedSet.size >= state.items.length)) {
     const queueSet = new Set(state.progress.reviewQueue);
-    const reviewCandidates = state.items.filter(item => queueSet.has(item.en));
+    const reviewCandidates = state.items.filter(item => queueSet.has(item.key));
     if (reviewCandidates.length > 0) {
       state.isReviewItem = true;
-      return pickRandomFrom(reviewCandidates, currentEn);
+      return pickRandomFrom(reviewCandidates, currentKey);
     }
   }
 
-  // Otherwise pick randomly from unlearned items first
-  const learnedSet = new Set(state.progress.learned);
-  const unlearned = state.items.filter(item => !learnedSet.has(item.en));
-
+  // Pick randomly from unseen/unlearned items first
+  const unlearned = state.items.filter(item => !learnedSet.has(item.key));
   state.isReviewItem = false;
+
   if (unlearned.length > 0) {
-    return pickRandomFrom(unlearned, currentEn);
+    return pickRandomFrom(unlearned, currentKey);
   }
 
-  // All items learned: replay randomly across full database
-  return pickRandomFrom(state.items, currentEn);
+  // All items learned: random practice across full deduplicated pool
+  return pickRandomFrom(state.items, currentKey);
 }
 
 function recordResult(item, isCorrect) {
-  const enKey = item.en;
-  const learnedSet = new Set(state.progress.learned);
+  const key = item.key;
 
   if (isCorrect) {
-    if (!learnedSet.has(enKey)) {
-      state.progress.learned.push(enKey);
+    if (!state.progress.learned.includes(key)) {
+      state.progress.learned.push(key);
     }
-    // Remove from reviewQueue once answered correctly
-    state.progress.reviewQueue = state.progress.reviewQueue.filter(w => w !== enKey);
+    state.progress.reviewQueue = state.progress.reviewQueue.filter(k => k !== key);
   } else {
-    // Add to reviewQueue to reinforce later
-    if (!state.progress.reviewQueue.includes(enKey)) {
-      state.progress.reviewQueue.push(enKey);
+    if (!state.progress.reviewQueue.includes(key)) {
+      state.progress.reviewQueue.push(key);
     }
   }
 
@@ -118,43 +180,7 @@ function recordResult(item, isCorrect) {
 }
 
 // ==========================================
-// 5. AMERICAN ENGLISH MALE VOICE
-// ==========================================
-let preferredMaleVoice = null;
-
-function initSpeechSynthesis() {
-  if (!('speechSynthesis' in window)) return;
-
-  const chooseVoice = () => {
-    const voices = window.speechSynthesis.getVoices();
-    const enUsVoices = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
-    const maleNames = ['Guy', 'Andrew', 'Christopher', 'David', 'Matthew', 'Alex', 'Fred', 'Aaron', 'Male'];
-
-    preferredMaleVoice =
-      enUsVoices.find(v => maleNames.some(name => v.name.toLowerCase().includes(name.toLowerCase()))) ||
-      enUsVoices[0] ||
-      null;
-  };
-
-  chooseVoice();
-  window.speechSynthesis.onvoiceschanged = chooseVoice;
-}
-
-function speakEnglish(text) {
-  if (!('speechSynthesis' in window) || !text) return;
-  window.speechSynthesis.cancel();
-
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'en-US';
-  if (preferredMaleVoice) utter.voice = preferredMaleVoice;
-  utter.rate = 0.95;
-  utter.pitch = 0.92;
-
-  window.speechSynthesis.speak(utter);
-}
-
-// ==========================================
-// 6. UI RENDERING
+// 5. UI RENDERING
 // ==========================================
 function nextQuestion() {
   if (state.progress.tier === 'free' && state.progress.dailyCount >= FREE_DAILY_LIMIT) {
@@ -164,7 +190,7 @@ function nextQuestion() {
 
   const item = selectNextItem();
   if (!item) {
-    document.getElementById('english-prompt').textContent = 'No entries found in db.jsonl';
+    document.getElementById('english-prompt').textContent = 'Add entries to db/batch_0001.jsonl';
     return;
   }
 
@@ -176,6 +202,7 @@ function nextQuestion() {
     ? [item.th, item.distractor]
     : [item.distractor, item.th];
 
+  document.getElementById('batch-indicator').textContent = `db/${item.batch}`;
   document.getElementById('english-prompt').textContent = item.en;
   document.getElementById('queue-status').textContent = state.isReviewItem
     ? `Mode: Reinforcement (${state.progress.reviewQueue.length} due)`
@@ -205,11 +232,10 @@ function handleAnswer(selectedIdx) {
     correctBtn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-emerald-950/70 border border-emerald-500/70 text-emerald-200 font-semibold text-lg transition';
   }
 
-  speakEnglish(state.currentItem.en);
   recordResult(state.currentItem, isCorrect);
   renderHeader();
 
-  setTimeout(nextQuestion, isCorrect ? 850 : 1500);
+  setTimeout(nextQuestion, isCorrect ? 800 : 1400);
 }
 
 function renderHeader() {
@@ -228,10 +254,10 @@ function renderHeader() {
 }
 
 // ==========================================
-// 7. LOCAL STORAGE & SUPABASE GOOGLE AUTH
+// 6. LOCAL STORAGE & SUPABASE GOOGLE AUTH
 // ==========================================
 function loadLocalProgress() {
-  const saved = localStorage.getItem('lexiflow_th_progress');
+  const saved = localStorage.getItem('lexiflow_th_progress_v2');
   const today = new Date().toISOString().split('T')[0];
 
   if (saved) {
@@ -245,7 +271,7 @@ function loadLocalProgress() {
 }
 
 async function saveProgress() {
-  localStorage.setItem('lexiflow_th_progress', JSON.stringify(state.progress));
+  localStorage.setItem('lexiflow_th_progress_v2', JSON.stringify(state.progress));
 
   if (supabaseClient && state.user) {
     await supabaseClient.from('user_progress').upsert({
@@ -280,10 +306,6 @@ async function checkAuthSession() {
 }
 
 function bindEvents() {
-  document.getElementById('audio-btn').addEventListener('click', () => {
-    if (state.currentItem) speakEnglish(state.currentItem.en);
-  });
-
   document.getElementById('option-0').addEventListener('click', () => handleAnswer(0));
   document.getElementById('option-1').addEventListener('click', () => handleAnswer(1));
   document.getElementById('auth-btn').addEventListener('click', signInWithGoogle);
