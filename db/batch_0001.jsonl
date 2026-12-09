@@ -1,12 +1,100 @@
-{"th": "ฉันขอกาแฟสักแก้วก่อนนะ", "en": "I ___ a cup of coffee first.", "answer": "need", "distractors": ["needs", "needing", "needed"]}
-{"th": "คุณใส่น้ำตาลในกาแฟไหม", "en": "Do you ___ sugar in your coffee?", "answer": "take", "distractors": ["takes", "taking", "took"]}
-{"th": "กาแฟนี้ร้อนเกินไปจนดื่มไม่ได้", "en": "This coffee is ___ hot to drink.", "answer": "too", "distractors": ["very", "so", "much"]}
-{"th": "ไปดื่มกาแฟกันหลังเลิกงาน", "en": "Let's ___ coffee after work.", "answer": "grab", "distractors": ["grabbing", "grabbed", "grabs"]}
-{"th": "ฉันดื่มกาแฟดำทุกเช้า", "en": "I drink black coffee ___ morning.", "answer": "every", "distractors": ["all", "each of", "whole"]}
-{"th": "ร้านกาแฟที่ใกล้ที่สุดอยู่ที่ไหน", "en": "Where is the ___ coffee shop?", "answer": "nearest", "distractors": ["nearer", "nearly", "near"]}
-{"th": "เธอสั่งกาแฟเย็น", "en": "She ___ an iced coffee.", "answer": "ordered", "distractors": ["order", "ordering", "orders"]}
-{"th": "ฉันขอเติมกาแฟเพิ่มได้ไหม", "en": "Can I get a ___ of coffee?", "answer": "refill", "distractors": ["refund", "return", "review"]}
-{"th": "ฉันเผลอทำน้ำหกใส่โทรศัพท์มือถือ", "en": "I accidentally ___ water on my phone.", "answer": "spilled", "distractors": ["split", "spoiled", "spinned"]}
-{"th": "อย่าเสียใจกับเรื่องที่ผ่านไปแล้ว", "en": "Don't cry over ___ milk.", "answer": "spilled", "distractors": ["spilling", "spill", "spills"]}
-{"th": "เขาหลุดปากเล่าความลับให้ทุกคนรู้หมด", "en": "He ___ the beans about the surprise party.", "answer": "spilled", "distractors": ["dropped", "threw", "poured"]}
-{"th": "กาแฟทำให้ฉันตื่นตอนกลางคืน", "en": "Coffee keeps me ___ at night.", "answer": "awake", "distractors": ["awaken", "waking", "wake"]}
+{"th": "หมาของฉันกำลังนอนหลับอยู่ใต้โต๊ะในตอนนี้", "en": "My dog is ___ under the table right now.", "answer": "sleeping", "distractors": ["sleep", "slept", "sleeps"]}
+{"th": "เมื่อวานหมาตัวนั้นเห่าเสียงดังมาก", "en": "That dog ___ very loudly yesterday.", "answer": "barked", "distractors": ["bark", "barks", "barking"]}
+{"th": "ฉันพาหมาไปเดินเล่นในสวนสาธารณะทุกเย็น", "en": "I ___ my dog for a walk in the park every evening.", "answer": "take", "distractors": ["takes", "took", "taking"]}
+{"th": "ลูกหมาตัวเล็กกำลังวิ่งไล่จับลูกบอลสีแดง", "en": "The little ___ is chasing a red ball.", "answer": "puppy", "distractors": ["kitten", "rabbit", "turtle"]}
+{"th": "หมาสีดำตัวนี้มีหางสั้นมาก", "en": "This black dog has a very ___ tail.", "answer": "short", "distractors": ["shortly", "shorten", "shortage"]}
+{"th": "อย่าลืมเติมน้ำสะอาดใส่ชามให้หมาดื่ม", "en": "Don't forget to put ___ water in the dog's bowl.", "answer": "clean", "distractors": ["cleanly", "cleaner", "cleaning"]}
+{"th": "หมาของเพื่อนบ้านกำลังขุดหลุมอยู่ในสนามหญ้า", "en": "The neighbor's dog is ___ a hole in the lawn.", "answer": "digging", "distractors": ["dig", "dug", "digs"]}
+{"th": "เมื่อเช้านี้หมาของฉันกินอาหารเม็ดจนหมดชาม", "en": "This morning, my dog ___ all its dry food.", "answer": "ate", "distractors": ["eat", "eats", "eating"]}
+{"th": "หมาตัวนั้นฉลาดและจำคำสั่งได้หลายอย่าง", "en": "That dog is smart and ___ many commands.", "answer": "knows", "distractors": ["know", "knew", "knowing"]}
+{"th": "ฉันซื้อปลอกคอเส้นใหม่ให้หมาเมื่อสัปดาห์ก่อน", "en": "I ___ a new collar for my dog last week.", "answer": "bought", "distractors": ["buy", "buys", "buying"]}
+{"th": "หมาจรจัดตัวนั้นดูผอมและหิวโซมาก", "en": "That stray dog looks very thin and ___.", "answer": "hungry", "distractors": ["hunger", "hungrily", "angry"]}
+{"th": "หมาของฉันกลัวเสียงพลุในคืนวันปีใหม่เสมอ", "en": "My dog is always ___ of fireworks on New Year's Eve.", "answer": "afraid", "distractors": ["fright", "fear", "afraidly"]}
+{"th": "หมาตัวใหญ่กำลังนอนเฝ้าอยู่ที่หน้าประตูบ้าน", "en": "The big dog is ___ guard by the front door.", "answer": "standing", "distractors": ["stand", "stood", "stands"]}
+{"th": "เราต้องพาหมาไปฉีดวัคซีนประจำปีพรุ่งนี้", "en": "We must take the dog for its annual ___ tomorrow.", "answer": "vaccine", "distractors": ["vacation", "vacuum", "valley"]}
+{"th": "หมาตัวนั้นกระดิกหางทันทีที่เห็นเจ้าของกลับมา", "en": "That dog wagged its ___ as soon as its owner returned.", "answer": "tail", "distractors": ["tale", "tall", "tile"]}
+{"th": "ฉันอาบน้ำให้หมาทุกวันอาทิตย์ตอนบ่าย", "en": "I give my dog a ___ every Sunday afternoon.", "answer": "bath", "distractors": ["bathe", "bathed", "bathing"]}
+{"th": "หมาตัวนี้ชอบคาบรองเท้าแตะไปซ่อนใต้เตียง", "en": "This dog likes hiding ___ under the bed.", "answer": "slippers", "distractors": ["sleepers", "slippery", "slips"]}
+{"th": "ขณะนี้หมากำลังดมกลิ่นรอบ ๆ กระเป๋าเดินทาง", "en": "Right now, the dog is ___ around the suitcase.", "answer": "sniffing", "distractors": ["sniff", "sniffed", "sniffs"]}
+{"th": "หมาของฉันไม่เคยกัดใครเลยตั้งแต่เลี้ยงมา", "en": "My dog has never ___ anyone since I got it.", "answer": "bitten", "distractors": ["bite", "bit", "biting"]}
+{"th": "หมาตัวเล็กกำลังสั่นเพราะอากาศหนาวจัด", "en": "The little dog is ___ because of the freezing weather.", "answer": "shivering", "distractors": ["shiver", "shivered", "shivers"]}
+{"th": "ฉันฝึกให้หมานั่งลงก่อนที่จะให้อาหารทุกครั้ง", "en": "I train my dog to ___ down before every meal.", "answer": "sit", "distractors": ["sits", "sat", "sitting"]}
+{"th": "เมื่อคืนหมาเห่าเพราะได้ยินเสียงแปลก ๆ นอกรั้ว", "en": "Last night, the dog barked because it ___ a strange noise.", "answer": "heard", "distractors": ["hear", "hears", "hearing"]}
+{"th": "หมาสีน้ำตาลตัวนั้นวิ่งเร็วกว่าหมาตัวอื่น", "en": "That brown dog runs ___ than the other dogs.", "answer": "faster", "distractors": ["fast", "fastest", "fasten"]}
+{"th": "กรุณาใส่สายจูงให้หมาทุกครั้งเมื่อออกนอกบ้าน", "en": "Please put a ___ on your dog whenever going outside.", "answer": "leash", "distractors": ["leaf", "least", "lease"]}
+{"th": "หมาของฉันชอบนอนหงายท้องบนพรมห้องนั่งเล่น", "en": "My dog likes sleeping on its ___ on the living room rug.", "answer": "back", "distractors": ["pack", "bake", "bag"]}
+{"th": "หมาตัวนั้นกำลังเลียหน้าเจ้าของด้วยความดีใจ", "en": "That dog is ___ its owner's face happily.", "answer": "licking", "distractors": ["lick", "licked", "licks"]}
+{"th": "ฉันแปรงขนให้หมาทุกสัปดาห์เพื่อลดขนร่วง", "en": "I ___ my dog's fur every week to reduce shedding.", "answer": "brush", "distractors": ["brushes", "brushed", "brushing"]}
+{"th": "หมาตัวนี้หนักเกือบยี่สิบกิโลกรัมแล้ว", "en": "This dog ___ almost twenty kilograms now.", "answer": "weighs", "distractors": ["weigh", "weighed", "weight"]}
+{"th": "เมื่อวานฉันเห็นหมาว่ายน้ำอยู่ในสระอย่างสนุกสนาน", "en": "Yesterday, I saw a dog ___ happily in the pool.", "answer": "swimming", "distractors": ["swam", "swims", "swum"]}
+{"th": "หมาของฉันมักจะนั่งรออยู่หน้าประตูตอนฉันกลับบ้าน", "en": "My dog usually ___ by the door when I come home.", "answer": "waits", "distractors": ["wait", "waited", "waiting"]}
+{"th": "หมาตัวเล็กกำลังกัดแทะกระดูกของเล่นอยู่", "en": "The little dog is ___ on a toy bone right now.", "answer": "chewing", "distractors": ["chew", "chewed", "chews"]}
+{"th": "ห้ามให้หมากินช็อกโกแลตเพราะเป็นอันตรายต่อสุขภาพ", "en": "Never feed ___ to dogs because it is toxic to them.", "answer": "chocolate", "distractors": ["chicken", "cabbage", "carrot"]}
+{"th": "หมาตัวนั้นกระโดดข้ามรั้วเตี้ย ๆ ได้อย่างง่ายดาย", "en": "That dog can jump over the low fence ___.", "answer": "easily", "distractors": ["easy", "easier", "ease"]}
+{"th": "ฉันพาหมาไปตรวจสุขภาพกับสัตวแพทย์เมื่อเดือนที่แล้ว", "en": "I took my dog to the ___ for a checkup last month.", "answer": "vet", "distractors": ["net", "pet", "jet"]}
+{"th": "หมาของฉันชอบนั่งมองออกไปนอกหน้าต่างรถยนต์", "en": "My dog enjoys looking out the car ___.", "answer": "window", "distractors": ["windy", "widow", "winner"]}
+{"th": "หมาตัวนี้มีขนสีขาวนุ่มฟูเหมือนก้อนเมฆ", "en": "This dog has soft, ___ white fur like a cloud.", "answer": "fluffy", "distractors": ["fluff", "fluffily", "fluffiness"]}
+{"th": "ขณะนี้หมากำลังดื่มน้ำเสียงดังจากชามสแตนเลส", "en": "Right now, the dog is ___ water loudly from its bowl.", "answer": "drinking", "distractors": ["drink", "drank", "drunk"]}
+{"th": "หมาตัวนั้นหลงทางและกำลังเดินตามหาเจ้าของ", "en": "That dog is ___ and looking for its owner.", "answer": "lost", "distractors": ["lose", "loses", "losing"]}
+{"th": "ฉันเช็ดอุ้งเท้าให้หมาทุกครั้งก่อนเข้าบ้าน", "en": "I wipe my dog's ___ every time before entering the house.", "answer": "paws", "distractors": ["pause", "pans", "pots"]}
+{"th": "หมาของฉันชอบฟังเสียงเพลงเบา ๆ ก่อนนอน", "en": "My dog likes listening to ___ music before bed.", "answer": "soft", "distractors": ["softly", "soften", "softness"]}
+{"th": "เมื่อวานหมาตัวนั้นคาบหนังสือพิมพ์มาส่งให้พ่อ", "en": "Yesterday, that dog ___ the newspaper to Dad.", "answer": "brought", "distractors": ["bring", "brings", "bringing"]}
+{"th": "หมาตัวนี้ไม่ชอบอยู่บ้านตามลำพังเป็นเวลานาน", "en": "This dog dislikes staying home ___ for a long time.", "answer": "alone", "distractors": ["lonely", "along", "aloud"]}
+{"th": "หมากำลังยืดตัวบิดขี้เกียจหลังจากตื่นนอน", "en": "The dog is ___ lazily after waking up.", "answer": "stretching", "distractors": ["stretch", "stretched", "stretches"]}
+{"th": "ฉันเทอาหารเม็ดลงในชามให้หมาทุกเช้าตอนเจ็ดโมง", "en": "I pour dry food into the dog's ___ every morning at seven.", "answer": "bowl", "distractors": ["ball", "bell", "boil"]}
+{"th": "หมาตัวนั้นหูตั้งและคอยฟังเสียงรอบตัวตลอดเวลา", "en": "That dog's ___ are perked up, listening to every sound.", "answer": "ears", "distractors": ["eyes", "arms", "airs"]}
+{"th": "หมาของฉันชอบซุกตัวอยู่ใต้ผ้าห่มในฤดูหนาว", "en": "My dog likes hiding under the ___ in winter.", "answer": "blanket", "distractors": ["basket", "bucket", "bracket"]}
+{"th": "เมื่อเช้านี้หมาทำกระถางต้นไม้ล้มแตกที่ระเบียง", "en": "This morning, the dog ___ over a flowerpot on the balcony.", "answer": "knocked", "distractors": ["knock", "knocks", "knocking"]}
+{"th": "หมาตัวเล็กกำลังหาวกว้างจนเห็นฟันซี่เล็ก ๆ", "en": "The little dog is ___ wide enough to show its tiny teeth.", "answer": "yawning", "distractors": ["yawn", "yawned", "yawns"]}
+{"th": "ฉันสอนให้หมารู้จักขอมือแลกกับขนมชิ้นเล็ก", "en": "I taught my dog to shake ___ for a small treat.", "answer": "hands", "distractors": ["hand", "heads", "heels"]}
+{"th": "หมาตัวนั้นซื่อสัตย์และรักเจ้าของมากที่สุด", "en": "That dog is very ___ and loves its owner deeply.", "answer": "loyal", "distractors": ["royal", "local", "legal"]}
+{"th": "ขณะนี้หมากำลังวิ่งวนเป็นวงกลมด้วยความตื่นเต้น", "en": "Right now, the dog is running in ___ with excitement.", "answer": "circles", "distractors": ["circle", "circus", "cycles"]}
+{"th": "หมาของฉันชอบนอนขวางอยู่หน้าพัดลมตอนอากาศร้อน", "en": "My dog likes lying in front of the ___ when it is hot.", "answer": "fan", "distractors": ["fun", "fin", "pan"]}
+{"th": "เมื่อคืนหมาหลับสนิทอยู่บนเบาะนอนของมันทั้งคืน", "en": "Last night, the dog ___ soundly on its cushion all night.", "answer": "slept", "distractors": ["sleep", "sleeps", "sleeping"]}
+{"th": "หมาตัวนี้มีจุดสีน้ำตาลอยู่เหนือดวงตาทั้งสองข้าง", "en": "This dog has brown ___ above both eyes.", "answer": "spots", "distractors": ["sports", "spoons", "sparks"]}
+{"th": "ฉันเก็บของเล่นของหมาใส่กล่องทุกครั้งหลังเล่นเสร็จ", "en": "I put the dog's toys back in the ___ after playing.", "answer": "box", "distractors": ["fox", "bus", "bag"]}
+{"th": "หมาตัวนั้นกำลังจ้องมองชิ้นเนื้อบนโต๊ะตาไม่กะพริบ", "en": "That dog is ___ at the piece of meat on the table.", "answer": "staring", "distractors": ["stare", "stared", "starts"]}
+{"th": "หมาของฉันตื่นเต้นมากทุกครั้งที่เห็นฉันหยิบกุญแจรถ", "en": "My dog gets very ___ whenever I pick up the car keys.", "answer": "excited", "distractors": ["exciting", "excite", "excitement"]}
+{"th": "เมื่อวานเราพาหมาไปวิ่งเล่นที่ชายหาด", "en": "Yesterday, we took our dog to run on the ___.", "answer": "beach", "distractors": ["bench", "peach", "reach"]}
+{"th": "หมาตัวเล็กกำลังแอบมองออกมาจากหลังโซฟา", "en": "The little dog is ___ out from behind the sofa.", "answer": "peeking", "distractors": ["peek", "peeked", "peeks"]}
+{"th": "หมาตัวนี้ไม่เห่าคนแปลกหน้าถ้าเจ้าของอยู่ด้วย", "en": "This dog does not bark at ___ if its owner is present.", "answer": "strangers", "distractors": ["stranger", "strange", "strangely"]}
+{"th": "ฉันตัดเล็บให้หมาอย่างเบามือทุกเดือน", "en": "I trim my dog's ___ gently every month.", "answer": "nails", "distractors": ["snails", "rails", "tails"]}
+{"th": "หมาของฉันชอบกลิ้งตัวเล่นบนพื้นหญ้าหลังฝนตก", "en": "My dog loves ___ on the grass after it rains.", "answer": "rolling", "distractors": ["roll", "rolled", "rolls"]}
+{"th": "ขณะนี้หมากำลังนั่งรอให้ฉันโยนลูกเทนนิสให้", "en": "Right now, the dog is waiting for me to ___ the tennis ball.", "answer": "throw", "distractors": ["throws", "threw", "thrown"]}
+{"th": "หมาตัวนั้นมีจมูกที่เปียกชื้นและเย็นอยู่เสมอ", "en": "That dog always has a wet and ___ nose.", "answer": "cold", "distractors": ["coolly", "coldly", "colds"]}
+{"th": "ฉันซื้อบ้านหมาหลังใหม่วางไว้ที่มุมสวน", "en": "I placed a new ___ in the corner of the garden.", "answer": "doghouse", "distractors": ["greenhouse", "warehouse", "lighthouse"]}
+{"th": "หมาตัวเล็กกำลังหัดเดินขึ้นบันไดทีละขั้น", "en": "The little dog is learning to climb the ___ one by one.", "answer": "stairs", "distractors": ["stars", "stares", "chairs"]}
+{"th": "เมื่อเช้าหมาของฉันปลุกฉันด้วยการเลียที่มือ", "en": "This morning, my dog ___ me up by licking my hand.", "answer": "woke", "distractors": ["wake", "wakes", "waking"]}
+{"th": "หมาตัวนี้กินเก่งมากจนน้ำหนักเพิ่มขึ้นอย่างรวดเร็ว", "en": "This dog eats so much that it gained ___ quickly.", "answer": "weight", "distractors": ["weigh", "wait", "height"]}
+{"th": "หมากำลังนอนหลับตาพริ้มรับลมอ่อน ๆ ที่ระเบียง", "en": "The dog is resting with its eyes ___ in the gentle breeze.", "answer": "closed", "distractors": ["close", "closing", "closely"]}
+{"th": "ฉันไม่เคยลืมให้อาหารหมาในตอนเช้าก่อนไปทำงาน", "en": "I never forget to ___ my dog in the morning before work.", "answer": "feed", "distractors": ["feeds", "fed", "feeding"]}
+{"th": "หมาตัวนั้นวิ่งตามรถจักรยานไปจนสุดซอยเมื่อวานนี้", "en": "That dog ___ after the bicycle to the end of the alley yesterday.", "answer": "ran", "distractors": ["run", "runs", "running"]}
+{"th": "หมาของฉันชอบนอนหนุนหมอนใบเล็กของมันเอง", "en": "My dog likes resting its head on its own small ___.", "answer": "pillow", "distractors": ["willow", "window", "fellow"]}
+{"th": "ขณะนี้หมากำลังเกาหลังหูด้วยขาหลังของมัน", "en": "Right now, the dog is ___ behind its ear with a back leg.", "answer": "scratching", "distractors": ["scratch", "scratched", "scratches"]}
+{"th": "หมาตัวนี้ว่ายน้ำเก่งมากและชอบกระโดดลงน้ำ", "en": "This dog swims very ___ and loves jumping into water.", "answer": "well", "distractors": ["good", "better", "best"]}
+{"th": "ฉันเช็ดตัวหมาให้แห้งสนิทหลังจากเดินตากฝนกลับมา", "en": "I dried the dog ___ after we walked back in the rain.", "answer": "completely", "distractors": ["complete", "completed", "completing"]}
+{"th": "หมาตัวนั้นส่งเสียงครางเบา ๆ เมื่ออยากออกไปข้างนอก", "en": "That dog whines ___ when it wants to go outside.", "answer": "softly", "distractors": ["soft", "softer", "softness"]}
+{"th": "หมาของฉันเป็นเพื่อนที่แสนดีและคอยอยู่เคียงข้างเสมอ", "en": "My dog is a wonderful ___ who always stays by my side.", "answer": "companion", "distractors": ["company", "compare", "compass"]}
+{"th": "เมื่อวานหมาแอบขโมยขนมปังบนโต๊ะไปกินจนหมด", "en": "Yesterday, the dog ___ the bread off the table and ate it all.", "answer": "stole", "distractors": ["steal", "steals", "stealing"]}
+{"th": "หมาตัวเล็กกำลังวิ่งเข้ามากอดขาของฉันด้วยความคิดถึง", "en": "The little dog is running to ___ my leg because it missed me.", "answer": "hug", "distractors": ["hugs", "hugged", "huge"]}
+{"th": "ฉันแปรงฟันให้หมาสัปดาห์ละสองครั้งเพื่อสุขภาพช่องปากที่ดี", "en": "I brush my dog's ___ twice a week for good dental health.", "answer": "teeth", "distractors": ["tooth", "toes", "ties"]}
+{"th": "หมาตัวนั้นนั่งนิ่งอย่างอดทนขณะรออาหารเย็น", "en": "That dog sits ___ while waiting for its dinner.", "answer": "patiently", "distractors": ["patient", "patience", "patients"]}
+{"th": "หมาของฉันชอบวิ่งไล่จับผีเสื้อในสวนดอกไม้ทุกเช้า", "en": "My dog likes chasing ___ in the flower garden every morning.", "answer": "butterflies", "distractors": ["butterfly", "dragonflies", "fireflies"]}
+{"th": "ขณะนี้หมากำลังซุกหน้าลงบนอุ้งเท้าทั้งสองข้าง", "en": "Right now, the dog is resting its chin on both ___.", "answer": "paws", "distractors": ["laws", "jaws", "saws"]}
+{"th": "หมาตัวนี้มีสายตาดีและมองเห็นได้ชัดเจนในที่มืด", "en": "This dog has good eyesight and can see clearly in the ___.", "answer": "dark", "distractors": ["darkly", "darken", "darkness"]}
+{"th": "ฉันติดป้ายชื่อพร้อมเบอร์โทรศัพท์ไว้ที่ปลอกคอหมาเสมอ", "en": "I always attach a name ___ with my phone number to the collar.", "answer": "tag", "distractors": ["bag", "rag", "tap"]}
+{"th": "เมื่อคืนหมาหลับอยู่ข้างเตียงของฉันจนถึงเช้า", "en": "Last night, the dog ___ beside my bed until morning.", "answer": "stayed", "distractors": ["stay", "stays", "staying"]}
+{"th": "หมาตัวเล็กกำลังส่งเสียงเห่าแหลม ๆ เพื่อเรียกความสนใจ", "en": "The little dog is making high-pitched ___ for attention.", "answer": "barks", "distractors": ["bark", "barked", "barking"]}
+{"th": "หมาของฉันไม่ชอบเสียงเครื่องเป่าผมเลยสักนิด", "en": "My dog dislikes the sound of a ___ dryer completely.", "answer": "hair", "distractors": ["hare", "air", "fair"]}
+{"th": "ฉันพาหมาไปพบเพื่อน ๆ ที่สนามวิ่งเล่นสำหรับสุนัขทุกเสาร์", "en": "I take my dog to the dog ___ every Saturday to meet friends.", "answer": "park", "distractors": ["part", "pack", "bark"]}
+{"th": "หมาตัวนั้นกำลังคาบไม้ท่อนเล็ก ๆ กลับมาให้ฉัน", "en": "That dog is carrying a small ___ back to me right now.", "answer": "stick", "distractors": ["stack", "stock", "stuck"]}
+{"th": "หมาของฉันชอบนอนขดตัวกลมเหมือนโดนัทเวลาอากาศเย็น", "en": "My dog likes curling up in a ___ like a donut when it is cool.", "answer": "ball", "distractors": ["bowl", "bell", "bull"]}
+{"th": "เมื่อวานนี้หมาตัวนั้นช่วยเห่าเตือนเมื่อมีคนเดินเข้ามาในบ้าน", "en": "Yesterday, that dog ___ a warning when someone entered the yard.", "answer": "barked", "distractors": ["bark", "barks", "barking"]}
+{"th": "หมาตัวนี้ขนร่วงเยอะมากในช่วงเปลี่ยนฤดู", "en": "This dog ___ a lot of fur during the change of seasons.", "answer": "sheds", "distractors": ["shed", "shedding", "shades"]}
+{"th": "ขณะนี้หมากำลังมองตามมือของฉันที่ถือขนมอยู่", "en": "Right now, the dog is watching my hand ___ a treat.", "answer": "holding", "distractors": ["hold", "held", "holds"]}
+{"th": "ฉันล้างชามข้าวและชามน้ำของหมาให้สะอาดทุกวัน", "en": "I wash the dog's food and water ___ clean every day.", "answer": "bowls", "distractors": ["balls", "bells", "boils"]}
+{"th": "หมาตัวนั้นกระโดดโลดเต้นดีใจเมื่อเห็นสายจูงในมือฉัน", "en": "That dog jumps for ___ whenever it sees the leash in my hand.", "answer": "joy", "distractors": ["toy", "boy", "join"]}
+{"th": "หมาของฉันชอบนั่งซุกอยู่ข้าง ๆ ฉันเวลาฉันอ่านหนังสือ", "en": "My dog likes sitting close ___ me while I read a book.", "answer": "beside", "distractors": ["besides", "inside", "outside"]}
+{"th": "เมื่อเช้านี้หมาวิ่งชนเก้าอี้จนล้มเสียงดังสนั่น", "en": "This morning, the dog ___ into a chair and knocked it down.", "answer": "bumped", "distractors": ["bump", "bumps", "bumping"]}
+{"th": "หมาตัวเล็กกำลังหลับปุ๋ยอยู่บนตักของฉันในตอนนี้", "en": "The little dog is fast ___ on my lap right now.", "answer": "asleep", "distractors": ["sleep", "sleeping", "sleepy"]}
+{"th": "ฉันรักหมาของฉันเหมือนสมาชิกคนหนึ่งในครอบครัว", "en": "I love my dog like a ___ of the family.", "answer": "member", "distractors": ["remember", "number", "memory"]}
