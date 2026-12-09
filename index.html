@@ -87,22 +87,15 @@
       <span id="daily-quota-label">Daily: 0 / 20</span>
     </div>
 
-    <!-- Center English Card & Audio Button -->
+    <!-- Center English Sentence Card -->
     <section class="flex-1 flex flex-col justify-center items-center px-6 text-center">
-      <div class="w-full py-8 px-5 rounded-2xl bg-[#191d24] border border-[#282e3a] flex flex-col items-center">
-        <button id="audio-btn" aria-label="Listen to American English pronunciation" class="mb-5 w-12 h-12 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center hover:bg-indigo-500/30 active:scale-95 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-          </svg>
-        </button>
-
-        <h1 id="english-prompt" class="text-2xl font-bold text-slate-100 leading-snug break-words">
+      <div class="w-full py-10 px-5 rounded-2xl bg-[#191d24] border border-[#282e3a] flex flex-col items-center">
+        <span id="batch-indicator" class="text-[10px] uppercase tracking-wider text-slate-500 mb-3">
+          db/batch_0001.jsonl
+        </span>
+        <h1 id="english-prompt" class="text-2xl font-bold text-slate-100 leading-relaxed break-words">
           Loading...
         </h1>
-
-        <p class="mt-2.5 text-xs text-slate-400">
-          Tap speaker for US male voice
-        </p>
       </div>
     </section>
 
