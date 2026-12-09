@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LexiFlow TH — Dark Mode</title>
+  <title>LexiFlow TH — Fill in the Blank</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -49,6 +49,26 @@
       }
     }
 
+    .blank-slot {
+      display: inline-block;
+      min-width: 76px;
+      padding: 0 8px;
+      border-bottom: 2px dashed #6366f1;
+      color: #818cf8;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .blank-slot.filled-correct {
+      border-bottom: 2px solid #10b981;
+      color: #34d399;
+    }
+
+    .blank-slot.filled-wrong {
+      border-bottom: 2px solid #f43f5e;
+      color: #fb7185;
+    }
+
     .shake {
       animation: shake 0.35s cubic-bezier(.36,.07,.19,.97) both;
     }
@@ -65,7 +85,7 @@
 
   <main id="mobile-shell">
     <!-- Header: Learned Count, Tier & Google Auth -->
-    <header class="px-5 pt-5 pb-3 border-b border-[#232833] flex items-center justify-between">
+    <header class="px-5 pt-4 pb-3 border-b border-[#232833] flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <span id="user-tier-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1e2430] text-slate-300 border border-[#2d3546]">
           Free
@@ -87,24 +107,39 @@
       <span id="daily-quota-label">Daily: 0 / 20</span>
     </div>
 
-    <!-- Center English Sentence Card -->
-    <section class="flex-1 flex flex-col justify-center items-center px-6 text-center">
-      <div class="w-full py-10 px-5 rounded-2xl bg-[#191d24] border border-[#282e3a] flex flex-col items-center">
+    <!-- Center Prompt Card: Thai Sentence + English Fill-in-the-Blank -->
+    <section class="flex-1 flex flex-col justify-center items-center px-5 text-center">
+      <div class="w-full py-7 px-5 rounded-2xl bg-[#191d24] border border-[#282e3a] flex flex-col items-center">
         <span id="batch-indicator" class="text-[10px] uppercase tracking-wider text-slate-500 mb-3">
           db/batch_0001.jsonl
         </span>
-        <h1 id="english-prompt" class="text-2xl font-bold text-slate-100 leading-relaxed break-words">
+
+        <!-- Thai Meaning Prompt -->
+        <p id="thai-prompt" class="text-lg font-medium text-slate-300 leading-relaxed mb-5">
+          กำลังโหลด...
+        </p>
+
+        <div class="w-12 h-px bg-[#282e3a] mb-5"></div>
+
+        <!-- English Sentence with Blank -->
+        <h1 id="english-blank-prompt" class="text-xl font-bold text-slate-100 leading-relaxed break-words">
           Loading...
         </h1>
       </div>
     </section>
 
-    <!-- Two Thai Options -->
-    <footer class="p-6 pb-8 flex flex-col gap-3">
-      <button id="option-0" class="option-btn w-full py-4 px-5 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-lg hover:border-indigo-400/60 active:scale-[0.99] transition">
+    <!-- 4 Multiple Choice English Options -->
+    <footer class="px-5 pb-7 pt-2 flex flex-col gap-2.5">
+      <button id="option-0" class="option-btn w-full py-3.5 px-4 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-base hover:border-indigo-400/60 active:scale-[0.99] transition">
         ...
       </button>
-      <button id="option-1" class="option-btn w-full py-4 px-5 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-lg hover:border-indigo-400/60 active:scale-[0.99] transition">
+      <button id="option-1" class="option-btn w-full py-3.5 px-4 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-base hover:border-indigo-400/60 active:scale-[0.99] transition">
+        ...
+      </button>
+      <button id="option-2" class="option-btn w-full py-3.5 px-4 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-base hover:border-indigo-400/60 active:scale-[0.99] transition">
+        ...
+      </button>
+      <button id="option-3" class="option-btn w-full py-3.5 px-4 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-base hover:border-indigo-400/60 active:scale-[0.99] transition">
         ...
       </button>
     </footer>
