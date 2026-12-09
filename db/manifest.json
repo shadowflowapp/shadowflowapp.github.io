@@ -1,8 +1,0 @@
-{
-  "a1": ["a1_batch001.jsonl"],
-  "a2": ["a2_batch001.jsonl"],
-  "b1": ["b1_batch001.jsonl"],
-  "b2": ["b2_batch001.jsonl"],
-  "c1": ["c1_batch001.jsonl"],
-  "c2": ["c2_batch001.jsonl"]
-}
