@@ -98,3 +98,104 @@
 {"en": "I spilled coffee on my notes.", "th": "ฉันทำกาแฟหกใส่สมุดจด", "distractor": "ฉันทำกาแฟหกใส่แป้นพิมพ์คอมพิวเตอร์"}
 {"en": "That coffee shop has a nice view.", "th": "ร้านกาแฟนั้นมีวิวที่สวยงาม", "distractor": "ร้านกาแฟนั้นอยู่ชั้นใต้ดินไม่มีหน้าต่าง"}
 {"en": "I'm ready for another coffee.", "th": "ฉันพร้อมรับกาแฟอีกแก้วแล้ว", "distractor": "ฉันดื่มกาแฟไม่ไหวอีกแล้ววันนี้"}
+
+{"en": "I accidentally spilled water on my phone.", "th": "ฉันเผลอทำน้ำหกใส่โทรศัพท์มือถือ", "distractor": "ฉันเผลอทำโทรศัพท์มือถือหล่นลงในอ่างน้ำ"}
+{"en": "She spilled milk all over the kitchen floor.", "th": "เธอทำนมหกเลอะเต็มพื้นห้องครัว", "distractor": "เธอเทนมใส่แก้วจนล้นออกมาบนโต๊ะ"}
+{"en": "He spilled soup on his white pants.", "th": "เขาทำซุปหกใส่กางเกงขายาวสีขาว", "distractor": "เขาทำซอสมะเขือเทศหยดใส่เสื้อยืดสีดำ"}
+{"en": "Don't cry over spilled milk.", "th": "อย่าเสียใจกับเรื่องที่ผ่านไปแล้ว", "distractor": "อย่ารีบดื่มนมขณะที่ยังร้อนอยู่"}
+{"en": "The toddler spilled juice on the sofa.", "th": "เด็กวัยหัดเดินทำน้ำผลไม้หกใส่โซฟา", "distractor": "เด็กวัยหัดเดินทำขนมปังตกบนพรม"}
+{"en": "I spilled tea on my keyboard yesterday.", "th": "เมื่อวานฉันทำชาหกใส่แป้นพิมพ์คอมพิวเตอร์", "distractor": "เมื่อวานฉันทำน้ำเปล่าหกใส่สมุดบันทึก"}
+{"en": "Coffee spilled out of the paper cup.", "th": "กาแฟกระฉอกหกออกจากแก้วกระดาษ", "distractor": "กาแฟซึมรั่วออกจากก้นแก้วพลาสติก"}
+{"en": "She spilled red wine on the tablecloth.", "th": "เธอทำไวน์แดงหกใส่ผ้าปูโต๊ะ", "distractor": "เธอทำน้ำส้มหกใส่ผ้าม่านหน้าต่าง"}
+{"en": "The waiter spilled water on my jacket.", "th": "พนักงานเสิร์ฟทำน้ำหกใส่เสื้อแจ็กเก็ตของฉัน", "distractor": "พนักงานเสิร์ฟวางแก้วน้ำกระแทกโต๊ะเสียงดัง"}
+{"en": "He bumped the table and spilled his drink.", "th": "เขาเดินชนโต๊ะจนทำเครื่องดื่มของตัวเองหก", "distractor": "เขาวางแก้วเครื่องดื่มพลาดขอบโต๊ะจนแก้วแตก"}
+{"en": "Paint spilled onto the wooden floor.", "th": "สีทาบ้านหกลงบนพื้นไม้", "distractor": "สีทาบ้านหยดเลอะผนังปูนสีขาว"}
+{"en": "I spilled soy sauce on my shirt at lunch.", "th": "ตอนมื้อเที่ยงฉันทำซีอิ๊วหกใส่เสื้อเชิ้ต", "distractor": "ตอนมื้อเย็นฉันทำน้ำปลาหกใส่กระโปรง"}
+{"en": "Oil spilled from the pan onto the stove.", "th": "น้ำมันกระเด็นหกจากกระทะลงบนเตา", "distractor": "น้ำซุปเดือดล้นจากหม้อลงบนพื้น"}
+{"en": "She spilled sugar on the counter.", "th": "เธอทำน้ำตาลหกบนเคาน์เตอร์ครัว", "distractor": "เธอทำเกลือหกใส่ลงในหม้อแกง"}
+{"en": "The box tipped over and nails spilled out.", "th": "กล่องพลิกคว่ำจนตะปูเทกระจาดออกมา", "distractor": "ถุงกระดาษขาดจนแอปเปิลกลิ้งหล่นพื้น"}
+{"en": "I nearly spilled my hot tea on you.", "th": "ฉันเกือบทำชาร้อนหกใส่คุณแล้วไหมล่ะ", "distractor": "ฉันเพิ่งทำชาร้อนหกใส่แขนตัวเองเมื่อกี้"}
+{"en": "He spilled the secret to everyone.", "th": "เขาหลุดปากเล่าความลับให้ทุกคนรู้หมด", "distractor": "เขาเก็บความลับนั้นไว้คนเดียวไม่บอกใคร"}
+{"en": "Rice spilled out of the torn bag.", "th": "ข้าวสารไหลหกออกจากถุงที่ขาด", "distractor": "แป้งสาลีฟุ้งกระจายออกจากกระป๋องที่เปิดฝาไว้"}
+{"en": "Water spilled over the edge of the sink.", "th": "น้ำเอ่อล้นหกออกจากขอบอ่างล้างจาน", "distractor": "น้ำรั่วหยดลงมาจากท่อใต้อ่างล้างจาน"}
+{"en": "She spilled nail polish on her bedsheet.", "th": "เธอทำยาทาเล็บหกใส่ผ้าปูที่นอน", "distractor": "เธอทำครีมทาผิวหกใส่ปลอกหมอน"}
+{"en": "The crowd spilled out onto the street.", "th": "ฝูงชนหลั่งไหลล้นออกมาบนท้องถนน", "distractor": "ฝูงชนเบียดเสียดกันอยู่แค่บริเวณหน้าประตู"}
+{"en": "I spilled ink on my important documents.", "th": "ฉันทำน้ำหมึกหกใส่เอกสารสำคัญ", "distractor": "ฉันทำกาแฟหกใส่หนังสือเรียนเล่มใหม่"}
+{"en": "He spilled iced tea inside his backpack.", "th": "เขาทำชาเย็นหกเลอะข้างในกระเป๋าเป้", "distractor": "เขาทำขวดน้ำรั่วซึมใส่กระเป๋าเดินทาง"}
+{"en": "Honey spilled onto the breakfast plate.", "th": "น้ำผึ้งไหลหกเลอะลงบนจานอาหารเช้า", "distractor": "แยมสตรอว์เบอร์รีป้ายเลอะขอบถ้วยกาแฟ"}
+{"en": "The dog wagging its tail spilled my water.", "th": "สุนัขกระดิกหางฟาดจนแก้วน้ำของฉันหก", "distractor": "แมวกระโดดขึ้นโต๊ะจนแจกันดอกไม้ล้ม"}
+{"en": "She spilled flour all over her apron.", "th": "เธอทำแป้งทำขนมหกเลอะเต็มผ้ากันเปื้อน", "distractor": "เธอทำผงโกโก้หกเลอะเต็มโต๊ะอาหาร"}
+{"en": "I spilled curry on my favorite dress.", "th": "ฉันทำแกงหกใส่ชุดเดรสตัวโปรด", "distractor": "ฉันทำก๋วยเตี๋ยวกระเด็นใส่เสื้อคลุมตัวใหม่"}
+{"en": "Hot wax spilled onto my fingers.", "th": "น้ำตาเทียนร้อน ๆ หยดหกใส่นิ้วมือของฉัน", "distractor": "น้ำร้อนลวกโดนหลังมือของฉันขณะชงชา"}
+{"en": "He spilled salt on the dining table.", "th": "เขาทำเกลือหกบนโต๊ะอาหาร", "distractor": "เขาทำพริกไทยหกใส่ลงในจานข้าว"}
+{"en": "Milk spilled inside the refrigerator.", "th": "นมหกเลอะอยู่ข้างในตู้เย็น", "distractor": "น้ำผลไม้หกเลอะอยู่หน้าตู้เย็น"}
+{"en": "Sunlight spilled through the bedroom curtains.", "th": "แสงแดดสาดส่องลอดผ่านผ้าม่านห้องนอนเข้ามา", "distractor": "สายลมพัดแรงผ่านหน้าต่างห้องนอนเข้ามา"}
+{"en": "I spilled soda on the car seat.", "th": "ฉันทำน้ำอัดลมหกใส่เบาะรถยนต์", "distractor": "ฉันทำน้ำเปล่าหกใส่พรมปูพื้นรถยนต์"}
+{"en": "She spilled her drink when the bus stopped.", "th": "เธอทำเครื่องดื่มหกตอนรถเมล์เบรกหยุด", "distractor": "เธอทำกระเป๋าสตางค์หล่นตอนก้าวลงจากรถเมล์"}
+{"en": "Coins spilled out of his open wallet.", "th": "เหรียญร่วงกระจายออกจากกระเป๋าสตางค์ที่ไม่ได้ปิด", "distractor": "ธนบัตรปลิวออกจากกระเป๋ากางเกงของเขา"}
+{"en": "The child spilled cereal on the rug.", "th": "เด็กทำซีเรียลหกเลอะบนพรม", "distractor": "เด็กทำนมหกเลอะบนโต๊ะเขียนหนังสือ"}
+{"en": "I spilled broth while carrying the bowl.", "th": "ฉันทำน้ำซุปหกระหว่างถือชามเดิน", "distractor": "ฉันทำชามซุปหลุดมือแตกกระจายบนพื้น"}
+{"en": "He spilled the beans about the surprise party.", "th": "เขาเผลอหลุดปากบอกเรื่องงานเลี้ยงเซอร์ไพรส์", "distractor": "เขาทำถั่วกระป๋องหกกระจายเต็มพื้นครัว"}
+{"en": "Glue spilled onto the craft paper.", "th": "กาวไหลหกเลอะลงบนกระดาษทำงานฝีมือ", "distractor": "สีน้ำหยดเลอะลงบนสมุดวาดเขียน"}
+{"en": "She spilled yogurt on her laptop.", "th": "เธอทำโยเกิร์ตหกใส่แล็ปท็อป", "distractor": "เธอทำไอศกรีมหยดใส่หน้าจอแท็บเล็ต"}
+{"en": "Tears spilled down her cheeks.", "th": "น้ำตาไหลอาบลงมาตามแก้มของเธอ", "distractor": "เหงื่อไหลซึมลงมาตามหน้าผากของเธอ"}
+{"en": "I spilled olive oil on the kitchen tiles.", "th": "ฉันทำน้ำมันมะกอกหกบนกระเบื้องพื้นครัว", "distractor": "ฉันทำน้ำส้มสายชูหกบนเขียงไม้"}
+{"en": "He spilled beer on the bar counter.", "th": "เขาทำเบียร์หกบนเคาน์เตอร์บาร์", "distractor": "เขาทำแก้วเบียร์หล่นแตกข้างเคาน์เตอร์บาร์"}
+{"en": "Sand spilled out of my shoes.", "th": "ทรายไหลหกออกมาจากรองเท้าของฉัน", "distractor": "เศษหินร่วงออกมาจากกระเป๋าเสื้อของฉัน"}
+{"en": "She spilled green tea on her textbook.", "th": "เธอทำชาเขียวหกใส่หนังสือเรียน", "distractor": "เธอทำน้ำแดงหกใส่สมุดการบ้าน"}
+{"en": "The truck crashed and cargo spilled across the road.", "th": "รถบรรทุกชนจนสินค้าหกกระจายเกลื่อนถนน", "distractor": "รถบรรทุกจอดเสียขวางอยู่กลางสี่แยก"}
+{"en": "I spilled coffee grounds on the counter.", "th": "ฉันทำกากกาแฟหกเลอะบนเคาน์เตอร์", "distractor": "ฉันทำเมล็ดกาแฟคั่วหกกระจายเต็มพื้น"}
+{"en": "He spilled water while watering the plants.", "th": "เขาทำน้ำหกเลอะขณะรดน้ำต้นไม้", "distractor": "เขาทำกระถางต้นไม้ล้มขณะเดินผ่านระเบียง"}
+{"en": "Sauce spilled out of the burger wrapper.", "th": "ซอสไหลหกออกมาจากกระดาษห่อเบอร์เกอร์", "distractor": "ไส้เบอร์เกอร์หลุดร่วงลงบนจานกระดาษ"}
+{"en": "She spilled perfume on her wooden dresser.", "th": "เธอทำน้ำหอมหกใส่โต๊ะเครื่องแป้งไม้", "distractor": "เธอทำขวดน้ำหอมหล่นแตกในห้องน้ำ"}
+{"en": "I spilled laundry detergent on the floor.", "th": "ฉันทำน้ำยาซักผ้าหกบนพื้น", "distractor": "ฉันทำผงซักฟอกหกใส่ลงในตะกร้าผ้า"}
+{"en": "The bucket fell and soapy water spilled everywhere.", "th": "ถังน้ำล้มจนน้ำสบู่หกกระจายไปทั่ว", "distractor": "สายยางหลุดจนน้ำสะอาดฉีดพุ่งไปทั่วสนาม"}
+{"en": "He spilled ash from the ashtray.", "th": "เขาทำขี้เถ้าหกออกจากที่เขี่ยบุหรี่", "distractor": "เขาทำฝุ่นผงฟุ้งกระจายออกจากเครื่องดูดฝุ่น"}
+{"en": "She spilled lemonade on her sneakers.", "th": "เธอทำน้ำมะนาวหกใส่รองเท้าผ้าใบ", "distractor": "เธอทำโคลนกระเด็นเปื้อนกางเกงยีนส์"}
+{"en": "I spilled cocoa powder on the table.", "th": "ฉันทำผงโกโก้หกบนโต๊ะ", "distractor": "ฉันทำนมข้นจืดหกใส่ถ้วยตวง"}
+{"en": "The jar broke and jam spilled out.", "th": "ขวดโหลแตกจนแยมไหลทะลักออกมา", "distractor": "ฝาขวดโหลปิดไม่สนิทจนมดขึ้นเต็มไปหมด"}
+{"en": "He spilled his drink during the movie.", "th": "เขาทำเครื่องดื่มหกระหว่างดูหนัง", "distractor": "เขาทำป๊อปคอร์นหล่นกระจายก่อนหนังเริ่ม"}
+{"en": "She spilled water on the power strip.", "th": "เธอทำน้ำหกใส่รางปลั๊กไฟ", "distractor": "เธอวางแก้วน้ำไว้ใกล้กับสายชาร์จโทรศัพท์"}
+{"en": "I spilled smoothie on my sleeve.", "th": "ฉันทำสมูทตี้หกใส่แขนเสื้อ", "distractor": "ฉันทำชานมไข่มุกหยดใส่รองเท้าแตะ"}
+{"en": "Beads spilled across the bedroom floor.", "th": "ลูกปัดหกกระจายเกลื่อนพื้นห้องนอน", "distractor": "กระดุมเสื้อหล่นหายไปใต้เตียงนอน"}
+{"en": "He spilled ketchup on his fries.", "th": "เขาบีบซอสมะเขือเทศหกเลอะเฟรนช์ฟรายส์", "distractor": "เขาทำเฟรนช์ฟรายส์หล่นออกจากถาดกระดาษ"}
+{"en": "The wind blew and papers spilled off the desk.", "th": "ลมพัดแรงจนกระดาษปลิวร่วงกระจายจากโต๊ะ", "distractor": "ฝนสาดเข้ามาจนสมุดบนโต๊ะเปียกชุ่ม"}
+{"en": "I spilled bleach on my dark jeans.", "th": "ฉันทำน้ำยาฟอกขาวหกใส่กางเกงยีนส์สีเข้ม", "distractor": "ฉันทำสีอะคริลิกเปื้อนเสื้อกันหนาวสีขาว"}
+{"en": "She spilled milk while pouring it into the bowl.", "th": "เธอทำนมหกขณะรินใส่ชาม", "distractor": "เธอเทนมใส่แก้วจนหมดกล่องพอดี"}
+{"en": "He spilled hot gravy on the tablecloth.", "th": "เขาทำน้ำเกรวีร้อน ๆ หกใส่ผ้าปูโต๊ะ", "distractor": "เขาตักมันบดหล่นลงบนพื้นพรม"}
+{"en": "Gravel spilled from the back of the truck.", "th": "หินกรวดร่วงหกออกมาจากท้ายรถบรรทุก", "distractor": "ดินทรายกองสูงอยู่บนกระบะท้ายรถบรรทุก"}
+{"en": "I spilled coconut milk on the counter.", "th": "ฉันทำกะทิหกบนเคาน์เตอร์", "distractor": "ฉันทำน้ำเชื่อมหกใส่ลงในหม้อต้ม"}
+{"en": "She spilled eye drops on her cheek.", "th": "เธอหยอดยาหยอดตาพลาดหกไหลลงแก้ม", "distractor": "เธอทาครีมกันแดดเปื้อนขอบแว่นตา"}
+{"en": "The cat knocked over the vase and water spilled.", "th": "แมวปัดแจกันล้มจนน้ำหกเลอะ", "distractor": "แมวกระโดดชนชามอาหารเม็ดจนคว่ำ"}
+{"en": "He spilled iced coffee on his shoes.", "th": "เขาทำกาแฟเย็นหกใส่รองเท้าของเขา", "distractor": "เขาทำชาไทยหกใส่ถุงเท้าของเขา"}
+{"en": "I spilled syrup on my fingers at breakfast.", "th": "ตอนมื้อเช้าฉันทำน้ำเชื่อมหกเลอะนิ้วมือ", "distractor": "ตอนมื้อเที่ยงฉันทำน้ำจิ้มหกเลอะข้อมือ"}
+{"en": "She spilled glitter all over the table.", "th": "เธอทำกากเพชรหกกระจายเต็มโต๊ะ", "distractor": "เธอตัดเศษกระดาษสีหล่นเต็มพื้นห้อง"}
+{"en": "The bag split and oranges spilled onto the sidewalk.", "th": "ถุงขาดจนส้มกลิ้งหกกระจายบนทางเท้า", "distractor": "ตะกร้าหล่นจนมะม่วงช้ำอยู่ข้างถนน"}
+{"en": "He spilled water on his passport.", "th": "เขาทำน้ำหกใส่หนังสือเดินทาง", "distractor": "เขาลืมหนังสือเดินทางไว้บนโต๊ะร้านกาแฟ"}
+{"en": "I spilled fish sauce in the kitchen.", "th": "ฉันทำน้ำปลาหกในห้องครัว", "distractor": "ฉันทำซีอิ๊วดำหกในห้องเก็บของ"}
+{"en": "She spilled tea on her white blouse.", "th": "เธอทำชาหกใส่เสื้อเบลาส์สีขาว", "distractor": "เธอทำน้ำผลไม้หกใส่ผ้าพันคอสีฟ้า"}
+{"en": "Melted butter spilled onto the baking tray.", "th": "เนยละลายไหลหกเลอะลงบนถาดอบ", "distractor": "แป้งโดว์ติดแน่นอยู่บนพิมพ์อบขนม"}
+{"en": "He spilled the truth during the interview.", "th": "เขาหลุดปากพูดความจริงออกมาระหว่างสัมภาษณ์", "distractor": "เขาปฏิเสธที่จะตอบคำถามระหว่างสัมภาษณ์"}
+{"en": "I spilled hand sanitizer on my bag.", "th": "ฉันทำเจลแอลกอฮอล์หกใส่กระเป๋า", "distractor": "ฉันทำโลชั่นทามือหกใส่เสื้อคลุม"}
+{"en": "She spilled noodles onto her lap.", "th": "เธอทำก๋วยเตี๋ยวหกใส่ตักตัวเอง", "distractor": "เธอทำเกี๊ยวหล่นลงบนโต๊ะอาหาร"}
+{"en": "Paint thinner spilled in the garage.", "th": "ทินเนอร์ผสมสีหกในโรงจอดรถ", "distractor": "น้ำมันเครื่องรั่วซึมอยู่ใต้ท้องรถ"}
+{"en": "He spilled cola on the game controller.", "th": "เขาทำน้ำโคล่าหกใส่จอยเกม", "distractor": "เขาทำจอยเกมหล่นกระแทกพื้นอย่างแรง"}
+{"en": "I spilled chili oil on my shirt.", "th": "ฉันทำน้ำมันพริกเผาหกใส่เสื้อเชิ้ต", "distractor": "ฉันทำซอสพริกหยดใส่ผ้าเช็ดปาก"}
+{"en": "She spilled lotion on the bathroom floor.", "th": "เธอทำโลชั่นหกบนพื้นห้องน้ำ", "distractor": "เธอทำยาสีฟันหยดลงในอ่างล้างหน้า"}
+{"en": "The pitcher tipped and iced water spilled.", "th": "เหยือกน้ำเอียงล้มจนน้ำเย็นหกกระจาย", "distractor": "กระติกน้ำแข็งเปิดฝาไว้จนน้ำแข็งละลายหมด"}
+{"en": "He spilled oats on the stove.", "th": "เขาทำข้าวโอ๊ตหกบนเตา", "distractor": "เขาต้มข้าวโอ๊ตจนไหม้ติดก้นหม้อ"}
+{"en": "I spilled coffee on my mouse pad.", "th": "ฉันทำกาแฟหกใส่แผ่นรองเมาส์", "distractor": "ฉันทำน้ำชาหกใส่สายหูฟัง"}
+{"en": "She spilled baby powder on the carpet.", "th": "เธอทำแป้งเด็กหกเลอะบนพรม", "distractor": "เธอทำสำลีหล่นกระจายเต็มพื้นห้องน้ำ"}
+{"en": "The drawer fell out and spoons spilled everywhere.", "th": "ลิ้นชักหลุดร่วงจนช้อนหกกระจายไปทั่ว", "distractor": "ตู้กับข้าวเปิดค้างไว้จนจานชามส่งเสียงดัง"}
+{"en": "He spilled wine on his friend's rug.", "th": "เขาทำไวน์หกใส่พรมของเพื่อน", "distractor": "เขาทำน้ำอัดลมหกใส่โซฟาของตัวเอง"}
+{"en": "I spilled vinegar while making salad dressing.", "th": "ฉันทำน้ำส้มสายชูหกระหว่างทำน้ำสลัด", "distractor": "ฉันใส่น้ำมันงาเยอะเกินไปตอนทำน้ำสลัด"}
+{"en": "She spilled water on her sketchbook.", "th": "เธอทำน้ำหกใส่สมุดสเก็ตช์ภาพ", "distractor": "เธอทำดินสอสีหักกระจายเต็มโต๊ะ"}
+{"en": "The bottle leaked and shampoo spilled in my suitcase.", "th": "ขวดรั่วจนแชมพูหกเลอะในกระเป๋าเดินทางของฉัน", "distractor": "ขวดครีมอาบน้ำแตกอยู่ข้างนอกกระเป๋าเดินทาง"}
+{"en": "He spilled sesame seeds on the cutting board.", "th": "เขาทำเมล็ดงาหกบนเขียง", "distractor": "เขาโรยเมล็ดงาลงบนหน้าขนมปัง"}
+{"en": "I spilled hot water while filling the thermos.", "th": "ฉันทำน้ำร้อนหกระหว่างเทใส่กระติกเก็บความร้อน", "distractor": "ฉันปิดฝากระติกเก็บความร้อนไม่สนิทจนน้ำซึม"}
+{"en": "She spilled cranberry juice on the white rug.", "th": "เธอทำน้ำแครนเบอร์รีหกใส่พรมสีขาว", "distractor": "เธอทำน้ำองุ่นหกใส่ผ้าห่มสีเทา"}
+{"en": "The trash bag ripped and garbage spilled out.", "th": "ถุงขยะขาดจนขยะหกทะลักออกมา", "distractor": "ถังขยะล้มลงแต่ฝายังปิดสนิทอยู่"}
+{"en": "He spilled batter onto the hot waffle iron.", "th": "เขาเทแป้งวาฟเฟิลหกล้นออกมาบนเตาอบวาฟเฟิลร้อน ๆ", "distractor": "เขาหยิบวาฟเฟิลสุกแล้วออกจากเตาอบ"}
+{"en": "I spilled almond milk on my desk.", "th": "ฉันทำนมอัลมอนด์หกบนโต๊ะทำงาน", "distractor": "ฉันทำนมถั่วเหลืองหกในห้องครัว"}
+{"en": "She spilled tea leaves across the counter.", "th": "เธอทำใบชาแห้งหกกระจายเต็มเคาน์เตอร์", "distractor": "เธอชงใบชาจนเข้มเกินไปในกาน้ำชา"}
+{"en": "Emotion spilled into his voice as he spoke.", "th": "อารมณ์ความรู้สึกพรั่งพรูออกมาในน้ำเสียงขณะที่เขาพูด", "distractor": "เขาพูดด้วยน้ำเสียงเรียบเฉยไร้ความรู้สึกใด ๆ"}
