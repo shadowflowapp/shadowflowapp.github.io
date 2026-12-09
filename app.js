@@ -14,18 +14,19 @@ const supabaseClient = isSupabaseConfigured
 // ==========================================
 const FREE_DAILY_LIMIT = 20;
 const DB_FOLDER = 'db';
-const MAX_BATCH_SCAN = 200; // Stops automatically on first missing batch (404)
+const MAX_BATCH_SCAN = 200;
 
 const state = {
-  items: [], // Deduplicated array of { key, en, th, distractor, batch }
+  items: [], // Deduplicated array of { key, th, en, answer, distractors, batch }
   loadedBatches: [],
   currentItem: null,
+  currentChoices: [],
   isReviewItem: false,
   correctIndex: 0,
   isLocked: false,
   user: null,
   progress: {
-    learned: [],      // Normalized keys (`en.trim().toLowerCase()`)
+    learned: [],      // Normalized keys of mastered items
     reviewQueue: [],  // Normalized keys queued for reinforcement
     tier: 'free',     // 'free' | 'pro'
     dailyCount: 0,
@@ -33,8 +34,9 @@ const state = {
   }
 };
 
-function normalizeKey(en) {
-  return String(en || '').trim().replace(/\s+/g, ' ').toLowerCase();
+function normalizeKey(th, en, answer) {
+  const clean = str => String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  return `${clean(th)}|${clean(en)}|${clean(answer)}`;
 }
 
 function formatBatchName(num) {
@@ -81,25 +83,40 @@ async function loadBatchFolder() {
         try {
           entry = JSON.parse(line);
         } catch {
-          continue; // Skip malformed lines safely
+          continue; // Skip malformed JSON lines
         }
 
-        if (!entry || !entry.en || !entry.th || !entry.distractor) continue;
+        if (
+          !entry ||
+          !entry.th ||
+          !entry.en ||
+          !entry.answer ||
+          !Array.isArray(entry.distractors) ||
+          entry.distractors.length < 3
+        ) {
+          continue;
+        }
 
+        const cleanTh = String(entry.th).trim().replace(/\s+/g, ' ');
         const cleanEn = String(entry.en).trim().replace(/\s+/g, ' ');
-        const cleanTh = String(entry.th).trim();
-        const cleanDistractor = String(entry.distractor).trim();
-        const key = normalizeKey(cleanEn);
+        const cleanAnswer = String(entry.answer).trim();
+        const cleanDistractors = entry.distractors
+          .slice(0, 3)
+          .map(d => String(d).trim())
+          .filter(Boolean);
 
-        // Deduplicate: first valid occurrence wins
-        if (!key || seenKeys.has(key)) continue;
+        if (cleanDistractors.length < 3 || !cleanEn.includes('___')) continue;
+
+        const key = normalizeKey(cleanTh, cleanEn, cleanAnswer);
+        if (seenKeys.has(key)) continue;
         seenKeys.add(key);
 
         collected.push({
           key,
-          en: cleanEn,
           th: cleanTh,
-          distractor: cleanDistractor,
+          en: cleanEn,
+          answer: cleanAnswer,
+          distractors: cleanDistractors,
           batch: batchFile
         });
       }
@@ -116,10 +133,10 @@ async function loadBatchFolder() {
 function sanitizeProgressAgainstDb() {
   const validKeys = new Set(state.items.map(item => item.key));
   state.progress.learned = Array.from(
-    new Set(state.progress.learned.map(normalizeKey).filter(k => validKeys.has(k)))
+    new Set(state.progress.learned.filter(k => validKeys.has(k)))
   );
   state.progress.reviewQueue = Array.from(
-    new Set(state.progress.reviewQueue.map(normalizeKey).filter(k => validKeys.has(k)))
+    new Set(state.progress.reviewQueue.filter(k => validKeys.has(k)))
   );
 }
 
@@ -133,13 +150,22 @@ function pickRandomFrom(list, excludeKey = null) {
   return targetPool[idx];
 }
 
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function selectNextItem() {
   if (state.items.length === 0) return null;
 
   const currentKey = state.currentItem ? state.currentItem.key : null;
   const learnedSet = new Set(state.progress.learned);
 
-  // Reinforce missed items: pull from reviewQueue when items are queued
+  // Reinforce missed items: 40% priority when items exist in reviewQueue
   if (state.progress.reviewQueue.length > 0 && (Math.random() < 0.4 || learnedSet.size >= state.items.length)) {
     const queueSet = new Set(state.progress.reviewQueue);
     const reviewCandidates = state.items.filter(item => queueSet.has(item.key));
@@ -149,7 +175,7 @@ function selectNextItem() {
     }
   }
 
-  // Pick randomly from unseen/unlearned items first
+  // Pick randomly from unlearned items
   const unlearned = state.items.filter(item => !learnedSet.has(item.key));
   state.isReviewItem = false;
 
@@ -157,7 +183,7 @@ function selectNextItem() {
     return pickRandomFrom(unlearned, currentKey);
   }
 
-  // All items learned: random practice across full deduplicated pool
+  // All items learned: random review across full pool
   return pickRandomFrom(state.items, currentKey);
 }
 
@@ -182,6 +208,22 @@ function recordResult(item, isCorrect) {
 // ==========================================
 // 5. UI RENDERING
 // ==========================================
+function renderEnglishWithBlank(enTemplate, fillText = '___', statusClass = '') {
+  const container = document.getElementById('english-blank-prompt');
+  container.textContent = '';
+
+  const parts = enTemplate.split('___');
+  parts.forEach((part, index) => {
+    container.appendChild(document.createTextNode(part));
+    if (index < parts.length - 1) {
+      const span = document.createElement('span');
+      span.className = `blank-slot ${statusClass}`.trim();
+      span.textContent = fillText;
+      container.appendChild(span);
+    }
+  });
+}
+
 function nextQuestion() {
   if (state.progress.tier === 'free' && state.progress.dailyCount >= FREE_DAILY_LIMIT) {
     document.getElementById('upgrade-modal').classList.remove('hidden');
@@ -190,28 +232,30 @@ function nextQuestion() {
 
   const item = selectNextItem();
   if (!item) {
-    document.getElementById('english-prompt').textContent = 'Add entries to db/batch_0001.jsonl';
+    document.getElementById('thai-prompt').textContent = 'ไม่พบข้อมูลในโฟลเดอร์ db/';
+    document.getElementById('english-blank-prompt').textContent = 'Add entries to db/batch_0001.jsonl';
     return;
   }
 
   state.isLocked = false;
   state.currentItem = item;
-  state.correctIndex = Math.random() < 0.5 ? 0 : 1;
 
-  const choices = state.correctIndex === 0
-    ? [item.th, item.distractor]
-    : [item.distractor, item.th];
+  const choices = shuffleArray([item.answer, ...item.distractors]);
+  state.currentChoices = choices;
+  state.correctIndex = choices.indexOf(item.answer);
 
   document.getElementById('batch-indicator').textContent = `db/${item.batch}`;
-  document.getElementById('english-prompt').textContent = item.en;
+  document.getElementById('thai-prompt').textContent = item.th;
+  renderEnglishWithBlank(item.en, '___');
+
   document.getElementById('queue-status').textContent = state.isReviewItem
     ? `Mode: Reinforcement (${state.progress.reviewQueue.length} due)`
     : `Mode: Random (${state.progress.reviewQueue.length} in review)`;
 
-  [0, 1].forEach(idx => {
+  [0, 1, 2, 3].forEach(idx => {
     const btn = document.getElementById(`option-${idx}`);
     btn.textContent = choices[idx];
-    btn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-lg hover:border-indigo-400/60 active:scale-[0.99] transition';
+    btn.className = 'option-btn w-full py-3.5 px-4 rounded-xl bg-[#1e232c] border border-[#2e3544] text-slate-100 font-semibold text-base hover:border-indigo-400/60 active:scale-[0.99] transition';
   });
 
   renderHeader();
@@ -226,16 +270,18 @@ function handleAnswer(selectedIdx) {
   const correctBtn = document.getElementById(`option-${state.correctIndex}`);
 
   if (isCorrect) {
-    selectedBtn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-emerald-950/70 border border-emerald-500/70 text-emerald-200 font-semibold text-lg transition';
+    selectedBtn.className = 'option-btn w-full py-3.5 px-4 rounded-xl bg-emerald-950/70 border border-emerald-500/70 text-emerald-200 font-semibold text-base transition';
+    renderEnglishWithBlank(state.currentItem.en, state.currentItem.answer, 'filled-correct');
   } else {
-    selectedBtn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-rose-950/70 border border-rose-500/70 text-rose-200 font-semibold text-lg shake transition';
-    correctBtn.className = 'option-btn w-full py-4 px-5 rounded-xl bg-emerald-950/70 border border-emerald-500/70 text-emerald-200 font-semibold text-lg transition';
+    selectedBtn.className = 'option-btn w-full py-3.5 px-4 rounded-xl bg-rose-950/70 border border-rose-500/70 text-rose-200 font-semibold text-base shake transition';
+    correctBtn.className = 'option-btn w-full py-3.5 px-4 rounded-xl bg-emerald-950/70 border border-emerald-500/70 text-emerald-200 font-semibold text-base transition';
+    renderEnglishWithBlank(state.currentItem.en, state.currentItem.answer, 'filled-wrong');
   }
 
   recordResult(state.currentItem, isCorrect);
   renderHeader();
 
-  setTimeout(nextQuestion, isCorrect ? 800 : 1400);
+  setTimeout(nextQuestion, isCorrect ? 850 : 1500);
 }
 
 function renderHeader() {
@@ -257,7 +303,7 @@ function renderHeader() {
 // 6. LOCAL STORAGE & SUPABASE GOOGLE AUTH
 // ==========================================
 function loadLocalProgress() {
-  const saved = localStorage.getItem('lexiflow_th_progress_v2');
+  const saved = localStorage.getItem('lexiflow_th_progress_v3');
   const today = new Date().toISOString().split('T')[0];
 
   if (saved) {
@@ -271,7 +317,7 @@ function loadLocalProgress() {
 }
 
 async function saveProgress() {
-  localStorage.setItem('lexiflow_th_progress_v2', JSON.stringify(state.progress));
+  localStorage.setItem('lexiflow_th_progress_v3', JSON.stringify(state.progress));
 
   if (supabaseClient && state.user) {
     await supabaseClient.from('user_progress').upsert({
@@ -306,8 +352,10 @@ async function checkAuthSession() {
 }
 
 function bindEvents() {
-  document.getElementById('option-0').addEventListener('click', () => handleAnswer(0));
-  document.getElementById('option-1').addEventListener('click', () => handleAnswer(1));
+  [0, 1, 2, 3].forEach(idx => {
+    document.getElementById(`option-${idx}`).addEventListener('click', () => handleAnswer(idx));
+  });
+
   document.getElementById('auth-btn').addEventListener('click', signInWithGoogle);
 
   document.getElementById('upgrade-btn').addEventListener('click', () => {
